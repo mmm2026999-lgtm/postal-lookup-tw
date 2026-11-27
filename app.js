@@ -30,14 +30,41 @@
       const alias=normal(name);
       return alias.length >= 2 && term.includes(alias);
     });
-    if (matchedVillages.length) {
+    const matchedRoads = (db.roadDirectory || []).filter(([name, county]) => {
+      const road = normal(name);
+      return road.length >= 2 && (!countyHint || county === countyHint) && term.includes(road);
+    });
+    const longestRoad = Math.max(0, ...matchedRoads.map(([name]) => normal(name).length));
+    const longestVillage = Math.max(0, ...matchedVillages.map(([name]) => normal(name).length));
+    const useRoadMatch = matchedRoads.length && longestRoad >= longestVillage;
+    if (matchedVillages.length && !useRoadMatch) {
       for (const [,districtCode] of matchedVillages) addPostalCode(db.villagePostalCodes?.[districtCode]);
     } else {
+      if (useRoadMatch) {
+        const bestRoads = matchedRoads.filter(([name]) => normal(name).length === longestRoad);
+        const areaKey = value => normal(value).replace(/(市|區|鎮|鄉)$/, '');
+        for (const [roadName, county, district] of bestRoads) {
+          const localDistrict = district.startsWith(county) ? district.slice(county.length) : district;
+          let areaRows = (db.postalCodes || []).filter(([, c, area]) => c === county && areaKey(area) === areaKey(localDistrict));
+          // 嘉義市與新竹市部分行政區在指定的三碼來源表中只有市級代碼；
+          // 僅在該縣市表內恰有一筆同名市級列時沿用該列，不拆分或推算。
+          if (!areaRows.length) {
+            const cityRows = (db.postalCodes || []).filter(([, c, area]) => c === county && normal(area) === normal(county));
+            if (cityRows.length === 1) areaRows = cityRows;
+          }
+          for (const [code, c, areaName, rawAreaName] of areaRows) {
+            const item={title:`${c}${areaName}`,county:c,postalCode:code,
+              subtitle:`路名比對：${roadName} · 行政區：${district} · 三碼取自 103.12.25 郵遞區號表`,
+              key:`p:${c}:${areaName}`};
+            out.set(item.key,item);
+          }
+        }
+      }
       for (const [code,county,areaName] of db.postalCodes) {
-        if ((!countyHint || county===countyHint) && term===normal(areaName)) addPostalCode(code);
+        if (!useRoadMatch && (!countyHint || county===countyHint) && term===normal(areaName)) addPostalCode(code);
       }
     }
-    if (!matchedVillages.length && !out.size) {
+    if (!matchedVillages.length && !useRoadMatch && !out.size) {
       const legacyCounties=['臺北縣','桃園縣','新竹縣','臺中縣','臺南縣','高雄縣'];
       for (const [name,code] of db.regions || []) {
         let alias=normal(name).replace(/^台灣省/, '');

@@ -59,6 +59,17 @@ class BuiltDataTests(unittest.TestCase):
         self.assertEqual(len(self.report["villagePostalCrossReference"]["legacyCountyAliasesApplied"]), 5)
         self.assertEqual(len(self.report["villagePostalCrossReference"]["parentCountyFallbacksApplied"]), 2)
 
+    def test_national_road_directory_links_road_to_district(self):
+        roads = json.loads((DATA / "road-directory.json").read_text(encoding="utf-8"))
+        report = self.report["nationalRoadDirectory"]
+        self.assertEqual(len(roads), 35789)
+        self.assertEqual(report["townshipDistrictCount"], 361)
+        self.assertEqual(report["duplicateRows"], 9)
+        keelung_yuemei = [r for r in roads if r["county"] == "基隆市" and r["name"] == "月眉路"]
+        self.assertEqual(len(keelung_yuemei), 1)
+        self.assertEqual(keelung_yuemei[0]["district"], "基隆市信義區")
+        self.assertEqual(report["postalTableJoin"]["unmappedRoadRows"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

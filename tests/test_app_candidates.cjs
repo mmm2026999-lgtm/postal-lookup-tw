@@ -55,8 +55,15 @@ function submit(app, value) {
   assert.ok(villageResults.every(button => button.children[0].textContent.includes('郵遞區號來源表')));
 
   submit(app, '文化一路');
-  assert.equal(app.element('results').children.length, 0, 'a road name alone must not become a candidate');
-  assert.match(app.element('summary').textContent, /不列為候選/);
+  const roadResults = app.element('results').children;
+  assert.ok(roadResults.length > 0, 'a recognized road should resolve to postcode-table areas through its district');
+  assert.ok(roadResults.every(button => validTitles.has(button._text)), 'road lookup must still emit only postcode-table areas');
+
+  submit(app, '基隆市月眉路');
+  const keelongRoad = app.element('results').children;
+  assert.equal(keelongRoad.length, 1, 'county context should disambiguate Keelung Yue-mei Road');
+  assert.equal(keelongRoad[0]._text, '基隆市信義區');
+  assert.match(keelongRoad[0].children[0].textContent, /月眉路.*基隆市信義區/);
 
   submit(app, '262');
   const reverse = app.element('results').children;

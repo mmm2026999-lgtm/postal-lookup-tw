@@ -7,6 +7,7 @@ Requires openpyxl and pypdf (bundled with Codex's Python runtime).
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -116,6 +117,49 @@ def extract_roads(xlsx: Path) -> tuple[list[dict], dict]:
     return rows, meta
 
 
+def extract_national_road_directory(csv_path: Path) -> tuple[list[dict], dict]:
+    """Read the household-registration national road-name file (UTF-8 CSV)."""
+    rows: list[dict] = []
+    malformed = 0
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        headers = reader.fieldnames or []
+        required = {"city", "site_id", "road"}
+        if not required.issubset(headers):
+            raise ValueError(f"Unexpected national road CSV columns: {headers}")
+        seen: set[tuple[str, str, str]] = set()
+        duplicates = 0
+        for row in reader:
+            city = (row.get("city") or "").strip()
+            district = (row.get("site_id") or "").strip()
+            road = (row.get("road") or "").strip()
+            if not city or not district or not road:
+                malformed += 1
+                continue
+            key = (city, district, road)
+            if key in seen:
+                duplicates += 1
+                continue
+            seen.add(key)
+            rows.append({"county": city, "district": district, "name": road})
+    county_counts = Counter(r["county"] for r in rows)
+    district_pairs = {(r["county"], r["district"]) for r in rows}
+    meta = {
+        "source": csv_path.name,
+        "encoding": "UTF-8 with optional BOM",
+        "headers": headers,
+        "recordCount": len(rows),
+        "malformedRows": malformed,
+        "duplicateRows": duplicates,
+        "countyCount": len(county_counts),
+        "counties": sorted(county_counts),
+        "townshipDistrictCount": len(district_pairs),
+        "countyCounts": dict(sorted(county_counts.items())),
+        "schemaNote": "city=縣市、site_id=縣市+鄉鎮市區、road=路名；無門牌範圍、路段幾何、郵遞區號或快捷區規則。",
+    }
+    return rows, meta
+
+
 def name_key(s: str) -> str:
     return re.sub(r"\s+", "", s).replace("台", "臺")
 
@@ -202,6 +246,7 @@ def main() -> None:
     inp, out = args.input_dir, args.output_dir
     out.mkdir(parents=True, exist_ok=True)
     road_file = inp / "道路路名表-總表.xlsx"
+    national_road_file = inp / "opendata115road.csv"
     village_file = inp / "村里代碼檔-115年9月（UTF8）.pdf"
     region_file = inp / "省市縣市鄉鎮市區代碼（RSCD0103）.txt"
     postal_file = inp / "103.12.25-臺灣地區郵遞區號前3碼一覽表.xls"
@@ -210,6 +255,10 @@ def main() -> None:
             raise FileNotFoundError(f"Missing supplied source: {p}")
 
     roads, road_meta = extract_roads(road_file)
+    road_directory = None
+    road_directory_meta = None
+    if national_road_file.exists():
+        road_directory, road_directory_meta = extract_national_road_directory(national_road_file)
     villages, pdf_note = extract_villages(village_file, out)
     regions, region_malformed = extract_regions(region_file)
     postal = parse_postal_prefixes(postal_file, COUNTIES)
@@ -221,6 +270,8 @@ def main() -> None:
                               "reason": "Complete official page text is not stored in the supplied files; no rule was approved."}
                              for s in express_sources]
     json_write(out / "roads.json", roads)
+    if road_directory is not None:
+        json_write(out / "road-directory.json", road_directory)
     json_write(out / "villages.json", villages)
     json_write(out / "administrative-codes.json", regions)
     json_write(out / "postal-prefixes.json", prefixes)
@@ -242,6 +293,7 @@ def main() -> None:
     json_write_compact(out / "search-index.json", {
         "counties": COUNTIES,
         "roads": [[r["name"], r["county"], r["roadClass"]] for r in distinct_roads.values()],
+        "roadDirectory": [[r["name"], r["county"], r["district"]] for r in (road_directory or [])],
         "villages": [[v["name"], v["districtCode"], v["villageCode"]] for v in villages],
         "regions": [[r["name"], r["code"]] for r in regions],
         "postalCodes": [[p["postalCode"], p["county"], p["areaName"], p["rawAreaName"]] for p in prefixes],
@@ -249,6 +301,7 @@ def main() -> None:
         "officialExpressSources": express_sources,
         "sources": [
             "道路路名表-總表.xlsx · 26.10.1 · 2026-10-30",
+            *(["全國路名資料 · 115年 CSV · UTF-8"] if road_directory is not None else []),
             "村里代碼檔-115年9月（UTF8）.pdf · extracted original text retained beside index",
             "省市縣市鄉鎮市區代碼（RSCD0103）.txt · Big5; includes historical names",
         ],
@@ -261,11 +314,12 @@ def main() -> None:
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "sources": [
             {"file": p.name, "sha256": sha256(p), "bytes": p.stat().st_size}
-            for p in (postal_file, road_file, village_file, region_file)
+            for p in (postal_file, road_file, *((national_road_file,) if road_directory is not None else ()), village_file, region_file)
         ],
         "roads": {**road_meta, "uniqueCountyRoadPairs": len(road_pairs),
                   "countyCount": len(road_meta["countyCounts"]),
                   "distinctRoadNames": len({r["name"] for r in roads})},
+        "nationalRoadDirectory": road_directory_meta,
         "villages": {"pdfPageCount": 142, "extraction": pdf_note,
                      "recordCount": len(villages), "distinctNames": len(village_names),
                      "duplicateNames": sum(n > 1 for n in village_names.values())},
@@ -294,7 +348,7 @@ def main() -> None:
         "unparsedOfficialRuleSources": unparsed_rule_sources,
         "coverage": {"postalCodeMapping": f"{len(prefixes)} source area/code rows; activated 103.12.25",
                      "expressDeliveryRules": "0 verified rules; postal code membership alone does not establish shortcut coverage",
-                     "roads": "county-level road candidates only; no town/district in this source",
+                     "roads": ("national road directory links road names to county and township/district for recognition; it has no house-number range or postal code" if road_directory is not None else "county-level road candidates only; no town/district in this source"),
                      "villages": "extracted current village/borough code and district code"},
         "crossReferences": {
             "villageDistrictCodesFoundInAdministrativeCodeFile": sum(v["districtCode"] in region_codes for v in villages),
