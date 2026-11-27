@@ -14,25 +14,39 @@
   }
   function getCandidates(q) {
     if (!db || !q) return [];
-    const n = normal(q), out = [];
-    for (const [name,districtCode,villageCode] of db.villages) {
-      const v = normal(name);
-      if (v.includes(n) || n.includes(v)) { const region=(db.regions||[]).find(x=>x[1]===districtCode)?.[0]||''; const county=db.counties.find(c=>region.includes(c))||''; const postalCode=db.villagePostalCodes?.[districtCode]||''; out.push({title:name,county,postalCode,subtitle:`村里候選 · ${postalCode?`郵遞區號 ${postalCode} · `:''}行政區代碼 ${districtCode} · 村里代碼 ${villageCode}`,key:`v:${villageCode}`}); }
+    const n = normal(q), counties = db.counties || [];
+    const countyHint = counties.find(c => n.includes(normal(c))) || contextCounty;
+    let term = countyHint ? n.replace(normal(countyHint), '') : n;
+    term = term.replace(/^台灣省/, '');
+    const out = new Map();
+    const addPostalCode = postalCode => {
+      for (const [code,county,areaName,rawAreaName] of db.postalCodes) {
+        if (code !== postalCode || (countyHint && county !== countyHint)) continue;
+        const item={title:`${county}${areaName}`,county,postalCode:code,subtitle:`三碼郵遞區號來源表 · ${code} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};
+        out.set(item.key,item);
+      }
+    };
+    const matchedVillages = (db.villages || []).filter(([name]) => {
+      const alias=normal(name);
+      return alias.length >= 2 && term.includes(alias);
+    });
+    if (matchedVillages.length) {
+      for (const [,districtCode] of matchedVillages) addPostalCode(db.villagePostalCodes?.[districtCode]);
+    } else {
+      for (const [code,county,areaName] of db.postalCodes) {
+        if ((!countyHint || county===countyHint) && term===normal(areaName)) addPostalCode(code);
+      }
     }
-    const countyHint = db.counties.find(c => n.includes(normal(c))) || contextCounty;
-    for (const [postalCode,county,areaName,rawAreaName] of db.postalCodes) {
-      const v=normal(areaName);
-      if ((v.includes(n)||n.includes(v))&&(!countyHint||county===countyHint)) out.push({title:`${county}${areaName}`,county,postalCode,subtitle:`三碼郵遞區號來源表 · ${postalCode} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`});
+    if (!matchedVillages.length && !out.size) {
+      const legacyCounties=['臺北縣','桃園縣','新竹縣','臺中縣','臺南縣','高雄縣'];
+      for (const [name,code] of db.regions || []) {
+        let alias=normal(name).replace(/^台灣省/, '');
+        for (const county of [...counties,...legacyCounties]) alias=alias.replace(normal(county), '');
+        if (alias.length < 2 || !term.includes(alias)) continue;
+        addPostalCode(db.villagePostalCodes?.[code]);
+      }
     }
-    for (const [name,county,roadClass] of db.roads) {
-      const v = normal(name); if ((v.includes(n) || n.includes(v)) && (!countyHint || county===countyHint)) out.push({title:name,county,subtitle:`道路候選 · ${county} · ${roadClass}`,key:`r:${county}:${name}`});
-    }
-    for (const [name,code] of db.regions) {
-      const v = normal(name.replace('臺灣省',''));
-      if (v && (v.includes(n) || n.includes(v))) {const county=db.counties.find(c=>name.includes(c))||'';const postalCode=db.villagePostalCodes?.[code]||'';out.push({title:name,county,postalCode,subtitle:`行政區代碼名稱候選 · ${postalCode?`郵遞區號 ${postalCode} · `:''}${code} · 含歷史名稱`,key:postalCode?`p:${postalCode}`:`a:${code}`});}
-    }
-    const unique = new Map(); for (const x of out) if (!unique.has(x.key)) unique.set(x.key,x);
-    return [...unique.values()].slice(0,24);
+    return [...out.values()].slice(0,24);
   }
   function pick(item) {
     input.value = item.title;
@@ -44,7 +58,7 @@
   function search(q = input.value.trim()) {
     input.value = q;
     $('details').textContent = '';
-    if (!q) { status('pending','待補充'); $('zip').textContent='— — —'; $('summary').textContent='輸入地名以搜尋離線候選；郵遞區號與快捷區規則尚未取得。'; list.replaceChildren(); return; }
+    if (!q) { status('pending','待補充'); $('zip').textContent='— — —'; $('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。'; list.replaceChildren(); return; }
     const zip = tidyZip(q);
     if (zip) {
       const matches=db?.postalCodes.filter(x=>x[0]===zip)||[];
@@ -55,26 +69,29 @@
     $('zip').textContent='— — —';
     const matches = getCandidates(q); list.replaceChildren();
     if (matches.length) {
-      status('review','人工確認'); $('summary').textContent=`找到 ${matches.length} 筆名稱候選。選取候選可保留上下文；每筆地址的郵遞區號與快捷判定仍待核實。`;
+      status('review','人工確認'); $('summary').textContent=`找到 ${matches.length} 筆郵遞區號表地區。選取後顯示表中三碼；快捷區仍待官方規則核對。`;
       for (const item of matches) { const b=document.createElement('button'); b.className='candidate'; b.type='button'; b.textContent=item.title; const small=document.createElement('small'); small.textContent=item.subtitle; b.append(small); b.addEventListener('click',()=>pick(item)); list.append(b); }
       announce(`找到 ${matches.length} 個候選，請點選正確名稱`);
-    } else { status('pending','待補充'); $('summary').textContent='離線索引沒有找到相符名稱。可補充縣市、村里或路名，或改用文字候選。'; announce('沒有找到相符名稱，請補充縣市、村里或路名'); }
+    } else { status('pending','待補充'); $('summary').textContent='沒有找到郵遞區號表中的相符地區。道路、村里與行政區名稱只作辨識比對，不列為候選；請補充表中的地區名稱或輸入三碼。'; announce('表格中沒有相符地區，請補充縣市或鄉鎮市區名稱'); }
   }
   form.addEventListener('submit',e=>{e.preventDefault();search();});
-  $('reset').addEventListener('click',()=>{stop();contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名以搜尋離線候選；郵遞區號與快捷區規則尚未取得。';status('pending','待補充');input.focus();});
+  $('reset').addEventListener('click',()=>{stop();contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');input.focus();});
   $('next').addEventListener('click',()=>{contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='請輸入下一筆地址、地名或三碼郵遞區號。';status('pending','待補充');input.focus();});
   $('speak-toggle').addEventListener('click',()=>{speechOn=!speechOn;$('speak-toggle').textContent=speechOn?'關閉播報':'開啟播報';$('speak-toggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
-  function stop(){if(recognition)recognition.stop();if('speechSynthesis'in window)window.speechSynthesis.cancel();listening=false;$('voice').setAttribute('aria-pressed','false');$('voice').textContent='🎙️ 開始語音';}
+  function stop(){try{if(recognition)recognition.stop();}catch{}if('speechSynthesis'in window)window.speechSynthesis.cancel();listening=false;$('voice').setAttribute('aria-pressed','false');$('voice').textContent='🎙️ 開始語音';}
   $('stop').addEventListener('click',stop);
   $('voice').addEventListener('click',()=>{
+    const iosChrome=/CriOS\//i.test(navigator.userAgent)&&/iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(iosChrome){input.focus();$('summary').textContent='iPhone 版 Chrome 無法從此頁啟動語音收音。請用 iPhone 鍵盤上的聽寫麥克風輸入；或改用 Safari 並確認 Siri 已啟用。也可直接打字。';status('pending','待補充');return;}
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){input.focus();$('summary').textContent='此瀏覽器不支援語音辨識，請使用文字輸入或手機鍵盤語音。';status('pending','待補充');return;}
     if(listening){stop();return;}
     recognition=new SR();recognition.lang='zh-TW';recognition.continuous=false;recognition.interimResults=false;
-    recognition.onresult=e=>{const said=e.results?.[0]?.[0]?.transcript||'';input.value=said;search(said);};
-    recognition.onerror=()=>{$('summary').textContent='語音未能辨識；已保留目前的文字內容，請再試或直接輸入。';status('pending','待補充');stop();};
+    recognition.onstart=()=>{$('voice').textContent='🎙️ 收音中…';$('summary').textContent='已開始收音，請說出地址、地名或三碼郵遞區號。';};
+    recognition.onresult=e=>{const said=e.results?.[0]?.[0]?.transcript||'';if(!said){$('summary').textContent='沒有辨識到語音內容，請再試或使用鍵盤聽寫。';status('pending','待補充');return;}input.value=said;search(said);};
+    recognition.onerror=e=>{const messages={'not-allowed':'麥克風或語音辨識權限未開啟。請檢查瀏覽器網站權限，或改用手機鍵盤聽寫。','service-not-allowed':'此瀏覽器或裝置未提供語音辨識服務。請改用 Safari（需啟用 Siri）、手機鍵盤聽寫或文字輸入。','audio-capture':'找不到可用的麥克風，請檢查裝置麥克風設定。','no-speech':'沒有收到語音，請確認麥克風未靜音後再試。','network':'語音辨識服務連線失敗；請檢查網路，或使用手機鍵盤聽寫。','language-not-supported':'語音服務不支援繁體中文辨識，請使用手機鍵盤聽寫。','language-unavailable':'此裝置目前無法使用繁體中文語音辨識，請使用手機鍵盤聽寫。'};$('summary').textContent=e.error==='aborted'?'語音辨識已停止。':(messages[e.error]||`語音辨識未能啟動（${e.error||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`);status('pending','待補充');stop();};
     recognition.onend=()=>stop();
-    const capture=()=>{if(!listening)return;$('voice').textContent='🎙️ 收音中…';$('summary').textContent='請說出地址、地名或三碼郵遞區號。';status('pending','待補充');recognition.start();};
+    const capture=()=>{if(!listening)return;$('voice').textContent='🎙️ 啟動收音…';$('summary').textContent='正在啟動語音收音…';status('pending','待補充');try{recognition.start();}catch(e){const message=e?.name==='NotAllowedError'?'麥克風權限未開啟，請檢查瀏覽器網站權限。':`語音收音未能啟動（${e?.name||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`;$('summary').textContent=message;status('pending','待補充');stop();}};
     listening=true;$('voice').setAttribute('aria-pressed','true');$('voice').textContent='🔊 播報提問…';
     if(speechOn&&'speechSynthesis'in window){const prompt=new SpeechSynthesisUtterance('請說出地址、地名或三碼郵遞區號');prompt.lang='zh-TW';prompt.onend=capture;window.speechSynthesis.cancel();window.speechSynthesis.speak(prompt);}else capture();
   });
