@@ -1,0 +1,3314 @@
+[
+  {
+    "postalCode": "100",
+    "county": "臺北市",
+    "areaName": "中正區",
+    "rawAreaName": "中正區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 3,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "103",
+    "county": "臺北市",
+    "areaName": "大同區",
+    "rawAreaName": "大同區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 4,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "104",
+    "county": "臺北市",
+    "areaName": "中山區",
+    "rawAreaName": "中山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 5,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "105",
+    "county": "臺北市",
+    "areaName": "松山區",
+    "rawAreaName": "松山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 6,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "106",
+    "county": "臺北市",
+    "areaName": "大安區",
+    "rawAreaName": "大安區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 7,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "108",
+    "county": "臺北市",
+    "areaName": "萬華區",
+    "rawAreaName": "萬華區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 8,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "110",
+    "county": "臺北市",
+    "areaName": "信義區",
+    "rawAreaName": "信義區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 9,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "111",
+    "county": "臺北市",
+    "areaName": "士林區",
+    "rawAreaName": "士林區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 10,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "112",
+    "county": "臺北市",
+    "areaName": "北投區",
+    "rawAreaName": "北投區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 11,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "114",
+    "county": "臺北市",
+    "areaName": "內湖區",
+    "rawAreaName": "內湖區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 12,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "115",
+    "county": "臺北市",
+    "areaName": "南港區",
+    "rawAreaName": "南港區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 13,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "116",
+    "county": "臺北市",
+    "areaName": "文山區",
+    "rawAreaName": "文山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 14,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "200",
+    "county": "基隆市",
+    "areaName": "仁愛區",
+    "rawAreaName": "仁愛區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 16,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "201",
+    "county": "基隆市",
+    "areaName": "信義區",
+    "rawAreaName": "信義區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 17,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "202",
+    "county": "基隆市",
+    "areaName": "中正區",
+    "rawAreaName": "中正區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 18,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "203",
+    "county": "基隆市",
+    "areaName": "中山區",
+    "rawAreaName": "中山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 19,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "204",
+    "county": "基隆市",
+    "areaName": "安樂區",
+    "rawAreaName": "安樂區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 20,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "205",
+    "county": "基隆市",
+    "areaName": "暖暖區",
+    "rawAreaName": "暖暖區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 21,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "206",
+    "county": "基隆市",
+    "areaName": "七堵區",
+    "rawAreaName": "七堵區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 22,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "207",
+    "county": "新北市",
+    "areaName": "萬里區",
+    "rawAreaName": "萬里區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 24,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "208",
+    "county": "新北市",
+    "areaName": "金山區",
+    "rawAreaName": "金山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 25,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "220",
+    "county": "新北市",
+    "areaName": "板橋區",
+    "rawAreaName": "板橋區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 26,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "221",
+    "county": "新北市",
+    "areaName": "汐止區",
+    "rawAreaName": "汐止區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 27,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "222",
+    "county": "新北市",
+    "areaName": "深坑區",
+    "rawAreaName": "深坑區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 28,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "223",
+    "county": "新北市",
+    "areaName": "石碇區",
+    "rawAreaName": "石碇區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 29,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "224",
+    "county": "新北市",
+    "areaName": "瑞芳區",
+    "rawAreaName": "瑞芳區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 30,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "226",
+    "county": "新北市",
+    "areaName": "平溪區",
+    "rawAreaName": "平溪區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 31,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "227",
+    "county": "新北市",
+    "areaName": "雙溪區",
+    "rawAreaName": "雙溪區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 32,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "228",
+    "county": "新北市",
+    "areaName": "貢寮區",
+    "rawAreaName": "貢寮區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 33,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "231",
+    "county": "新北市",
+    "areaName": "新店區",
+    "rawAreaName": "新店區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 34,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "232",
+    "county": "新北市",
+    "areaName": "坪林區",
+    "rawAreaName": "坪林區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 35,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "233",
+    "county": "新北市",
+    "areaName": "烏來區",
+    "rawAreaName": "烏來區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 36,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "234",
+    "county": "新北市",
+    "areaName": "永和區",
+    "rawAreaName": "永和區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 37,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "235",
+    "county": "新北市",
+    "areaName": "中和區",
+    "rawAreaName": "中和區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 38,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "236",
+    "county": "新北市",
+    "areaName": "土城區",
+    "rawAreaName": "土城區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 39,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "237",
+    "county": "新北市",
+    "areaName": "三峽區",
+    "rawAreaName": "三峽區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 40,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "238",
+    "county": "新北市",
+    "areaName": "樹林區",
+    "rawAreaName": "樹林區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 41,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "239",
+    "county": "新北市",
+    "areaName": "鶯歌區",
+    "rawAreaName": "鶯歌區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 42,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "241",
+    "county": "新北市",
+    "areaName": "三重區",
+    "rawAreaName": "三重區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 43,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "242",
+    "county": "新北市",
+    "areaName": "新莊區",
+    "rawAreaName": "新莊區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 44,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "243",
+    "county": "新北市",
+    "areaName": "泰山區",
+    "rawAreaName": "泰山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 45,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "244",
+    "county": "新北市",
+    "areaName": "林口區",
+    "rawAreaName": "林口區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 46,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "247",
+    "county": "新北市",
+    "areaName": "蘆洲區",
+    "rawAreaName": "蘆洲區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 47,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "248",
+    "county": "新北市",
+    "areaName": "五股區",
+    "rawAreaName": "五股區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 48,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "249",
+    "county": "新北市",
+    "areaName": "八里區",
+    "rawAreaName": "八里區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 49,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "251",
+    "county": "新北市",
+    "areaName": "淡水區",
+    "rawAreaName": "淡水區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 50,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "252",
+    "county": "新北市",
+    "areaName": "三芝區",
+    "rawAreaName": "三芝區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 51,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "253",
+    "county": "新北市",
+    "areaName": "石門區",
+    "rawAreaName": "石門區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 52,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "260",
+    "county": "宜蘭縣",
+    "areaName": "宜蘭",
+    "rawAreaName": "宜   蘭",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 54,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "261",
+    "county": "宜蘭縣",
+    "areaName": "頭城",
+    "rawAreaName": "頭   城",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 55,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "262",
+    "county": "宜蘭縣",
+    "areaName": "礁溪",
+    "rawAreaName": "礁   溪",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 56,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "263",
+    "county": "宜蘭縣",
+    "areaName": "壯圍",
+    "rawAreaName": "壯   圍",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 57,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "264",
+    "county": "宜蘭縣",
+    "areaName": "員山",
+    "rawAreaName": "員   山",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 58,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "265",
+    "county": "宜蘭縣",
+    "areaName": "羅東",
+    "rawAreaName": "羅   東",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 59,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "266",
+    "county": "宜蘭縣",
+    "areaName": "三星",
+    "rawAreaName": "三   星",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 60,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "267",
+    "county": "宜蘭縣",
+    "areaName": "大同",
+    "rawAreaName": "大   同",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 61,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "268",
+    "county": "宜蘭縣",
+    "areaName": "五結",
+    "rawAreaName": "五   結",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 62,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "269",
+    "county": "宜蘭縣",
+    "areaName": "冬山",
+    "rawAreaName": "冬   山",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 63,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "270",
+    "county": "宜蘭縣",
+    "areaName": "蘇澳",
+    "rawAreaName": "蘇   澳",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 64,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "272",
+    "county": "宜蘭縣",
+    "areaName": "南澳",
+    "rawAreaName": "南   澳",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 65,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "290",
+    "county": "宜蘭縣",
+    "areaName": "釣魚臺列嶼",
+    "rawAreaName": "釣魚臺列嶼",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 66,
+    "sourceColumn": 1
+  },
+  {
+    "postalCode": "300",
+    "county": "新竹市",
+    "areaName": "新竹市",
+    "rawAreaName": "新竹市",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 2,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "302",
+    "county": "新竹縣",
+    "areaName": "竹北",
+    "rawAreaName": "竹   北",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 4,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "303",
+    "county": "新竹縣",
+    "areaName": "湖口",
+    "rawAreaName": "湖   口",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 5,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "304",
+    "county": "新竹縣",
+    "areaName": "新豐",
+    "rawAreaName": "新   豐",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 6,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "305",
+    "county": "新竹縣",
+    "areaName": "新埔",
+    "rawAreaName": "新   埔",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 7,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "306",
+    "county": "新竹縣",
+    "areaName": "關西",
+    "rawAreaName": "關   西",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 8,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "307",
+    "county": "新竹縣",
+    "areaName": "芎林",
+    "rawAreaName": "芎   林",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 9,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "308",
+    "county": "新竹縣",
+    "areaName": "寶山",
+    "rawAreaName": "寶   山",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 10,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "310",
+    "county": "新竹縣",
+    "areaName": "竹東",
+    "rawAreaName": "竹   東",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 11,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "311",
+    "county": "新竹縣",
+    "areaName": "五峰",
+    "rawAreaName": "五   峰",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 12,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "312",
+    "county": "新竹縣",
+    "areaName": "橫山",
+    "rawAreaName": "橫   山",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 13,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "313",
+    "county": "新竹縣",
+    "areaName": "尖石",
+    "rawAreaName": "尖   石",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 14,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "314",
+    "county": "新竹縣",
+    "areaName": "北埔",
+    "rawAreaName": "北   埔",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 15,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "315",
+    "county": "新竹縣",
+    "areaName": "峨眉",
+    "rawAreaName": "峨   眉",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 16,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "320",
+    "county": "桃園市",
+    "areaName": "中壢區",
+    "rawAreaName": "中壢區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 18,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "324",
+    "county": "桃園市",
+    "areaName": "平鎮區",
+    "rawAreaName": "平鎮區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 19,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "325",
+    "county": "桃園市",
+    "areaName": "龍潭區",
+    "rawAreaName": "龍潭區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 20,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "326",
+    "county": "桃園市",
+    "areaName": "楊梅區",
+    "rawAreaName": "楊梅區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 21,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "327",
+    "county": "桃園市",
+    "areaName": "新屋區",
+    "rawAreaName": "新屋區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 22,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "328",
+    "county": "桃園市",
+    "areaName": "觀音區",
+    "rawAreaName": "觀音區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 23,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "330",
+    "county": "桃園市",
+    "areaName": "桃園區",
+    "rawAreaName": "桃園區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 24,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "333",
+    "county": "桃園市",
+    "areaName": "龜山區",
+    "rawAreaName": "龜山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 25,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "334",
+    "county": "桃園市",
+    "areaName": "八德區",
+    "rawAreaName": "八德區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 26,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "335",
+    "county": "桃園市",
+    "areaName": "大溪區",
+    "rawAreaName": "大溪區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 27,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "336",
+    "county": "桃園市",
+    "areaName": "復興區",
+    "rawAreaName": "復興區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 28,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "337",
+    "county": "桃園市",
+    "areaName": "大園區",
+    "rawAreaName": "大園區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 29,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "338",
+    "county": "桃園市",
+    "areaName": "蘆竹區",
+    "rawAreaName": "蘆竹區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 30,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "350",
+    "county": "苗栗縣",
+    "areaName": "竹南",
+    "rawAreaName": "竹   南",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 32,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "351",
+    "county": "苗栗縣",
+    "areaName": "頭份",
+    "rawAreaName": "頭   份",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 33,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "352",
+    "county": "苗栗縣",
+    "areaName": "三灣",
+    "rawAreaName": "三   灣",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 34,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "353",
+    "county": "苗栗縣",
+    "areaName": "南庄",
+    "rawAreaName": "南   庄",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 35,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "354",
+    "county": "苗栗縣",
+    "areaName": "獅潭",
+    "rawAreaName": "獅   潭",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 36,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "356",
+    "county": "苗栗縣",
+    "areaName": "後龍",
+    "rawAreaName": "後   龍",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 37,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "357",
+    "county": "苗栗縣",
+    "areaName": "通霄",
+    "rawAreaName": "通   霄",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 38,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "358",
+    "county": "苗栗縣",
+    "areaName": "苑裡",
+    "rawAreaName": "苑   裡",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 39,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "360",
+    "county": "苗栗縣",
+    "areaName": "苗栗",
+    "rawAreaName": "苗   栗",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 40,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "361",
+    "county": "苗栗縣",
+    "areaName": "造橋",
+    "rawAreaName": "造   橋",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 41,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "362",
+    "county": "苗栗縣",
+    "areaName": "頭屋",
+    "rawAreaName": "頭   屋",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 42,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "363",
+    "county": "苗栗縣",
+    "areaName": "公館",
+    "rawAreaName": "公   館",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 43,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "364",
+    "county": "苗栗縣",
+    "areaName": "大湖",
+    "rawAreaName": "大   湖",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 44,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "365",
+    "county": "苗栗縣",
+    "areaName": "泰安",
+    "rawAreaName": "泰   安",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 45,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "366",
+    "county": "苗栗縣",
+    "areaName": "銅鑼",
+    "rawAreaName": "銅   鑼",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 46,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "367",
+    "county": "苗栗縣",
+    "areaName": "三義",
+    "rawAreaName": "三   義",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 47,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "368",
+    "county": "苗栗縣",
+    "areaName": "西湖",
+    "rawAreaName": "西   湖",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 48,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "369",
+    "county": "苗栗縣",
+    "areaName": "卓蘭",
+    "rawAreaName": "卓   蘭",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 49,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "400",
+    "county": "臺中市",
+    "areaName": "中區",
+    "rawAreaName": "中   區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 51,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "401",
+    "county": "臺中市",
+    "areaName": "東區",
+    "rawAreaName": "東   區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 52,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "402",
+    "county": "臺中市",
+    "areaName": "南區",
+    "rawAreaName": "南   區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 53,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "403",
+    "county": "臺中市",
+    "areaName": "西區",
+    "rawAreaName": "西   區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 54,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "404",
+    "county": "臺中市",
+    "areaName": "北區",
+    "rawAreaName": "北   區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 55,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "406",
+    "county": "臺中市",
+    "areaName": "北屯區",
+    "rawAreaName": "北屯區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 56,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "407",
+    "county": "臺中市",
+    "areaName": "西屯區",
+    "rawAreaName": "西屯區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 57,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "408",
+    "county": "臺中市",
+    "areaName": "南屯區",
+    "rawAreaName": "南屯區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 58,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "411",
+    "county": "臺中市",
+    "areaName": "太平區",
+    "rawAreaName": "太平區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 59,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "412",
+    "county": "臺中市",
+    "areaName": "大里區",
+    "rawAreaName": "大里區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 60,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "413",
+    "county": "臺中市",
+    "areaName": "霧峰區",
+    "rawAreaName": "霧峰區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 61,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "414",
+    "county": "臺中市",
+    "areaName": "烏日區",
+    "rawAreaName": "烏日區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 62,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "420",
+    "county": "臺中市",
+    "areaName": "豐原區",
+    "rawAreaName": "豐原區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 63,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "421",
+    "county": "臺中市",
+    "areaName": "后里區",
+    "rawAreaName": "后里區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 64,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "422",
+    "county": "臺中市",
+    "areaName": "石岡區",
+    "rawAreaName": "石岡區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 65,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "423",
+    "county": "臺中市",
+    "areaName": "東勢區",
+    "rawAreaName": "東勢區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 66,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "424",
+    "county": "臺中市",
+    "areaName": "和平區",
+    "rawAreaName": "和平區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 67,
+    "sourceColumn": 4
+  },
+  {
+    "postalCode": "426",
+    "county": "臺中市",
+    "areaName": "新社區",
+    "rawAreaName": "新社區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 2,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "427",
+    "county": "臺中市",
+    "areaName": "潭子區",
+    "rawAreaName": "潭子區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 3,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "428",
+    "county": "臺中市",
+    "areaName": "大雅區",
+    "rawAreaName": "大雅區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 4,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "429",
+    "county": "臺中市",
+    "areaName": "神岡區",
+    "rawAreaName": "神岡區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 5,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "432",
+    "county": "臺中市",
+    "areaName": "大肚區",
+    "rawAreaName": "大肚區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 6,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "433",
+    "county": "臺中市",
+    "areaName": "沙鹿區",
+    "rawAreaName": "沙鹿區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 7,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "434",
+    "county": "臺中市",
+    "areaName": "龍井區",
+    "rawAreaName": "龍井區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 8,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "435",
+    "county": "臺中市",
+    "areaName": "梧棲區",
+    "rawAreaName": "梧棲區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 9,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "436",
+    "county": "臺中市",
+    "areaName": "清水區",
+    "rawAreaName": "清水區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 10,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "437",
+    "county": "臺中市",
+    "areaName": "大甲區",
+    "rawAreaName": "大甲區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 11,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "438",
+    "county": "臺中市",
+    "areaName": "外埔區",
+    "rawAreaName": "外埔區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 12,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "439",
+    "county": "臺中市",
+    "areaName": "大安區",
+    "rawAreaName": "大安區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 13,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "500",
+    "county": "彰化縣",
+    "areaName": "彰化",
+    "rawAreaName": "彰   化",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 15,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "502",
+    "county": "彰化縣",
+    "areaName": "芬園",
+    "rawAreaName": "芬   園",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 16,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "503",
+    "county": "彰化縣",
+    "areaName": "花壇",
+    "rawAreaName": "花   壇",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 17,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "504",
+    "county": "彰化縣",
+    "areaName": "秀水",
+    "rawAreaName": "秀   水",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 18,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "505",
+    "county": "彰化縣",
+    "areaName": "鹿港",
+    "rawAreaName": "鹿   港",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 19,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "506",
+    "county": "彰化縣",
+    "areaName": "福興",
+    "rawAreaName": "福   興",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 20,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "507",
+    "county": "彰化縣",
+    "areaName": "線西",
+    "rawAreaName": "線   西",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 21,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "508",
+    "county": "彰化縣",
+    "areaName": "和美",
+    "rawAreaName": "和   美",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 22,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "509",
+    "county": "彰化縣",
+    "areaName": "伸港",
+    "rawAreaName": "伸   港",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 23,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "510",
+    "county": "彰化縣",
+    "areaName": "員林",
+    "rawAreaName": "員   林",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 24,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "511",
+    "county": "彰化縣",
+    "areaName": "社頭",
+    "rawAreaName": "社   頭",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 25,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "512",
+    "county": "彰化縣",
+    "areaName": "永靖",
+    "rawAreaName": "永   靖",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 26,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "513",
+    "county": "彰化縣",
+    "areaName": "埔心",
+    "rawAreaName": "埔   心",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 27,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "514",
+    "county": "彰化縣",
+    "areaName": "溪湖",
+    "rawAreaName": "溪   湖",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 28,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "515",
+    "county": "彰化縣",
+    "areaName": "大村",
+    "rawAreaName": "大   村",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 29,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "516",
+    "county": "彰化縣",
+    "areaName": "埔鹽",
+    "rawAreaName": "埔   鹽",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 30,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "520",
+    "county": "彰化縣",
+    "areaName": "田中",
+    "rawAreaName": "田   中",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 31,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "521",
+    "county": "彰化縣",
+    "areaName": "北斗",
+    "rawAreaName": "北   斗",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 32,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "522",
+    "county": "彰化縣",
+    "areaName": "田尾",
+    "rawAreaName": "田   尾",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 33,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "523",
+    "county": "彰化縣",
+    "areaName": "埤頭",
+    "rawAreaName": "埤   頭",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 34,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "524",
+    "county": "彰化縣",
+    "areaName": "溪州",
+    "rawAreaName": "溪   州",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 35,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "525",
+    "county": "彰化縣",
+    "areaName": "竹塘",
+    "rawAreaName": "竹   塘",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 36,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "526",
+    "county": "彰化縣",
+    "areaName": "二林",
+    "rawAreaName": "二   林",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 37,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "527",
+    "county": "彰化縣",
+    "areaName": "大城",
+    "rawAreaName": "大   城",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 38,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "528",
+    "county": "彰化縣",
+    "areaName": "芳苑",
+    "rawAreaName": "芳   苑",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 39,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "530",
+    "county": "彰化縣",
+    "areaName": "二水",
+    "rawAreaName": "二   水",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 40,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "540",
+    "county": "南投縣",
+    "areaName": "南投",
+    "rawAreaName": "南   投",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 42,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "541",
+    "county": "南投縣",
+    "areaName": "中寮",
+    "rawAreaName": "中   寮",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 43,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "542",
+    "county": "南投縣",
+    "areaName": "草屯",
+    "rawAreaName": "草   屯",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 44,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "544",
+    "county": "南投縣",
+    "areaName": "國姓",
+    "rawAreaName": "國   姓",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 45,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "545",
+    "county": "南投縣",
+    "areaName": "埔里",
+    "rawAreaName": "埔   里",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 46,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "546",
+    "county": "南投縣",
+    "areaName": "仁愛",
+    "rawAreaName": "仁   愛",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 47,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "551",
+    "county": "南投縣",
+    "areaName": "名間",
+    "rawAreaName": "名   間",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 48,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "552",
+    "county": "南投縣",
+    "areaName": "集集",
+    "rawAreaName": "集   集",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 49,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "553",
+    "county": "南投縣",
+    "areaName": "水里",
+    "rawAreaName": "水   里",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 50,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "555",
+    "county": "南投縣",
+    "areaName": "魚池",
+    "rawAreaName": "魚   池",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 51,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "556",
+    "county": "南投縣",
+    "areaName": "信義",
+    "rawAreaName": "信   義",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 52,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "557",
+    "county": "南投縣",
+    "areaName": "竹山",
+    "rawAreaName": "竹   山",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 53,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "558",
+    "county": "南投縣",
+    "areaName": "鹿谷",
+    "rawAreaName": "鹿   谷",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 54,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "600",
+    "county": "嘉義市",
+    "areaName": "嘉義市",
+    "rawAreaName": "嘉義市",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 55,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "602",
+    "county": "嘉義縣",
+    "areaName": "番路",
+    "rawAreaName": "番   路",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 57,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "603",
+    "county": "嘉義縣",
+    "areaName": "梅山",
+    "rawAreaName": "梅   山",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 58,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "604",
+    "county": "嘉義縣",
+    "areaName": "竹崎",
+    "rawAreaName": "竹   崎",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 59,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "605",
+    "county": "嘉義縣",
+    "areaName": "阿里山",
+    "rawAreaName": "阿里山",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 60,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "606",
+    "county": "嘉義縣",
+    "areaName": "中埔",
+    "rawAreaName": "中   埔",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 61,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "607",
+    "county": "嘉義縣",
+    "areaName": "大埔",
+    "rawAreaName": "大   埔",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 62,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "608",
+    "county": "嘉義縣",
+    "areaName": "水上",
+    "rawAreaName": "水   上",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 63,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "611",
+    "county": "嘉義縣",
+    "areaName": "鹿草",
+    "rawAreaName": "鹿   草",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 64,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "612",
+    "county": "嘉義縣",
+    "areaName": "太保",
+    "rawAreaName": "太   保",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 65,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "613",
+    "county": "嘉義縣",
+    "areaName": "朴子",
+    "rawAreaName": "朴   子",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 66,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "614",
+    "county": "嘉義縣",
+    "areaName": "東石",
+    "rawAreaName": "東   石",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 67,
+    "sourceColumn": 7
+  },
+  {
+    "postalCode": "615",
+    "county": "嘉義縣",
+    "areaName": "六腳",
+    "rawAreaName": "六   腳",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 2,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "616",
+    "county": "嘉義縣",
+    "areaName": "新港",
+    "rawAreaName": "新   港",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 3,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "621",
+    "county": "嘉義縣",
+    "areaName": "民雄",
+    "rawAreaName": "民   雄",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 4,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "622",
+    "county": "嘉義縣",
+    "areaName": "大林",
+    "rawAreaName": "大   林",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 5,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "623",
+    "county": "嘉義縣",
+    "areaName": "溪口",
+    "rawAreaName": "溪   口",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 6,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "624",
+    "county": "嘉義縣",
+    "areaName": "義竹",
+    "rawAreaName": "義   竹",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 7,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "625",
+    "county": "嘉義縣",
+    "areaName": "布袋",
+    "rawAreaName": "布   袋",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 8,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "630",
+    "county": "雲林縣",
+    "areaName": "斗南",
+    "rawAreaName": "斗   南",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 10,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "631",
+    "county": "雲林縣",
+    "areaName": "大埤",
+    "rawAreaName": "大   埤",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 11,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "632",
+    "county": "雲林縣",
+    "areaName": "虎尾",
+    "rawAreaName": "虎   尾",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 12,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "633",
+    "county": "雲林縣",
+    "areaName": "土庫",
+    "rawAreaName": "土   庫",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 13,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "634",
+    "county": "雲林縣",
+    "areaName": "褒忠",
+    "rawAreaName": "褒   忠",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 14,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "635",
+    "county": "雲林縣",
+    "areaName": "東勢",
+    "rawAreaName": "東   勢",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 15,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "636",
+    "county": "雲林縣",
+    "areaName": "臺西",
+    "rawAreaName": "臺   西",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 16,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "637",
+    "county": "雲林縣",
+    "areaName": "崙背",
+    "rawAreaName": "崙   背",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 17,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "638",
+    "county": "雲林縣",
+    "areaName": "麥寮",
+    "rawAreaName": "麥   寮",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 18,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "640",
+    "county": "雲林縣",
+    "areaName": "斗六",
+    "rawAreaName": "斗   六",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 19,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "643",
+    "county": "雲林縣",
+    "areaName": "林內",
+    "rawAreaName": "林   內",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 20,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "646",
+    "county": "雲林縣",
+    "areaName": "古坑",
+    "rawAreaName": "古   坑",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 21,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "647",
+    "county": "雲林縣",
+    "areaName": "莿桐",
+    "rawAreaName": "莿   桐",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 22,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "648",
+    "county": "雲林縣",
+    "areaName": "西螺",
+    "rawAreaName": "西   螺",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 23,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "649",
+    "county": "雲林縣",
+    "areaName": "二崙",
+    "rawAreaName": "二   崙",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 24,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "651",
+    "county": "雲林縣",
+    "areaName": "北港",
+    "rawAreaName": "北   港",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 25,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "652",
+    "county": "雲林縣",
+    "areaName": "水林",
+    "rawAreaName": "水   林",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 26,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "653",
+    "county": "雲林縣",
+    "areaName": "口湖",
+    "rawAreaName": "口   湖",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 27,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "654",
+    "county": "雲林縣",
+    "areaName": "四湖",
+    "rawAreaName": "四   湖",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 28,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "655",
+    "county": "雲林縣",
+    "areaName": "元長",
+    "rawAreaName": "元   長",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 29,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "700",
+    "county": "臺南市",
+    "areaName": "中西區",
+    "rawAreaName": "中西 區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 31,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "701",
+    "county": "臺南市",
+    "areaName": "東區",
+    "rawAreaName": "東   區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 32,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "702",
+    "county": "臺南市",
+    "areaName": "南區",
+    "rawAreaName": "南   區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 33,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "704",
+    "county": "臺南市",
+    "areaName": "北區",
+    "rawAreaName": "北   區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 34,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "708",
+    "county": "臺南市",
+    "areaName": "安平區",
+    "rawAreaName": "安平區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 35,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "709",
+    "county": "臺南市",
+    "areaName": "安南區",
+    "rawAreaName": "安南區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 36,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "710",
+    "county": "臺南市",
+    "areaName": "永康區",
+    "rawAreaName": "永康區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 37,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "711",
+    "county": "臺南市",
+    "areaName": "歸仁區",
+    "rawAreaName": "歸仁區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 38,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "712",
+    "county": "臺南市",
+    "areaName": "新化區",
+    "rawAreaName": "新化區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 39,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "713",
+    "county": "臺南市",
+    "areaName": "左鎮區",
+    "rawAreaName": "左鎮區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 40,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "714",
+    "county": "臺南市",
+    "areaName": "玉井區",
+    "rawAreaName": "玉井區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 41,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "715",
+    "county": "臺南市",
+    "areaName": "楠西區",
+    "rawAreaName": "楠西區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 42,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "716",
+    "county": "臺南市",
+    "areaName": "南化區",
+    "rawAreaName": "南化區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 43,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "717",
+    "county": "臺南市",
+    "areaName": "仁德區",
+    "rawAreaName": "仁德區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 44,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "718",
+    "county": "臺南市",
+    "areaName": "關廟區",
+    "rawAreaName": "關廟區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 45,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "719",
+    "county": "臺南市",
+    "areaName": "龍崎區",
+    "rawAreaName": "龍崎區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 46,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "720",
+    "county": "臺南市",
+    "areaName": "官田區",
+    "rawAreaName": "官田區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 47,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "721",
+    "county": "臺南市",
+    "areaName": "麻豆區",
+    "rawAreaName": "麻豆區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 48,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "722",
+    "county": "臺南市",
+    "areaName": "佳里區",
+    "rawAreaName": "佳里區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 49,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "723",
+    "county": "臺南市",
+    "areaName": "西港區",
+    "rawAreaName": "西港區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 50,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "724",
+    "county": "臺南市",
+    "areaName": "七股區",
+    "rawAreaName": "七 股區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 51,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "725",
+    "county": "臺南市",
+    "areaName": "將軍區",
+    "rawAreaName": "將軍區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 52,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "726",
+    "county": "臺南市",
+    "areaName": "學甲區",
+    "rawAreaName": "學甲區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 53,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "727",
+    "county": "臺南市",
+    "areaName": "北門區",
+    "rawAreaName": "北門區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 54,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "730",
+    "county": "臺南市",
+    "areaName": "新營區",
+    "rawAreaName": "新營區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 55,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "731",
+    "county": "臺南市",
+    "areaName": "後壁區",
+    "rawAreaName": "後壁區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 56,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "732",
+    "county": "臺南市",
+    "areaName": "白河區",
+    "rawAreaName": "白河區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 57,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "733",
+    "county": "臺南市",
+    "areaName": "東山區",
+    "rawAreaName": "東山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 58,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "734",
+    "county": "臺南市",
+    "areaName": "六甲區",
+    "rawAreaName": "六甲區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 59,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "735",
+    "county": "臺南市",
+    "areaName": "下營區",
+    "rawAreaName": "下營區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 60,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "736",
+    "county": "臺南市",
+    "areaName": "柳營區",
+    "rawAreaName": "柳營區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 61,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "737",
+    "county": "臺南市",
+    "areaName": "鹽水區",
+    "rawAreaName": "鹽水區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 62,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "741",
+    "county": "臺南市",
+    "areaName": "善化區",
+    "rawAreaName": "善化區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 63,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "742",
+    "county": "臺南市",
+    "areaName": "大內區",
+    "rawAreaName": "大內區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 64,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "743",
+    "county": "臺南市",
+    "areaName": "山上區",
+    "rawAreaName": "山上區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 65,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "744",
+    "county": "臺南市",
+    "areaName": "新市區",
+    "rawAreaName": "新市區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 66,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "745",
+    "county": "臺南市",
+    "areaName": "安定區",
+    "rawAreaName": "安定區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 67,
+    "sourceColumn": 10
+  },
+  {
+    "postalCode": "800",
+    "county": "高雄市",
+    "areaName": "新興區",
+    "rawAreaName": "新興區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 3,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "801",
+    "county": "高雄市",
+    "areaName": "前金區",
+    "rawAreaName": "前金區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 4,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "802",
+    "county": "高雄市",
+    "areaName": "苓雅區",
+    "rawAreaName": "苓雅區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 5,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "803",
+    "county": "高雄市",
+    "areaName": "鹽埕區",
+    "rawAreaName": "鹽埕區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 6,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "804",
+    "county": "高雄市",
+    "areaName": "鼓山區",
+    "rawAreaName": "鼓山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 7,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "805",
+    "county": "高雄市",
+    "areaName": "旗津區",
+    "rawAreaName": "旗津區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 8,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "806",
+    "county": "高雄市",
+    "areaName": "前鎮區",
+    "rawAreaName": "前鎮區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 9,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "807",
+    "county": "高雄市",
+    "areaName": "三民區",
+    "rawAreaName": "三民區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 10,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "811",
+    "county": "高雄市",
+    "areaName": "楠梓區",
+    "rawAreaName": "楠梓區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 11,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "812",
+    "county": "高雄市",
+    "areaName": "小港區",
+    "rawAreaName": "小港區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 12,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "813",
+    "county": "高雄市",
+    "areaName": "左營區",
+    "rawAreaName": "左營區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 13,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "814",
+    "county": "高雄市",
+    "areaName": "仁武區",
+    "rawAreaName": "仁武區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 14,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "815",
+    "county": "高雄市",
+    "areaName": "大社區",
+    "rawAreaName": "大社區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 15,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "820",
+    "county": "高雄市",
+    "areaName": "岡山區",
+    "rawAreaName": "岡山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 16,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "821",
+    "county": "高雄市",
+    "areaName": "路竹區",
+    "rawAreaName": "路竹區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 17,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "822",
+    "county": "高雄市",
+    "areaName": "阿蓮區",
+    "rawAreaName": "阿蓮區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 18,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "823",
+    "county": "高雄市",
+    "areaName": "田寮區",
+    "rawAreaName": "田寮區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 19,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "824",
+    "county": "高雄市",
+    "areaName": "燕巢區",
+    "rawAreaName": "燕巢區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 20,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "825",
+    "county": "高雄市",
+    "areaName": "橋頭區",
+    "rawAreaName": "橋頭區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 21,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "826",
+    "county": "高雄市",
+    "areaName": "梓官區",
+    "rawAreaName": "梓官區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 22,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "827",
+    "county": "高雄市",
+    "areaName": "彌陀區",
+    "rawAreaName": "彌陀區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 23,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "828",
+    "county": "高雄市",
+    "areaName": "永安區",
+    "rawAreaName": "永安區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 24,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "829",
+    "county": "高雄市",
+    "areaName": "湖內區",
+    "rawAreaName": "湖內區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 25,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "830",
+    "county": "高雄市",
+    "areaName": "鳳山區",
+    "rawAreaName": "鳳山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 26,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "831",
+    "county": "高雄市",
+    "areaName": "大寮區",
+    "rawAreaName": "大寮區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 27,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "832",
+    "county": "高雄市",
+    "areaName": "林園區",
+    "rawAreaName": "林園區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 28,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "833",
+    "county": "高雄市",
+    "areaName": "鳥松區",
+    "rawAreaName": "鳥松區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 29,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "840",
+    "county": "高雄市",
+    "areaName": "大樹區",
+    "rawAreaName": "大樹區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 30,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "842",
+    "county": "高雄市",
+    "areaName": "旗山區",
+    "rawAreaName": "旗山區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 31,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "843",
+    "county": "高雄市",
+    "areaName": "美濃區",
+    "rawAreaName": "美濃區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 32,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "844",
+    "county": "高雄市",
+    "areaName": "六龜區",
+    "rawAreaName": "六龜區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 33,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "845",
+    "county": "高雄市",
+    "areaName": "內門區",
+    "rawAreaName": "內門區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 34,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "846",
+    "county": "高雄市",
+    "areaName": "杉林區",
+    "rawAreaName": "杉林區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 35,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "847",
+    "county": "高雄市",
+    "areaName": "甲仙區",
+    "rawAreaName": "甲仙區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 36,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "848",
+    "county": "高雄市",
+    "areaName": "桃源區",
+    "rawAreaName": "桃源區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 37,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "849",
+    "county": "高雄市",
+    "areaName": "那瑪夏區",
+    "rawAreaName": "那瑪夏區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 38,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "851",
+    "county": "高雄市",
+    "areaName": "茂林區",
+    "rawAreaName": "茂林區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 39,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "852",
+    "county": "高雄市",
+    "areaName": "茄萣區",
+    "rawAreaName": "茄萣區",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 40,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "817",
+    "county": "南海諸島",
+    "areaName": "東沙",
+    "rawAreaName": "東    沙",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 42,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "819",
+    "county": "南海諸島",
+    "areaName": "南沙",
+    "rawAreaName": "南    沙",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 43,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "880",
+    "county": "澎湖縣",
+    "areaName": "馬公",
+    "rawAreaName": "馬   公",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 45,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "881",
+    "county": "澎湖縣",
+    "areaName": "西嶼",
+    "rawAreaName": "西   嶼",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 46,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "882",
+    "county": "澎湖縣",
+    "areaName": "望安",
+    "rawAreaName": "望   安",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 47,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "883",
+    "county": "澎湖縣",
+    "areaName": "七美",
+    "rawAreaName": "七   美",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 48,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "884",
+    "county": "澎湖縣",
+    "areaName": "白沙",
+    "rawAreaName": "白   沙",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 49,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "885",
+    "county": "澎湖縣",
+    "areaName": "湖西",
+    "rawAreaName": "湖   西",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 50,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "900",
+    "county": "屏東縣",
+    "areaName": "屏東",
+    "rawAreaName": "屏   東",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 52,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "901",
+    "county": "屏東縣",
+    "areaName": "三地門",
+    "rawAreaName": "三地門",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 53,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "902",
+    "county": "屏東縣",
+    "areaName": "霧臺",
+    "rawAreaName": "霧   臺",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 54,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "903",
+    "county": "屏東縣",
+    "areaName": "瑪家",
+    "rawAreaName": "瑪   家",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 55,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "904",
+    "county": "屏東縣",
+    "areaName": "九如",
+    "rawAreaName": "九   如",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 56,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "905",
+    "county": "屏東縣",
+    "areaName": "里港",
+    "rawAreaName": "里   港",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 57,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "906",
+    "county": "屏東縣",
+    "areaName": "高樹",
+    "rawAreaName": "高   樹",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 58,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "907",
+    "county": "屏東縣",
+    "areaName": "鹽埔",
+    "rawAreaName": "鹽  埔",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 59,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "908",
+    "county": "屏東縣",
+    "areaName": "長治",
+    "rawAreaName": "長   治",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 60,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "909",
+    "county": "屏東縣",
+    "areaName": "麟洛",
+    "rawAreaName": "麟   洛",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 61,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "911",
+    "county": "屏東縣",
+    "areaName": "竹田",
+    "rawAreaName": "竹   田",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 62,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "912",
+    "county": "屏東縣",
+    "areaName": "內埔",
+    "rawAreaName": "內   埔",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 63,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "913",
+    "county": "屏東縣",
+    "areaName": "萬丹",
+    "rawAreaName": "萬   丹",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 64,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "920",
+    "county": "屏東縣",
+    "areaName": "潮州",
+    "rawAreaName": "潮   州",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 65,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "921",
+    "county": "屏東縣",
+    "areaName": "泰武",
+    "rawAreaName": "泰   武",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 66,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "922",
+    "county": "屏東縣",
+    "areaName": "來義",
+    "rawAreaName": "來   義",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 67,
+    "sourceColumn": 13
+  },
+  {
+    "postalCode": "923",
+    "county": "屏東縣",
+    "areaName": "萬巒",
+    "rawAreaName": "萬   巒",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 2,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "924",
+    "county": "屏東縣",
+    "areaName": "崁頂",
+    "rawAreaName": "崁   頂",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 3,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "925",
+    "county": "屏東縣",
+    "areaName": "新埤",
+    "rawAreaName": "新   埤",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 4,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "926",
+    "county": "屏東縣",
+    "areaName": "南州",
+    "rawAreaName": "南   州",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 5,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "927",
+    "county": "屏東縣",
+    "areaName": "林邊",
+    "rawAreaName": "林   邊",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 6,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "928",
+    "county": "屏東縣",
+    "areaName": "東港",
+    "rawAreaName": "東   港",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 7,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "929",
+    "county": "屏東縣",
+    "areaName": "琉球",
+    "rawAreaName": "琉   球",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 8,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "931",
+    "county": "屏東縣",
+    "areaName": "佳冬",
+    "rawAreaName": "佳   冬",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 9,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "932",
+    "county": "屏東縣",
+    "areaName": "新園",
+    "rawAreaName": "新   園",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 10,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "940",
+    "county": "屏東縣",
+    "areaName": "枋寮",
+    "rawAreaName": "枋   寮",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 11,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "941",
+    "county": "屏東縣",
+    "areaName": "枋山",
+    "rawAreaName": "枋   山",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 12,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "942",
+    "county": "屏東縣",
+    "areaName": "春日",
+    "rawAreaName": "春   日",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 13,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "943",
+    "county": "屏東縣",
+    "areaName": "獅子",
+    "rawAreaName": "獅   子",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 14,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "944",
+    "county": "屏東縣",
+    "areaName": "車城",
+    "rawAreaName": "車   城",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 15,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "945",
+    "county": "屏東縣",
+    "areaName": "牡丹",
+    "rawAreaName": "牡   丹",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 16,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "946",
+    "county": "屏東縣",
+    "areaName": "恆春",
+    "rawAreaName": "恆   春",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 17,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "947",
+    "county": "屏東縣",
+    "areaName": "滿州",
+    "rawAreaName": "滿   州",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 18,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "950",
+    "county": "臺東縣",
+    "areaName": "臺東",
+    "rawAreaName": "臺   東",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 20,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "951",
+    "county": "臺東縣",
+    "areaName": "綠島",
+    "rawAreaName": "綠   島",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 21,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "952",
+    "county": "臺東縣",
+    "areaName": "蘭嶼",
+    "rawAreaName": "蘭   嶼",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 22,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "953",
+    "county": "臺東縣",
+    "areaName": "延平",
+    "rawAreaName": "延   平",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 23,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "954",
+    "county": "臺東縣",
+    "areaName": "卑南",
+    "rawAreaName": "卑   南",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 24,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "955",
+    "county": "臺東縣",
+    "areaName": "鹿野",
+    "rawAreaName": "鹿   野",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 25,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "956",
+    "county": "臺東縣",
+    "areaName": "關山",
+    "rawAreaName": "關   山",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 26,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "957",
+    "county": "臺東縣",
+    "areaName": "海端",
+    "rawAreaName": "海   端",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 27,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "958",
+    "county": "臺東縣",
+    "areaName": "池上",
+    "rawAreaName": "池   上",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 28,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "959",
+    "county": "臺東縣",
+    "areaName": "東河",
+    "rawAreaName": "東   河",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 29,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "961",
+    "county": "臺東縣",
+    "areaName": "成功",
+    "rawAreaName": "成   功",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 30,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "962",
+    "county": "臺東縣",
+    "areaName": "長濱",
+    "rawAreaName": "長   濱",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 31,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "963",
+    "county": "臺東縣",
+    "areaName": "太麻里",
+    "rawAreaName": "太麻里",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 32,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "964",
+    "county": "臺東縣",
+    "areaName": "金峰",
+    "rawAreaName": "金   峰",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 33,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "965",
+    "county": "臺東縣",
+    "areaName": "大武",
+    "rawAreaName": "大   武",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 34,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "966",
+    "county": "臺東縣",
+    "areaName": "達仁",
+    "rawAreaName": "達   仁",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 35,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "970",
+    "county": "花蓮縣",
+    "areaName": "花蓮",
+    "rawAreaName": "花   蓮",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 37,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "971",
+    "county": "花蓮縣",
+    "areaName": "新城",
+    "rawAreaName": "新   城",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 38,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "972",
+    "county": "花蓮縣",
+    "areaName": "秀林",
+    "rawAreaName": "秀   林",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 39,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "973",
+    "county": "花蓮縣",
+    "areaName": "吉安",
+    "rawAreaName": "吉   安",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 40,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "974",
+    "county": "花蓮縣",
+    "areaName": "壽豐",
+    "rawAreaName": "壽   豐",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 41,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "975",
+    "county": "花蓮縣",
+    "areaName": "鳳林",
+    "rawAreaName": "鳳   林",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 42,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "976",
+    "county": "花蓮縣",
+    "areaName": "光復",
+    "rawAreaName": "光   復",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 43,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "977",
+    "county": "花蓮縣",
+    "areaName": "豐濱",
+    "rawAreaName": "豐   濱",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 44,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "978",
+    "county": "花蓮縣",
+    "areaName": "瑞穗",
+    "rawAreaName": "瑞   穗",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 45,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "979",
+    "county": "花蓮縣",
+    "areaName": "萬榮",
+    "rawAreaName": "萬   榮",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 46,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "981",
+    "county": "花蓮縣",
+    "areaName": "玉里",
+    "rawAreaName": "玉   里",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 47,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "982",
+    "county": "花蓮縣",
+    "areaName": "卓溪",
+    "rawAreaName": "卓   溪",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 48,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "983",
+    "county": "花蓮縣",
+    "areaName": "富里",
+    "rawAreaName": "富   里",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 49,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "890",
+    "county": "金門縣",
+    "areaName": "金沙",
+    "rawAreaName": "金   沙",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 51,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "891",
+    "county": "金門縣",
+    "areaName": "金湖",
+    "rawAreaName": "金   湖",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 52,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "892",
+    "county": "金門縣",
+    "areaName": "金寧",
+    "rawAreaName": "金   寧",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 53,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "893",
+    "county": "金門縣",
+    "areaName": "金城",
+    "rawAreaName": "金   城",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 54,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "894",
+    "county": "金門縣",
+    "areaName": "烈嶼",
+    "rawAreaName": "烈   嶼",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 55,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "896",
+    "county": "金門縣",
+    "areaName": "烏坵",
+    "rawAreaName": "烏   坵",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 56,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "209",
+    "county": "連江縣",
+    "areaName": "南竿",
+    "rawAreaName": "南   竿",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 58,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "210",
+    "county": "連江縣",
+    "areaName": "北竿",
+    "rawAreaName": "北   竿",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 59,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "211",
+    "county": "連江縣",
+    "areaName": "莒光",
+    "rawAreaName": "莒   光",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 60,
+    "sourceColumn": 16
+  },
+  {
+    "postalCode": "212",
+    "county": "連江縣",
+    "areaName": "東引",
+    "rawAreaName": "東   引",
+    "sourceSheet": "Sheet1",
+    "sourceRow": 61,
+    "sourceColumn": 16
+  }
+]

@@ -1,0 +1,2967 @@
+[
+  {
+    "code": "00000000",
+    "name": "中華民國內政部",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10000000",
+    "name": "臺灣省",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10000006",
+    "name": "臺灣省兵役處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001000",
+    "name": "臺灣省臺北縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001006",
+    "name": "臺灣省臺北縣民政局",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001010",
+    "name": "臺灣省臺北縣板橋市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001011",
+    "name": "臺灣省臺北縣板橋市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001012",
+    "name": "臺灣省臺北縣板橋市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001020",
+    "name": "臺灣省臺北縣三重市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001021",
+    "name": "臺灣省臺北縣三重市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001022",
+    "name": "臺灣省臺北縣三重市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001030",
+    "name": "臺灣省臺北縣中和市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001031",
+    "name": "臺灣省臺北縣中和市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001032",
+    "name": "臺灣省臺北縣中和市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001040",
+    "name": "臺灣省臺北縣永和市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001050",
+    "name": "臺灣省臺北縣新莊市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001060",
+    "name": "臺灣省臺北縣新店市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001070",
+    "name": "臺灣省臺北縣樹林市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "1000107A",
+    "name": "臺灣省臺北縣樹林鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001080",
+    "name": "臺灣省臺北縣鶯歌鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001090",
+    "name": "臺灣省臺北縣三峽鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001100",
+    "name": "臺灣省臺北縣淡水鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001110",
+    "name": "臺灣省臺北縣汐止市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "1000111A",
+    "name": "臺灣省臺北縣汐止鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001120",
+    "name": "臺灣省臺北縣瑞芳鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001130",
+    "name": "臺灣省臺北縣土城市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001140",
+    "name": "臺灣省臺北縣蘆洲市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "1000114A",
+    "name": "臺灣省臺北縣蘆洲鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001150",
+    "name": "臺灣省臺北縣五股鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001160",
+    "name": "臺灣省臺北縣泰山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001170",
+    "name": "臺灣省臺北縣林口鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001180",
+    "name": "臺灣省臺北縣深坑鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001190",
+    "name": "臺灣省臺北縣石碇鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001200",
+    "name": "臺灣省臺北縣坪林鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001210",
+    "name": "臺灣省臺北縣三芝鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001220",
+    "name": "臺灣省臺北縣石門鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001230",
+    "name": "臺灣省臺北縣八里鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001240",
+    "name": "臺灣省臺北縣平溪鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001250",
+    "name": "臺灣省臺北縣雙溪鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001260",
+    "name": "臺灣省臺北縣貢寮鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001270",
+    "name": "臺灣省臺北縣金山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001280",
+    "name": "臺灣省臺北縣萬里鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10001290",
+    "name": "臺灣省臺北縣烏來鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002000",
+    "name": "臺灣省宜蘭縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002006",
+    "name": "臺灣省宜蘭縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002010",
+    "name": "臺灣省宜蘭縣宜蘭市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002020",
+    "name": "臺灣省宜蘭縣羅東鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002030",
+    "name": "臺灣省宜蘭縣蘇澳鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002040",
+    "name": "臺灣省宜蘭縣頭城鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002050",
+    "name": "臺灣省宜蘭縣礁溪鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002060",
+    "name": "臺灣省宜蘭縣壯圍鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002070",
+    "name": "臺灣省宜蘭縣員山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002080",
+    "name": "臺灣省宜蘭縣冬山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002090",
+    "name": "臺灣省宜蘭縣五結鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002100",
+    "name": "臺灣省宜蘭縣三星鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002110",
+    "name": "臺灣省宜蘭縣大同鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10002120",
+    "name": "臺灣省宜蘭縣南澳鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003000",
+    "name": "臺灣省桃園縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003006",
+    "name": "臺灣省桃園縣民政局",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003010",
+    "name": "臺灣省桃園縣桃園市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003020",
+    "name": "臺灣省桃園縣中壢市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003030",
+    "name": "臺灣省桃園縣大溪鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003040",
+    "name": "臺灣省桃園縣楊梅市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "1000304A",
+    "name": "臺灣省桃園縣楊梅鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003050",
+    "name": "臺灣省桃園縣蘆竹市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "1000305A",
+    "name": "臺灣省桃園縣蘆竹鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003060",
+    "name": "臺灣省桃園縣大園鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003070",
+    "name": "臺灣省桃園縣龜山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003080",
+    "name": "臺灣省桃園縣八德市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003090",
+    "name": "臺灣省桃園縣龍潭鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003100",
+    "name": "臺灣省桃園縣平鎮市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003110",
+    "name": "臺灣省桃園縣新屋鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003120",
+    "name": "臺灣省桃園縣觀音鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10003130",
+    "name": "臺灣省桃園縣復興鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004000",
+    "name": "臺灣省新竹縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004006",
+    "name": "臺灣省新竹縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004010",
+    "name": "臺灣省新竹縣竹北市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004020",
+    "name": "臺灣省新竹縣竹東鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004030",
+    "name": "臺灣省新竹縣新埔鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004040",
+    "name": "臺灣省新竹縣關西鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004050",
+    "name": "臺灣省新竹縣湖口鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004060",
+    "name": "臺灣省新竹縣新豐鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004070",
+    "name": "臺灣省新竹縣芎林鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004080",
+    "name": "臺灣省新竹縣橫山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004090",
+    "name": "臺灣省新竹縣北埔鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004100",
+    "name": "臺灣省新竹縣寶山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004110",
+    "name": "臺灣省新竹縣峨眉鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004120",
+    "name": "臺灣省新竹縣尖石鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10004130",
+    "name": "臺灣省新竹縣五峰鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005000",
+    "name": "臺灣省苗栗縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005006",
+    "name": "臺灣省苗栗縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005010",
+    "name": "臺灣省苗栗縣苗栗市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005020",
+    "name": "臺灣省苗栗縣苑裡鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005030",
+    "name": "臺灣省苗栗縣通霄鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005040",
+    "name": "臺灣省苗栗縣竹南鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005050",
+    "name": "臺灣省苗栗縣頭份市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "1000505A",
+    "name": "臺灣省苗栗縣頭份鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005060",
+    "name": "臺灣省苗栗縣後龍鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005070",
+    "name": "臺灣省苗栗縣卓蘭鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005080",
+    "name": "臺灣省苗栗縣大湖鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005090",
+    "name": "臺灣省苗栗縣公館鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005100",
+    "name": "臺灣省苗栗縣銅鑼鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005110",
+    "name": "臺灣省苗栗縣南庄鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005120",
+    "name": "臺灣省苗栗縣頭屋鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005130",
+    "name": "臺灣省苗栗縣三義鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005140",
+    "name": "臺灣省苗栗縣西湖鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005150",
+    "name": "臺灣省苗栗縣造橋鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005160",
+    "name": "臺灣省苗栗縣三灣鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005170",
+    "name": "臺灣省苗栗縣獅潭鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10005180",
+    "name": "臺灣省苗栗縣泰安鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006000",
+    "name": "臺灣省臺中縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006006",
+    "name": "臺灣省臺中縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006010",
+    "name": "臺灣省臺中縣豐原市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006020",
+    "name": "臺灣省臺中縣東勢鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006030",
+    "name": "臺灣省臺中縣大甲鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006040",
+    "name": "臺灣省臺中縣清水鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006050",
+    "name": "臺灣省臺中縣沙鹿鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006060",
+    "name": "臺灣省臺中縣梧棲鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006070",
+    "name": "臺灣省臺中縣后里鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006080",
+    "name": "臺灣省臺中縣神岡鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006090",
+    "name": "臺灣省臺中縣潭子鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006100",
+    "name": "臺灣省臺中縣大雅鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006110",
+    "name": "臺灣省臺中縣新社鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006120",
+    "name": "臺灣省臺中縣石岡鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006130",
+    "name": "臺灣省臺中縣外埔鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006140",
+    "name": "臺灣省臺中縣大安鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006150",
+    "name": "臺灣省臺中縣烏日鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006160",
+    "name": "臺灣省臺中縣大肚鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006170",
+    "name": "臺灣省臺中縣龍井鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006180",
+    "name": "臺灣省臺中縣霧峰鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006190",
+    "name": "臺灣省臺中縣太平市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "1000619A",
+    "name": "臺灣省臺中縣太平鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006200",
+    "name": "臺灣省臺中縣大里市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10006210",
+    "name": "臺灣省臺中縣和平鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007000",
+    "name": "臺灣省彰化縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007006",
+    "name": "臺灣省彰化縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007010",
+    "name": "臺灣省彰化縣彰化市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007020",
+    "name": "臺灣省彰化縣鹿港鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007030",
+    "name": "臺灣省彰化縣和美鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007040",
+    "name": "臺灣省彰化縣線西鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007050",
+    "name": "臺灣省彰化縣伸港鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007060",
+    "name": "臺灣省彰化縣福興鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007070",
+    "name": "臺灣省彰化縣秀水鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007080",
+    "name": "臺灣省彰化縣花壇鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007090",
+    "name": "臺灣省彰化縣芬園鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007100",
+    "name": "臺灣省彰化縣員林市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "1000710A",
+    "name": "臺灣省彰化縣員林鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007110",
+    "name": "臺灣省彰化縣溪湖鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007120",
+    "name": "臺灣省彰化縣田中鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007130",
+    "name": "臺灣省彰化縣大村鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007140",
+    "name": "臺灣省彰化縣埔鹽鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007150",
+    "name": "臺灣省彰化縣埔心鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007160",
+    "name": "臺灣省彰化縣永靖鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007170",
+    "name": "臺灣省彰化縣社頭鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007180",
+    "name": "臺灣省彰化縣二水鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007190",
+    "name": "臺灣省彰化縣北斗鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007200",
+    "name": "臺灣省彰化縣二林鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007210",
+    "name": "臺灣省彰化縣田尾鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007220",
+    "name": "臺灣省彰化縣埤頭鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007230",
+    "name": "臺灣省彰化縣芳苑鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007240",
+    "name": "臺灣省彰化縣大城鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007250",
+    "name": "臺灣省彰化縣竹塘鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10007260",
+    "name": "臺灣省彰化縣溪州鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008000",
+    "name": "臺灣省南投縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008006",
+    "name": "臺灣省南投縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008010",
+    "name": "臺灣省南投縣南投市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008020",
+    "name": "臺灣省南投縣埔里鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008030",
+    "name": "臺灣省南投縣草屯鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008040",
+    "name": "臺灣省南投縣竹山鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008050",
+    "name": "臺灣省南投縣集集鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008060",
+    "name": "臺灣省南投縣名間鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008070",
+    "name": "臺灣省南投縣鹿谷鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008080",
+    "name": "臺灣省南投縣中寮鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008090",
+    "name": "臺灣省南投縣魚池鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008100",
+    "name": "臺灣省南投縣國姓鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008110",
+    "name": "臺灣省南投縣水里鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008120",
+    "name": "臺灣省南投縣信義鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10008130",
+    "name": "臺灣省南投縣仁愛鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009000",
+    "name": "臺灣省雲林縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009006",
+    "name": "臺灣省雲林縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009010",
+    "name": "臺灣省雲林縣斗六市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009020",
+    "name": "臺灣省雲林縣斗南鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009030",
+    "name": "臺灣省雲林縣虎尾鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009040",
+    "name": "臺灣省雲林縣西螺鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009050",
+    "name": "臺灣省雲林縣土庫鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009060",
+    "name": "臺灣省雲林縣北港鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009070",
+    "name": "臺灣省雲林縣古坑鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009080",
+    "name": "臺灣省雲林縣大埤鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009090",
+    "name": "臺灣省雲林縣莿桐鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009100",
+    "name": "臺灣省雲林縣林內鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009110",
+    "name": "臺灣省雲林縣二崙鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009120",
+    "name": "臺灣省雲林縣崙背鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009130",
+    "name": "臺灣省雲林縣麥寮鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009140",
+    "name": "臺灣省雲林縣東勢鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009150",
+    "name": "臺灣省雲林縣褒忠鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009160",
+    "name": "臺灣省雲林縣臺西鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009170",
+    "name": "臺灣省雲林縣元長鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009180",
+    "name": "臺灣省雲林縣四湖鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009190",
+    "name": "臺灣省雲林縣口湖鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10009200",
+    "name": "臺灣省雲林縣水林鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010000",
+    "name": "臺灣省嘉義縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010006",
+    "name": "臺灣省嘉義縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010010",
+    "name": "臺灣省嘉義縣太保市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010020",
+    "name": "臺灣省嘉義縣朴子市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010030",
+    "name": "臺灣省嘉義縣布袋鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010040",
+    "name": "臺灣省嘉義縣大林鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010050",
+    "name": "臺灣省嘉義縣民雄鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010060",
+    "name": "臺灣省嘉義縣溪口鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010070",
+    "name": "臺灣省嘉義縣新港鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010080",
+    "name": "臺灣省嘉義縣六腳鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010090",
+    "name": "臺灣省嘉義縣東石鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010100",
+    "name": "臺灣省嘉義縣義竹鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010110",
+    "name": "臺灣省嘉義縣鹿草鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010120",
+    "name": "臺灣省嘉義縣水上鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010130",
+    "name": "臺灣省嘉義縣中埔鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010140",
+    "name": "臺灣省嘉義縣竹崎鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010150",
+    "name": "臺灣省嘉義縣梅山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010160",
+    "name": "臺灣省嘉義縣番路鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010170",
+    "name": "臺灣省嘉義縣大埔鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10010180",
+    "name": "臺灣省嘉義縣阿里山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011000",
+    "name": "臺灣省臺南縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011006",
+    "name": "臺灣省臺南縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011010",
+    "name": "臺灣省臺南縣新營市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011020",
+    "name": "臺灣省臺南縣鹽水鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011030",
+    "name": "臺灣省臺南縣白河鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011040",
+    "name": "臺灣省臺南縣柳營鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011050",
+    "name": "臺灣省臺南縣後壁鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011060",
+    "name": "臺灣省臺南縣東山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011070",
+    "name": "臺灣省臺南縣麻豆鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011080",
+    "name": "臺灣省臺南縣下營鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011090",
+    "name": "臺灣省臺南縣六甲鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011100",
+    "name": "臺灣省臺南縣官田鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011110",
+    "name": "臺灣省臺南縣大內鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011120",
+    "name": "臺灣省臺南縣佳里鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011130",
+    "name": "臺灣省臺南縣學甲鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011140",
+    "name": "臺灣省臺南縣西港鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011150",
+    "name": "臺灣省臺南縣七股鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011160",
+    "name": "臺灣省臺南縣將軍鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011170",
+    "name": "臺灣省臺南縣北門鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011180",
+    "name": "臺灣省臺南縣新化鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011190",
+    "name": "臺灣省臺南縣善化鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011200",
+    "name": "臺灣省臺南縣新市鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011210",
+    "name": "臺灣省臺南縣安定鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011220",
+    "name": "臺灣省臺南縣山上鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011230",
+    "name": "臺灣省臺南縣玉井鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011240",
+    "name": "臺灣省臺南縣楠西鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011250",
+    "name": "臺灣省臺南縣南化鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011260",
+    "name": "臺灣省臺南縣左鎮鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011270",
+    "name": "臺灣省臺南縣仁德鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011280",
+    "name": "臺灣省臺南縣歸仁鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011290",
+    "name": "臺灣省臺南縣關廟鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011300",
+    "name": "臺灣省臺南縣龍崎鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10011310",
+    "name": "臺灣省臺南縣永康市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012000",
+    "name": "臺灣省高雄縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012006",
+    "name": "臺灣省高雄縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012010",
+    "name": "臺灣省高雄縣鳳山市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012011",
+    "name": "臺灣省高雄縣鳳山市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012012",
+    "name": "臺灣省高雄縣鳳山市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012020",
+    "name": "臺灣省高雄縣林園鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012030",
+    "name": "臺灣省高雄縣大寮鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012040",
+    "name": "臺灣省高雄縣大樹鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012050",
+    "name": "臺灣省高雄縣大社鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012060",
+    "name": "臺灣省高雄縣仁武鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012070",
+    "name": "臺灣省高雄縣鳥松鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012080",
+    "name": "臺灣省高雄縣岡山鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012090",
+    "name": "臺灣省高雄縣橋頭鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012100",
+    "name": "臺灣省高雄縣燕巢鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012110",
+    "name": "臺灣省高雄縣田寮鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012120",
+    "name": "臺灣省高雄縣阿蓮鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012130",
+    "name": "臺灣省高雄縣路竹鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012140",
+    "name": "臺灣省高雄縣湖內鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012150",
+    "name": "臺灣省高雄縣茄萣鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012160",
+    "name": "臺灣省高雄縣永安鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012170",
+    "name": "臺灣省高雄縣彌陀鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012180",
+    "name": "臺灣省高雄縣梓官鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012190",
+    "name": "臺灣省高雄縣旗山鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012200",
+    "name": "臺灣省高雄縣美濃鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012210",
+    "name": "臺灣省高雄縣六龜鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012220",
+    "name": "臺灣省高雄縣甲仙鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012230",
+    "name": "臺灣省高雄縣杉林鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012240",
+    "name": "臺灣省高雄縣內門鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012250",
+    "name": "臺灣省高雄縣茂林鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012260",
+    "name": "臺灣省高雄縣桃源鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10012270",
+    "name": "臺灣省高雄縣那瑪夏鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "1001227A",
+    "name": "臺灣省高雄縣三民鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013000",
+    "name": "臺灣省屏東縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013006",
+    "name": "臺灣省屏東縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013010",
+    "name": "臺灣省屏東縣屏東市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013020",
+    "name": "臺灣省屏東縣潮州鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013030",
+    "name": "臺灣省屏東縣東港鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013040",
+    "name": "臺灣省屏東縣恆春鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013050",
+    "name": "臺灣省屏東縣萬丹鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013060",
+    "name": "臺灣省屏東縣長治鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013070",
+    "name": "臺灣省屏東縣麟洛鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013080",
+    "name": "臺灣省屏東縣九如鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013090",
+    "name": "臺灣省屏東縣里港鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013100",
+    "name": "臺灣省屏東縣鹽埔鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013110",
+    "name": "臺灣省屏東縣高樹鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013120",
+    "name": "臺灣省屏東縣萬巒鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013130",
+    "name": "臺灣省屏東縣內埔鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013140",
+    "name": "臺灣省屏東縣竹田鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013150",
+    "name": "臺灣省屏東縣新埤鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013160",
+    "name": "臺灣省屏東縣枋寮鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013170",
+    "name": "臺灣省屏東縣新園鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013180",
+    "name": "臺灣省屏東縣崁頂鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013190",
+    "name": "臺灣省屏東縣林邊鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013200",
+    "name": "臺灣省屏東縣南州鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013210",
+    "name": "臺灣省屏東縣佳冬鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013220",
+    "name": "臺灣省屏東縣琉球鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013230",
+    "name": "臺灣省屏東縣車城鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013240",
+    "name": "臺灣省屏東縣滿州鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013250",
+    "name": "臺灣省屏東縣枋山鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013260",
+    "name": "臺灣省屏東縣三地門鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013270",
+    "name": "臺灣省屏東縣霧臺鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013280",
+    "name": "臺灣省屏東縣瑪家鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013290",
+    "name": "臺灣省屏東縣泰武鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013300",
+    "name": "臺灣省屏東縣來義鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013310",
+    "name": "臺灣省屏東縣春日鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013320",
+    "name": "臺灣省屏東縣獅子鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10013330",
+    "name": "臺灣省屏東縣牡丹鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014000",
+    "name": "臺灣省臺東縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014006",
+    "name": "臺灣省臺東縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014010",
+    "name": "臺灣省臺東縣臺東市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014020",
+    "name": "臺灣省臺東縣成功鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014030",
+    "name": "臺灣省臺東縣關山鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014040",
+    "name": "臺灣省臺東縣卑南鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014050",
+    "name": "臺灣省臺東縣鹿野鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014060",
+    "name": "臺灣省臺東縣池上鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014070",
+    "name": "臺灣省臺東縣東河鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014080",
+    "name": "臺灣省臺東縣長濱鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014090",
+    "name": "臺灣省臺東縣太麻里鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014100",
+    "name": "臺灣省臺東縣大武鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014110",
+    "name": "臺灣省臺東縣綠島鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014120",
+    "name": "臺灣省臺東縣海端鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014130",
+    "name": "臺灣省臺東縣延平鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014140",
+    "name": "臺灣省臺東縣金峰鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014150",
+    "name": "臺灣省臺東縣達仁鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10014160",
+    "name": "臺灣省臺東縣蘭嶼鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015000",
+    "name": "臺灣省花蓮縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015006",
+    "name": "臺灣省花蓮縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015010",
+    "name": "臺灣省花蓮縣花蓮市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015020",
+    "name": "臺灣省花蓮縣鳳林鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015030",
+    "name": "臺灣省花蓮縣玉里鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015040",
+    "name": "臺灣省花蓮縣新城鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015050",
+    "name": "臺灣省花蓮縣吉安鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015060",
+    "name": "臺灣省花蓮縣壽豐鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015070",
+    "name": "臺灣省花蓮縣光復鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015080",
+    "name": "臺灣省花蓮縣豐濱鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015090",
+    "name": "臺灣省花蓮縣瑞穗鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015100",
+    "name": "臺灣省花蓮縣富里鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015110",
+    "name": "臺灣省花蓮縣秀林鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015120",
+    "name": "臺灣省花蓮縣萬榮鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10015130",
+    "name": "臺灣省花蓮縣卓溪鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10016000",
+    "name": "臺灣省澎湖縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10016006",
+    "name": "臺灣省澎湖縣民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10016010",
+    "name": "臺灣省澎湖縣馬公市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10016020",
+    "name": "臺灣省澎湖縣湖西鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10016030",
+    "name": "臺灣省澎湖縣白沙鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10016040",
+    "name": "臺灣省澎湖縣西嶼鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10016050",
+    "name": "臺灣省澎湖縣望安鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10016060",
+    "name": "臺灣省澎湖縣七美鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10017000",
+    "name": "臺灣省基隆市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10017006",
+    "name": "臺灣省基隆市民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10017010",
+    "name": "臺灣省基隆市中正區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10017020",
+    "name": "臺灣省基隆市七堵區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10017030",
+    "name": "臺灣省基隆市暖暖區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10017040",
+    "name": "臺灣省基隆市仁愛區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10017050",
+    "name": "臺灣省基隆市中山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10017060",
+    "name": "臺灣省基隆市安樂區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10017070",
+    "name": "臺灣省基隆市信義區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10018000",
+    "name": "臺灣省新竹市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10018006",
+    "name": "臺灣省新竹市民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10018010",
+    "name": "臺灣省新竹市東區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10018020",
+    "name": "臺灣省新竹市北區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10018030",
+    "name": "臺灣省新竹市香山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10019000",
+    "name": "臺灣省臺中市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10019006",
+    "name": "臺灣省臺中市民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10019010",
+    "name": "臺灣省臺中市中區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10019020",
+    "name": "臺灣省臺中市東區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10019030",
+    "name": "臺灣省臺中市南區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10019040",
+    "name": "臺灣省臺中市西區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10019050",
+    "name": "臺灣省臺中市北區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10019060",
+    "name": "臺灣省臺中市西屯區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10019070",
+    "name": "臺灣省臺中市南屯區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10019080",
+    "name": "臺灣省臺中市北屯區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10020000",
+    "name": "臺灣省嘉義市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10020006",
+    "name": "臺灣省嘉義市民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10020010",
+    "name": "臺灣省嘉義市東區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10020020",
+    "name": "臺灣省嘉義市西區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10021000",
+    "name": "臺灣省臺南市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10021006",
+    "name": "臺灣省臺南市民政處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10021010",
+    "name": "臺灣省臺南市東區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10021020",
+    "name": "臺灣省臺南市南區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10021030",
+    "name": "臺灣省臺南市西區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10021040",
+    "name": "臺灣省臺南市北區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10021050",
+    "name": "臺灣省臺南市中區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10021060",
+    "name": "臺灣省臺南市安南區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10021070",
+    "name": "臺灣省臺南市安平區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "10021080",
+    "name": "臺灣省臺南市中西區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09000000",
+    "name": "福建省",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09000006",
+    "name": "福建省兵役處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09007000",
+    "name": "福建省連江縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09007006",
+    "name": "福建省連江縣民政局",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09007010",
+    "name": "福建省連江縣南竿鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09007020",
+    "name": "福建省連江縣北竿鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09007030",
+    "name": "福建省連江縣莒光鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09007040",
+    "name": "福建省連江縣東引鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09020000",
+    "name": "福建省金門縣",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09020006",
+    "name": "福建省金門縣民政局",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09020010",
+    "name": "福建省金門縣金城鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09020020",
+    "name": "福建省金門縣金沙鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09020030",
+    "name": "福建省金門縣金湖鎮",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09020040",
+    "name": "福建省金門縣金寧鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09020050",
+    "name": "福建省金門縣烈嶼鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "09020060",
+    "name": "福建省金門縣烏坵鄉",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000000",
+    "name": "臺北市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000006",
+    "name": "臺北市兵役處",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000010",
+    "name": "臺北市松山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000020",
+    "name": "臺北市信義區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000030",
+    "name": "臺北市大安區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000040",
+    "name": "臺北市中山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000050",
+    "name": "臺北市中正區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000060",
+    "name": "臺北市大同區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000070",
+    "name": "臺北市萬華區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000071",
+    "name": "臺北市萬華區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000072",
+    "name": "臺北市萬華區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000080",
+    "name": "臺北市文山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000081",
+    "name": "臺北市文山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000082",
+    "name": "臺北市文山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000090",
+    "name": "臺北市南港區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000100",
+    "name": "臺北市內湖區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000110",
+    "name": "臺北市士林區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "63000120",
+    "name": "臺北市北投區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000000",
+    "name": "高雄市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000006",
+    "name": "高雄市兵役局",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000010",
+    "name": "高雄市鹽埕區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000020",
+    "name": "高雄市鼓山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000030",
+    "name": "高雄市左營區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000040",
+    "name": "高雄市楠梓區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000050",
+    "name": "高雄市三民區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000051",
+    "name": "高雄市三民區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000052",
+    "name": "高雄市三民區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000060",
+    "name": "高雄市新興區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000070",
+    "name": "高雄市前金區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000080",
+    "name": "高雄市苓雅區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000090",
+    "name": "高雄市前鎮區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000100",
+    "name": "高雄市旗津區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000110",
+    "name": "高雄市小港區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000120",
+    "name": "高雄市鳳山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000121",
+    "name": "高雄市鳳山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000122",
+    "name": "高雄市鳳山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000130",
+    "name": "高雄市林園區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000140",
+    "name": "高雄市大寮區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000150",
+    "name": "高雄市大樹區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000160",
+    "name": "高雄市大社區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000170",
+    "name": "高雄市仁武區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000180",
+    "name": "高雄市鳥松區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000190",
+    "name": "高雄市岡山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000200",
+    "name": "高雄市橋頭區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000210",
+    "name": "高雄市燕巢區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000220",
+    "name": "高雄市田寮區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000230",
+    "name": "高雄市阿蓮區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000240",
+    "name": "高雄市路竹區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000250",
+    "name": "高雄市湖內區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000260",
+    "name": "高雄市茄萣區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000270",
+    "name": "高雄市永安區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000280",
+    "name": "高雄市彌陀區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000290",
+    "name": "高雄市梓官區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000300",
+    "name": "高雄市旗山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000310",
+    "name": "高雄市美濃區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000320",
+    "name": "高雄市六龜區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000330",
+    "name": "高雄市甲仙區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000340",
+    "name": "高雄市杉林區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000350",
+    "name": "高雄市內門區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000360",
+    "name": "高雄市茂林區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000370",
+    "name": "高雄市桃源區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "64000380",
+    "name": "高雄市那瑪夏區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000000",
+    "name": "新北市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000006",
+    "name": "新北市民政局",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000010",
+    "name": "新北市板橋區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000020",
+    "name": "新北市三重區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000030",
+    "name": "新北市中和區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000040",
+    "name": "新北市永和區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000050",
+    "name": "新北市新莊區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000060",
+    "name": "新北市新店區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000070",
+    "name": "新北市樹林區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000080",
+    "name": "新北市鶯歌區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000090",
+    "name": "新北市三峽區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000100",
+    "name": "新北市淡水區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000110",
+    "name": "新北市汐止區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000120",
+    "name": "新北市瑞芳區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000130",
+    "name": "新北市土城區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000140",
+    "name": "新北市蘆洲區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000150",
+    "name": "新北市五股區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000160",
+    "name": "新北市泰山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000170",
+    "name": "新北市林口區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000180",
+    "name": "新北市深坑區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000190",
+    "name": "新北市石碇區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000200",
+    "name": "新北市坪林區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000210",
+    "name": "新北市三芝區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000220",
+    "name": "新北市石門區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000230",
+    "name": "新北市八里區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000240",
+    "name": "新北市平溪區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000250",
+    "name": "新北市雙溪區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000260",
+    "name": "新北市貢寮區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000270",
+    "name": "新北市金山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000280",
+    "name": "新北市萬里區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "65000290",
+    "name": "新北市烏來區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000000",
+    "name": "臺中市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000006",
+    "name": "臺中市民政局",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000010",
+    "name": "臺中市中區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000020",
+    "name": "臺中市東區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000030",
+    "name": "臺中市南區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000040",
+    "name": "臺中市西區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000050",
+    "name": "臺中市北區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000060",
+    "name": "臺中市西屯區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000070",
+    "name": "臺中市南屯區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000080",
+    "name": "臺中市北屯區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000090",
+    "name": "臺中市豐原區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000100",
+    "name": "臺中市東勢區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000110",
+    "name": "臺中市大甲區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000120",
+    "name": "臺中市清水區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000130",
+    "name": "臺中市沙鹿區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000140",
+    "name": "臺中市梧棲區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000150",
+    "name": "臺中市后里區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000160",
+    "name": "臺中市神岡區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000170",
+    "name": "臺中市潭子區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000180",
+    "name": "臺中市大雅區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000190",
+    "name": "臺中市新社區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000200",
+    "name": "臺中市石岡區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000210",
+    "name": "臺中市外埔區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000220",
+    "name": "臺中市大安區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000230",
+    "name": "臺中市烏日區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000240",
+    "name": "臺中市大肚區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000250",
+    "name": "臺中市龍井區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000260",
+    "name": "臺中市霧峰區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000270",
+    "name": "臺中市太平區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000280",
+    "name": "臺中市大里區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "66000290",
+    "name": "臺中市和平區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000000",
+    "name": "臺南市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000006",
+    "name": "臺南市民政局",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000010",
+    "name": "臺南市新營區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000020",
+    "name": "臺南市鹽水區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000030",
+    "name": "臺南市白河區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000040",
+    "name": "臺南市柳營區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000050",
+    "name": "臺南市後壁區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000060",
+    "name": "臺南市東山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000070",
+    "name": "臺南市麻豆區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000080",
+    "name": "臺南市下營區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000090",
+    "name": "臺南市六甲區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000100",
+    "name": "臺南市官田區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000110",
+    "name": "臺南市大內區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000120",
+    "name": "臺南市佳里區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000130",
+    "name": "臺南市學甲區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000140",
+    "name": "臺南市西港區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000150",
+    "name": "臺南市七股區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000160",
+    "name": "臺南市將軍區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000170",
+    "name": "臺南市北門區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000180",
+    "name": "臺南市新化區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000190",
+    "name": "臺南市善化區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000200",
+    "name": "臺南市新市區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000210",
+    "name": "臺南市安定區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000220",
+    "name": "臺南市山上區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000230",
+    "name": "臺南市玉井區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000240",
+    "name": "臺南市楠西區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000250",
+    "name": "臺南市南化區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000260",
+    "name": "臺南市左鎮區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000270",
+    "name": "臺南市仁德區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000280",
+    "name": "臺南市歸仁區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000290",
+    "name": "臺南市關廟區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000300",
+    "name": "臺南市龍崎區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000310",
+    "name": "臺南市永康區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000320",
+    "name": "臺南市東區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000330",
+    "name": "臺南市南區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000340",
+    "name": "臺南市北區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000350",
+    "name": "臺南市安南區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000360",
+    "name": "臺南市安平區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "67000370",
+    "name": "臺南市中西區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000000",
+    "name": "桃園市",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000006",
+    "name": "桃園市民政局",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000010",
+    "name": "桃園市桃園區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000020",
+    "name": "桃園市中壢區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000030",
+    "name": "桃園市大溪區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000040",
+    "name": "桃園市楊梅區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000050",
+    "name": "桃園市蘆竹區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000060",
+    "name": "桃園市大園區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000070",
+    "name": "桃園市龜山區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000080",
+    "name": "桃園市八德區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000090",
+    "name": "桃園市龍潭區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000100",
+    "name": "桃園市平鎮區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000110",
+    "name": "桃園市新屋區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000120",
+    "name": "桃園市觀音區",
+    "sourceEncoding": "Big5"
+  },
+  {
+    "code": "68000130",
+    "name": "桃園市復興區",
+    "sourceEncoding": "Big5"
+  }
+]

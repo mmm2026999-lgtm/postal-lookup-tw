@@ -1,0 +1,5 @@
+# Keep the provided original source files local; they are not needed to serve the site.
+/data/raw/
+
+__pycache__/
+*.py[cod]

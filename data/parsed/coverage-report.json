@@ -1,0 +1,471 @@
+{
+  "generatedAt": "2026-11-27T16:17:13+08:00",
+  "sources": [
+    {
+      "file": "103.12.25-臺灣地區郵遞區號前3碼一覽表.xls",
+      "sha256": "0b0a6672d53c174ed5db432cb9c24872edecf204fe7c060bc541dfd495486ff0",
+      "bytes": 56832
+    },
+    {
+      "file": "道路路名表-總表.xlsx",
+      "sha256": "f8a24ea2cb203d3cb231294653c0ad531db8cbd82dfe9c8ff9d8e64811b8ef1b",
+      "bytes": 8296316
+    },
+    {
+      "file": "村里代碼檔-115年9月（UTF8）.pdf",
+      "sha256": "f330202f9fdbdcca0063a584649f414e902427134019633c770479caa49b33be",
+      "bytes": 2276684
+    },
+    {
+      "file": "省市縣市鄉鎮市區代碼（RSCD0103）.txt",
+      "sha256": "4ff962513d0c983abacd5266f28cbbd96253580b383fee698c2f4409f69c5b6d",
+      "bytes": 15879
+    }
+  ],
+  "roads": {
+    "headers": [
+      "RdCName",
+      "RoadID",
+      "RoadName",
+      "RoadClass",
+      "CityID",
+      "CityName",
+      "City",
+      "RoadNameID",
+      "InterName",
+      "InterID",
+      "RampName",
+      "RampID",
+      "MileLength",
+      "Length",
+      "Version",
+      "UpdateDate",
+      "UpdateNote"
+    ],
+    "worksheetRows": 123400,
+    "usableRows": 121754,
+    "countyCounts": {
+      "南投縣": 636,
+      "嘉義市": 190,
+      "嘉義縣": 354,
+      "基隆市": 160,
+      "宜蘭縣": 1406,
+      "屏東縣": 1719,
+      "彰化縣": 1861,
+      "新北市": 17243,
+      "新竹市": 286,
+      "新竹縣": 548,
+      "桃園市": 22779,
+      "臺中市": 22310,
+      "臺北市": 10774,
+      "臺南市": 17131,
+      "臺東縣": 403,
+      "花蓮縣": 547,
+      "苗栗縣": 665,
+      "金門縣": 150,
+      "雲林縣": 1026,
+      "高雄市": 21566
+    },
+    "versions": [
+      "26.10.1"
+    ],
+    "updateDates": [
+      "2026-10-30"
+    ],
+    "schemaNote": "Used only RoadName, CityName, RoadID, RoadClass, Version and UpdateDate columns; street list does not contain town/district or postal code.",
+    "uniqueCountyRoadPairs": 117169,
+    "countyCount": 20,
+    "distinctRoadNames": 110236
+  },
+  "villages": {
+    "pdfPageCount": 142,
+    "extraction": "pages=142, malformed_nonempty_lines=0",
+    "recordCount": 7781,
+    "distinctNames": 5139,
+    "duplicateNames": 1100
+  },
+  "administrativeCodes": {
+    "sourceEncoding": "Big5",
+    "recordCount": 593,
+    "malformedLines": 0,
+    "historicalNamesPresent": true,
+    "usableAsCurrentCanonicalNames": false
+  },
+  "postalCodeTable": {
+    "sourceTitle": "臺灣地區郵遞區號前3碼一覽表",
+    "sourceActivationDate": "103.12.25",
+    "sheetCount": 3,
+    "populatedSheets": [
+      "Sheet1"
+    ],
+    "sourceRecordCount": 368,
+    "distinctPostalCodes": 368,
+    "countyCount": 22,
+    "countiesCovered": [
+      "南投縣",
+      "嘉義市",
+      "嘉義縣",
+      "基隆市",
+      "宜蘭縣",
+      "屏東縣",
+      "彰化縣",
+      "新北市",
+      "新竹市",
+      "新竹縣",
+      "桃園市",
+      "澎湖縣",
+      "臺中市",
+      "臺北市",
+      "臺南市",
+      "臺東縣",
+      "花蓮縣",
+      "苗栗縣",
+      "連江縣",
+      "金門縣",
+      "雲林縣",
+      "高雄市"
+    ],
+    "unresolvedRows": [],
+    "duplicatePostalCodes": {}
+  },
+  "villagePostalCrossReference": {
+    "unmatchedDistrictCodes": [],
+    "matchedDistrictCount": 368,
+    "allVillageRows": 7781,
+    "villageRowsWithPostalCodeLink": 7781,
+    "legacyCountyAliasesApplied": {
+      "臺北縣": "新北市",
+      "桃園縣": "桃園市",
+      "臺中縣": "臺中市",
+      "臺南縣": "臺南市",
+      "高雄縣": "高雄市"
+    },
+    "parentCountyFallbacksApplied": [
+      {
+        "county": "嘉義市",
+        "postalCode": "600"
+      },
+      {
+        "county": "新竹市",
+        "postalCode": "300"
+      }
+    ],
+    "method": "Exact normalized county + area-name join through RSCD0103; five historical county aliases applied. Where a city has no district-specific source rows and exactly one postal-code row for the city itself, that printed city-level code is linked to its district codes. Unmatched or ambiguous joins remain for review."
+  },
+  "missingSources": [
+    "Complete text for the 22 official express-area pages and reviewed rule records"
+  ],
+  "officialExpressSourceLinks": [
+    {
+      "city": "基隆市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%9F%BA%E9%9A%86%E5%B8%82"
+    },
+    {
+      "city": "臺北市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%87%BA%E5%8C%97%E5%B8%82"
+    },
+    {
+      "city": "新北市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E6%96%B0%E5%8C%97%E5%B8%82"
+    },
+    {
+      "city": "桃園市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E6%A1%83%E5%9C%92%E5%B8%82"
+    },
+    {
+      "city": "新竹市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E6%96%B0%E7%AB%B9%E5%B8%82"
+    },
+    {
+      "city": "新竹縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E6%96%B0%E7%AB%B9%E7%B8%A3"
+    },
+    {
+      "city": "苗栗縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%8B%97%E6%A0%97%E7%B8%A3"
+    },
+    {
+      "city": "臺中市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%87%BA%E4%B8%AD%E5%B8%82"
+    },
+    {
+      "city": "彰化縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%BD%B0%E5%8C%96%E7%B8%A3"
+    },
+    {
+      "city": "南投縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%8D%97%E6%8A%95%E7%B8%A3"
+    },
+    {
+      "city": "雲林縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E9%9B%B2%E6%9E%97%E7%B8%A3"
+    },
+    {
+      "city": "嘉義市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%98%89%E7%BE%A9%E5%B8%82"
+    },
+    {
+      "city": "嘉義縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%98%89%E7%BE%A9%E7%B8%A3"
+    },
+    {
+      "city": "臺南市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%87%BA%E5%8D%97%E5%B8%82"
+    },
+    {
+      "city": "高雄市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E9%AB%98%E9%9B%84%E5%B8%82"
+    },
+    {
+      "city": "屏東縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%B1%8F%E6%9D%B1%E7%B8%A3"
+    },
+    {
+      "city": "宜蘭縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%AE%9C%E8%98%AD%E7%B8%A3"
+    },
+    {
+      "city": "花蓮縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%8A%B1%E8%93%AE%E7%B8%A3"
+    },
+    {
+      "city": "臺東縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%87%BA%E6%9D%B1%E7%B8%A3"
+    },
+    {
+      "city": "澎湖縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E6%BE%8E%E6%B9%96%E7%B8%A3"
+    },
+    {
+      "city": "金門縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E9%87%91%E9%96%80%E7%B8%A3"
+    },
+    {
+      "city": "連江縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E9%80%A3%E6%B1%9F%E7%B8%A3%E9%A6%AC%E7%A5%96"
+    }
+  ],
+  "officialExpressPages": {
+    "officialLinks": 22,
+    "sampleExcerptCount": 1,
+    "fullyArchivedPages": 0,
+    "verifiedRuleCount": 0,
+    "pageDisplayedUpdateDateOnSample": "114/06/20"
+  },
+  "unparsedOfficialRuleSources": [
+    {
+      "city": "基隆市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%9F%BA%E9%9A%86%E5%B8%82",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "臺北市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%87%BA%E5%8C%97%E5%B8%82",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "新北市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E6%96%B0%E5%8C%97%E5%B8%82",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "桃園市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E6%A1%83%E5%9C%92%E5%B8%82",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "新竹市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E6%96%B0%E7%AB%B9%E5%B8%82",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "新竹縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E6%96%B0%E7%AB%B9%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "苗栗縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%8B%97%E6%A0%97%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "臺中市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%87%BA%E4%B8%AD%E5%B8%82",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "彰化縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%BD%B0%E5%8C%96%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "南投縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%8D%97%E6%8A%95%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "雲林縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E9%9B%B2%E6%9E%97%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "嘉義市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%98%89%E7%BE%A9%E5%B8%82",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "嘉義縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%98%89%E7%BE%A9%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "臺南市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%87%BA%E5%8D%97%E5%B8%82",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "高雄市",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E9%AB%98%E9%9B%84%E5%B8%82",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "屏東縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%B1%8F%E6%9D%B1%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "宜蘭縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E5%AE%9C%E8%98%AD%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "花蓮縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%8A%B1%E8%93%AE%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "臺東縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E8%87%BA%E6%9D%B1%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "澎湖縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E6%BE%8E%E6%B9%96%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "金門縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E9%87%91%E9%96%80%E7%B8%A3",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    },
+    {
+      "city": "連江縣",
+      "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=%E9%80%A3%E6%B1%9F%E7%B8%A3%E9%A6%AC%E7%A5%96",
+      "pageAccessed": true,
+      "rawTextArchived": false,
+      "parseStatus": "not_parsed",
+      "reason": "Complete official page text is not stored in the supplied files; no rule was approved."
+    }
+  ],
+  "coverage": {
+    "postalCodeMapping": "368 source area/code rows; activated 103.12.25",
+    "expressDeliveryRules": "0 verified rules; postal code membership alone does not establish shortcut coverage",
+    "roads": "county-level road candidates only; no town/district in this source",
+    "villages": "extracted current village/borough code and district code"
+  },
+  "crossReferences": {
+    "villageDistrictCodesFoundInAdministrativeCodeFile": 7781,
+    "villageRecords": 7781,
+    "roadCountiesPresent": [
+      "南投縣",
+      "嘉義市",
+      "嘉義縣",
+      "基隆市",
+      "宜蘭縣",
+      "屏東縣",
+      "彰化縣",
+      "新北市",
+      "新竹市",
+      "新竹縣",
+      "桃園市",
+      "臺中市",
+      "臺北市",
+      "臺南市",
+      "臺東縣",
+      "花蓮縣",
+      "苗栗縣",
+      "金門縣",
+      "雲林縣",
+      "高雄市"
+    ],
+    "roadCountiesMissingFrom22CountyList": [
+      "澎湖縣",
+      "連江縣"
+    ],
+    "note": "Village district codes match RSCD code strings, but the RSCD names include historical forms and are not asserted as current canonical names. Road source lacks county records for any listed areas shown as missing."
+  },
+  "publicationGate": "Do not publish inferred postal codes or express-zone classifications. Any future rule must retain verbatim official text and a reviewer-approved parsed rule."
+}
