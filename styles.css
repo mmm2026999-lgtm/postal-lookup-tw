@@ -5,4 +5,4 @@
 .candidate-title{display:block;font-weight:850}
 .zip-prefix{display:inline-block;margin-right:9px;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:.035em}
 .return-results{display:block;margin:10px 0;width:100%}
-.candidate .matched-roads{color:var(--ink);font-weight:650;line-height:1.5;margin-top:5px}
+.matched-roads{display:block;margin-top:7px;color:var(--ink);font-weight:650;line-height:1.5;white-space:normal}.matched-roads-heading{display:block;font-weight:850}.matched-road-entry{display:block;margin-left:.4em;overflow-wrap:anywhere}.disclaimer{display:block;margin-top:5px;line-height:1.5}
