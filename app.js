@@ -69,7 +69,9 @@
     });
     const matchedRoads = (db.roadDirectory || []).filter(([name, county]) => {
       const road = normal(name);
-      return road.length >= 2 && (!countyHint || county === countyHint) && term.includes(road);
+      // Only a county written in this query narrows same-name roads. A county
+      // selected for a previous result must not hide other road candidates.
+      return road.length >= 2 && (!explicitCounty || county === explicitCounty) && term.includes(road);
     });
     const longestRoad = Math.max(0, ...matchedRoads.map(([name]) => normal(name).length));
     const longestVillage = Math.max(0, ...matchedVillages.map(([name]) => normal(name).length));
@@ -115,7 +117,7 @@
         if ((!explicitCounty || county === explicitCounty) && nearNameInText(term, name)) addPostalCode(code, `近似地區比對：${areaName}`, !explicitCounty);
       }
     }
-    return [...out.values()].slice(0,24);
+    return [...out.values()].sort((a,b)=>a.county.localeCompare(b.county,'zh-Hant')||a.title.localeCompare(b.title,'zh-Hant'));
   }
   function pick(item) {
     input.value = item.title;

@@ -176,5 +176,15 @@ function submit(app, value) {
   const dongshanAfterCountyContext = townshipSearch.element('results').children.find(button => button._text === '宜蘭縣冬山');
   assert.ok(dongshanAfterCountyContext, 'a new standalone township search should not be hidden by a prior county selection');
 
+  const ambiguousRoad = await boot();
+  submit(ambiguousRoad, '基隆市月眉路');
+  ambiguousRoad.element('results').children[0].handlers.click();
+  submit(ambiguousRoad, '光明路');
+  const brightRoadResults = ambiguousRoad.element('results').children;
+  assert.equal(brightRoadResults.length, 61, 'same-named roads should include every mapped postal candidate across counties');
+  assert.ok(brightRoadResults.some(button => button._text.startsWith('新竹縣竹東')));
+  assert.ok(brightRoadResults.some(button => button._text === '臺北市北投區'));
+  assert.match(ambiguousRoad.element('summary').textContent, /找到 61 筆/);
+
   process.stdout.write('tap-to-start voice, approximate regional search, three-digit TTS, candidate, and voice fallback checks passed\n');
 })().catch(error => { console.error(error); process.exitCode = 1; });
