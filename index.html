@@ -19,6 +19,8 @@
 
       <section class="search-card" aria-labelledby="search-title">
         <h2 id="search-title">說地址、地名或三碼郵遞區號</h2>
+        <label class="search-mode-label" for="search-mode">搜尋類型</label>
+        <select id="search-mode" aria-label="搜尋類型"><option value="all">全部</option><option value="zip">郵遞區號</option><option value="road">路名</option><option value="area">地區鄉鎮</option></select>
         <form id="search-form" autocomplete="off">
           <label class="sr-only" for="query">地址或地名</label>
           <input id="query" name="query" inputmode="search" placeholder="例如：礁溪、隘丁村、文化一路" />
@@ -56,6 +58,6 @@
         </ul>
       </details>
     </main>
-    <script src="app.js?v=23" defer></script>
+    <script src="app.js?v=24" defer></script>
   </body>
 </html>

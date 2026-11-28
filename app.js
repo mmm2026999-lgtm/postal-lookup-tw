@@ -210,7 +210,11 @@
       else{$('summary').textContent='查無資料'; $('details').replaceChildren();}return;
     }
     $('zip').textContent='— — —';
-    const matches = getCandidates(q); list.replaceChildren();
+    let matches = getCandidates(q); list.replaceChildren();
+    const mode=$('search-mode').value;
+    if(mode==='road')matches=matches.filter(item=>item.matchedRoadEntries?.length);
+    if(mode==='area')matches=matches.filter(item=>!item.matchedRoadEntries?.length);
+    if(mode==='zip'){ $('summary').textContent='請輸入三碼郵遞區號查詢。'; status('pending','待補充'); return; }
     if (matches.length) {
       const countyGroups=new Map();
       for(const item of matches){if(!countyGroups.has(item.county))countyGroups.set(item.county,[]);countyGroups.get(item.county).push(item);}
@@ -225,6 +229,7 @@
     } else { status('pending','待補充'); $('summary').textContent='沒有找到郵遞區號表中的相符地區。道路、村里與行政區名稱只作辨識比對，不列為候選；請補充表中的地區名稱或輸入三碼。'; }
   }
   form.addEventListener('submit',e=>{e.preventDefault();search();});
+  $('search-mode').addEventListener('change',()=>{if(input.value.trim())search();});
   $('reset').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');input.focus();});
   $('next').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='請輸入下一筆地址、地名或三碼郵遞區號。';status('pending','待補充');input.focus();});
   $('speak-toggle').addEventListener('click',()=>{speechOn=!speechOn;$('speak-toggle').textContent=speechOn?'關閉播報':'開啟播報';$('speak-toggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
