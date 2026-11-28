@@ -5,3 +5,4 @@
 .candidate-title{display:block;font-weight:850}
 .zip-prefix{display:inline-block;margin-right:9px;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:.035em}
 .return-results{display:block;margin:10px 0;width:100%}
+.candidate .matched-roads{color:var(--ink);font-weight:650;line-height:1.5;margin-top:5px}

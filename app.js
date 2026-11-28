@@ -112,10 +112,14 @@
           }
           for (const [code, c, areaName, rawAreaName] of areaRows) {
             const countyLevelFallback = !areaRows.some(([, candidateCounty, candidateArea]) => candidateCounty === county && areaKey(candidateArea) === areaKey(localDistrict));
-            const item={title:`${c}${areaName}`,county:c,postalCode:code,matchLabel:countyLevelFallback?'縣市級代碼候選，請確認':roadMatchMode==='approximate'?'近似路名':roadMatchMode==='partial'?'路名片段相符':'路名相符',
+            const key=`p:${c}:${areaName}`,existing=out.get(key);
+            const matchedRoadEntries=existing?.matchedRoadEntries||[];
+            const roadEntry=`${roadName}（${district}）`;
+            if(!matchedRoadEntries.includes(roadEntry))matchedRoadEntries.push(roadEntry);
+            const item={title:`${c}${areaName}`,county:c,postalCode:code,matchedRoadEntries,matchLabel:countyLevelFallback?'縣市級代碼候選，請確認':roadMatchMode==='approximate'?'近似路名':roadMatchMode==='partial'?'路名片段相符':'路名相符',
               subtitle:`${roadMatchMode==='approximate'?'近似路名候選：':roadMatchMode==='partial'?'路名片段比對：':'路名比對：'}${roadName} · 行政區：${district}${countyLevelFallback?' · 郵遞區號表僅有縣市級單一代碼，請確認':''}`,
-              key:`p:${c}:${areaName}`};
-            out.set(item.key,item);
+              key};
+            out.set(key,item);
           }
         }
       }
@@ -204,7 +208,7 @@
       status('review','人工確認'); $('summary').textContent=grouped
         ? `找到 ${matches.length} 筆候選，分布於 ${countyGroups.size} 個縣市。展開縣市查看各區域與三碼。`
         : `找到 ${matches.length} 筆郵遞區號表地區。選取地區後會顯示三碼與快捷區資料。`;
-      const appendCandidate=(parent,item)=>{const b=document.createElement('button');b.className='candidate';b.type='button';const title=document.createElement('span');title.className='candidate-title';const code=document.createElement('span');code.className='zip-prefix';code.textContent=item.postalCode;const name=document.createElement('span');name.textContent=item.title;title.append(code,name);const badge=document.createElement('span');badge.className='match-badge';badge.textContent=item.matchLabel||'郵遞區號表候選';const small=document.createElement('small');small.textContent=`${item.subtitle} · 三碼候選 ${item.postalCode}`;b.append(title,badge,small);b.addEventListener('click',()=>pick(item));parent.append(b);};
+      const appendCandidate=(parent,item)=>{const b=document.createElement('button');b.className='candidate';b.type='button';const title=document.createElement('span');title.className='candidate-title';const code=document.createElement('span');code.className='zip-prefix';code.textContent=item.postalCode;const name=document.createElement('span');name.textContent=item.title;title.append(code,name);const badge=document.createElement('span');badge.className='match-badge';badge.textContent=item.matchLabel||'郵遞區號表候選';const small=document.createElement('small');small.textContent=`${item.subtitle} · 三碼候選 ${item.postalCode}`;b.append(title,badge,small);if(item.matchedRoadEntries?.length){const roads=document.createElement('small');roads.className='matched-roads';roads.textContent=`匹配道路：${item.matchedRoadEntries.join('、')}`;b.append(roads);}b.addEventListener('click',()=>pick(item));parent.append(b);};
       if(grouped){
         for(const [county,items] of countyGroups){const group=document.createElement('details');group.className='candidate-group';const heading=document.createElement('summary');heading.textContent=`${county}（${items.length} 筆）`;group.append(heading);for(const item of items)appendCandidate(group,item);list.append(group);}
       } else for (const item of matches) appendCandidate(list,item);
