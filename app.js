@@ -181,13 +181,17 @@
       $('summary').textContent=`郵遞區號 ${postalCode} 對應多筆快捷區資料列，請逐項確認。`;
     } else {
       const rule=records[0];
-      if(rule.status==='fast'){
-        const officialText=String(rule.officialRuleText||'').trim();
-        const fullOpen=officialText==='全區開辦'||officialText==='全區開辦。';
-        status('fast',fullOpen?'全區開辦快捷':'部分開辦快捷');
-        $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
-      } else if(rule.status==='no_fast'){
+      const officialText=String(rule.officialRuleText||'').trim();
+      const fullOpen=(officialText==='全區開辦'||officialText==='全區開辦。')&&rule.status==='fast';
+      const hasExceptions=/除外|主要開辦|部分未開辦/.test(officialText);
+      if(rule.status==='no_fast'){
         status('no-fast','非快捷區');
+        $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
+      } else if(fullOpen){
+        status('fast','全區開辦快捷');
+        $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
+      } else if(hasExceptions||rule.status==='fast'){
+        status('fast','部分開辦快捷');
         $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
       } else {
         status('pending','待補充');
