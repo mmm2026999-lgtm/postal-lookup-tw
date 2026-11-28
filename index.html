@@ -28,10 +28,9 @@
         </form>
         <div class="controls">
           <button id="voice" class="voice" type="button" aria-pressed="false">🎙️ 開始語音</button>
-          <button id="stop" type="button" class="secondary">停止</button>
           <button id="speak-toggle" type="button" class="secondary" aria-pressed="true">關閉播報</button>
         </div>
-        <p id="voice-note" class="note">點「開始語音」後直接說話；辨識完成會自動查詢，也可再點一次或按「停止」。只在有郵遞區號結果時播報三碼；語音辨識由瀏覽器提供，語音可能傳送給瀏覽器或作業系統的語音服務。</p>
+        <p id="voice-note" class="note">點「開始語音」後直接說話；辨識完成會自動查詢，也可再點一次停止。只在有郵遞區號結果時播報三碼；語音辨識由瀏覽器提供，語音可能傳送給瀏覽器或作業系統的語音服務。</p>
       </section>
 
       <section id="result" class="result-card state-pending" aria-live="polite">
@@ -44,8 +43,7 @@
       </section>
 
       <div class="actions">
-        <button id="next" class="primary" type="button">下一筆</button>
-        <button id="reset" class="secondary" type="button">重來／清除</button>
+        <button id="reset" class="primary" type="button">清除／下一筆</button>
       </div>
 
       <footer class="version-meta">資料更新日期：<span id="data-updated">載入中</span><span class="disclaimer">本網站資料僅供參考，實際郵遞區號及快捷區服務請以中華郵政最新公告為準。</span></footer>
@@ -58,7 +56,8 @@
         </ul>
       </details>
     </main>
-    <script src="app.js?v=26" defer></script>
+    <script src="app.js?v=27" defer></script>
   </body>
 </html>
+
 
