@@ -197,12 +197,7 @@
       if(grouped){
         for(const [county,items] of countyGroups){const group=document.createElement('details');group.className='candidate-group';const heading=document.createElement('summary');heading.textContent=`${county}（${items.length} 筆）`;group.append(heading);for(const item of items)appendCandidate(group,item);list.append(group);}
       } else for (const item of matches) appendCandidate(list,item);
-    } else { status('pending','待補充'); const queryNormal=normal(q); const missingRoadCounty=(db.counties||[]).find(county=>{
-        const full=normal(county),short=full.replace(/[縣市]$/,'');
-        return (queryNormal.includes(full)||queryNormal.startsWith(short))&&!(db.roadDirectory||[]).some(([,roadCounty])=>roadCounty===county);
-      }); $('summary').textContent=missingRoadCounty&&/[路街巷道]/.test(q)
-      ? `全國路名資料目前未涵蓋${missingRoadCounty}，因此無法用道路名稱對照；請改輸入鄉鎮地名或三碼郵遞區號。`
-      : '沒有找到郵遞區號表中的相符地區。道路、村里與行政區名稱只作辨識比對，不列為候選；請補充表中的地區名稱或輸入三碼。'; }
+    } else { status('pending','待補充'); $('summary').textContent='沒有找到郵遞區號表中的相符地區。道路、村里與行政區名稱只作辨識比對，不列為候選；請補充表中的地區名稱或輸入三碼。'; }
   }
   form.addEventListener('submit',e=>{e.preventDefault();search();});
   $('reset').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');input.focus();});
