@@ -61,6 +61,9 @@
       for (const [code,county,areaName,rawAreaName] of db.postalCodes) {
         if (code !== postalCode || (countyHint && !ignorePriorCounty && county !== countyHint)) continue;
         const item={title:`${county}${areaName}`,county,postalCode:code,matchLabel,isAreaMatch:['地名相符','行政區尾字已正規化','地址含地名','村里名稱對照','行政區名稱對照'].includes(matchLabel),subtitle:`${matchNote ? `${matchNote} · ` : ''}三碼郵遞區號來源表 · ${code} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};
+        const existing=out.get(item.key);
+        if(existing?.matchedRoadEntries)item.matchedRoadEntries=existing.matchedRoadEntries;
+        if(existing?.isAreaMatch)item.isAreaMatch=true;
         out.set(item.key,item);
       }
     };
@@ -77,39 +80,35 @@
     }
     const matchedVillages = (areaMatches.length ? [] : (db.villages || [])).filter(([name]) => {
       const alias=normal(name);
-      return alias.length >= 2 && term.includes(alias);
+      return alias.length >= 2 && (term.includes(alias) || alias.includes(term));
     });
-    let roadMatchMode = 'exact';
-    let matchedRoads = (db.roadDirectory || []).filter(([name, county]) => {
+    const exactRoads = (db.roadDirectory || []).filter(([name, county]) => {
       const road = normal(name);
       // Only a county written in this query narrows same-name roads. A county
       // selected for a previous result must not hide other road candidates.
       return road.length >= 2 && (!explicitCounty || county === explicitCounty) && term.includes(road);
     });
-    if (!matchedRoads.length && term.length >= 2) {
-      roadMatchMode = 'partial';
-      matchedRoads = (db.roadDirectory || []).filter(([name, county]) => {
+    const exactRoadKeys=new Set(exactRoads.map(([name,county,district])=>`${normal(name)}|${county}|${district}`));
+    const partialRoads = term.length >= 2 ? (db.roadDirectory || []).filter(([name, county,district]) => {
         const road=normal(name);
-        return road.length > term.length && (!explicitCounty || county === explicitCounty) && road.includes(term);
-      });
-    }
+        return road.length > term.length && (!explicitCounty || county === explicitCounty) && road.includes(term) && !exactRoadKeys.has(`${road}|${county}|${district}`);
+      }) : [];
+    let matchedRoads=[...exactRoads.map(row=>[...row,'exact']),...partialRoads.map(row=>[...row,'partial'])];
     if (!matchedRoads.length && term.length >= 3) {
-      roadMatchMode = 'approximate';
       matchedRoads = (db.roadDirectory || []).filter(([name, county]) => {
         const road = normal(name);
         return road.length >= 3 && (!explicitCounty || county === explicitCounty) && nearNameInText(term, road);
-      });
+      }).map(row=>[...row,'approximate']);
     }
     const longestRoad = Math.max(0, ...matchedRoads.map(([name]) => normal(name).length));
-    const longestVillage = Math.max(0, ...matchedVillages.map(([name]) => normal(name).length));
-    const useRoadMatch = matchedRoads.length && longestRoad >= longestVillage;
-    if (matchedVillages.length && !useRoadMatch) {
+    const useRoadMatch = matchedRoads.length > 0;
+    if (matchedVillages.length) {
       for (const [,districtCode] of matchedVillages) addPostalCode(db.villagePostalCodes?.[districtCode], '', !explicitCounty, '村里名稱對照');
-    } else {
-      if (useRoadMatch) {
-        const bestRoads = roadMatchMode==='partial' ? matchedRoads : matchedRoads.filter(([name]) => normal(name).length === longestRoad);
+    }
+    if (useRoadMatch) {
+        const bestRoads = matchedRoads.filter(row=>row[3]!=='approximate'||normal(row[0]).length===longestRoad);
         const areaKey = value => normal(value).replace(/(市|區|鎮|鄉)$/, '');
-        for (const [roadName, county, district] of bestRoads) {
+        for (const [roadName, county, district, matchMode] of bestRoads) {
           const localDistrict = district.startsWith(county) ? district.slice(county.length) : district;
           let areaRows = (db.postalCodes || []).filter(([, c, area]) => c === county && areaKey(area) === areaKey(localDistrict));
           // 嘉義市與新竹市部分行政區在指定的三碼來源表中只有市級代碼；
@@ -124,17 +123,16 @@
             const matchedRoadEntries=existing?.matchedRoadEntries||[];
             const roadEntry=`${roadName}（${district}）`;
             if(!matchedRoadEntries.includes(roadEntry))matchedRoadEntries.push(roadEntry);
-            const item={title:`${c}${areaName}`,county:c,postalCode:code,matchedRoadEntries,isAreaMatch:existing?.isAreaMatch||false,matchLabel:countyLevelFallback?'縣市級代碼候選，請確認':roadMatchMode==='approximate'?'近似路名':roadMatchMode==='partial'?'路名片段相符':'路名相符',
-              subtitle:`${roadMatchMode==='approximate'?'近似路名候選':roadMatchMode==='partial'?'路名片段比對':'路名比對'} · 行政區：${district}${countyLevelFallback?' · 郵遞區號表僅有縣市級單一代碼，請確認':''}`,
+            const item={title:`${c}${areaName}`,county:c,postalCode:code,matchedRoadEntries,isAreaMatch:existing?.isAreaMatch||false,matchLabel:countyLevelFallback?'縣市級代碼候選，請確認':matchMode==='approximate'?'近似路名':matchMode==='partial'?'路名片段相符':'路名相符',
+              subtitle:`${matchMode==='approximate'?'近似路名候選':matchMode==='partial'?'路名片段比對':'路名比對'} · 行政區：${district}${countyLevelFallback?' · 郵遞區號表僅有縣市級單一代碼，請確認':''}`,
               key};
             out.set(key,item);
           }
         }
-      }
     }
     // A township/area name is a useful query by itself. Do not let a county
     // selected for a previous address hide a new standalone region search.
-    if (!matchedVillages.length && !useRoadMatch && !out.size) {
+    {
       const legacyCounties=['臺北縣','桃園縣','新竹縣','臺中縣','臺南縣','高雄縣'];
       for (const [name,code] of db.regions || []) {
         let alias=normal(name).replace(/^台灣省/, '');
@@ -143,7 +141,7 @@
         addPostalCode(db.villagePostalCodes?.[code], '', !explicitCounty, '行政區名稱對照');
       }
     }
-    if (!out.size && (term.length >= 2 || (term.length === 1 && countyHint))) {
+    if (!areaMatches.length && !matchedVillages.length && (term.length >= 2 || (term.length === 1 && countyHint))) {
       for (const [code, county, areaName] of db.postalCodes) {
         const name = normal(areaName);
         if ((!explicitCounty || county === explicitCounty) && nearNameInText(term, name)) addPostalCode(code, `近似地區比對：${areaName}`, !explicitCounty, '近似地名');
@@ -202,7 +200,9 @@
     if(q){lastSearchQuery=q;lastSearchContextCounty=contextCounty;}
     $('details').textContent = '';
     if (!q) { status('pending','待補充'); $('zip').textContent='— — —'; $('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。'; list.replaceChildren(); return; }
+    const mode=$('search-mode').value;
     const zip = tidyZip(q);
+    if(zip&&mode!=='all'&&mode!=='zip'){$('zip').textContent='— — —';list.replaceChildren();status('pending','待補充');$('summary').textContent=`目前選擇「${mode==='road'?'路名':'地區鄉鎮'}」，請輸入文字；查三碼請切換成「郵遞區號」或「全部」。`;return;}
     if (zip) {
       const matches=db?.postalCodes.filter(x=>x[0]===zip)||[];
       $('zip').textContent=zip; status('review','人工確認'); list.replaceChildren();
@@ -211,7 +211,6 @@
     }
     $('zip').textContent='— — —';
     let matches = getCandidates(q); list.replaceChildren();
-    const mode=$('search-mode').value;
     if(mode==='road')matches=matches.filter(item=>item.matchedRoadEntries?.length);
     if(mode==='area')matches=matches.filter(item=>item.isAreaMatch||!item.matchedRoadEntries?.length);
     if(mode==='zip'){ $('summary').textContent='請輸入三碼郵遞區號查詢。'; status('pending','待補充'); return; }

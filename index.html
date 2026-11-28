@@ -23,14 +23,14 @@
           <label class="sr-only" for="query">地址或地名</label>
           <input id="query" name="query" inputmode="search" placeholder="例如：礁溪、隘丁村、文化一路" />
           <label class="sr-only" for="search-mode">搜尋類型</label>
-          <select id="search-mode" aria-label="搜尋類型"><option value="all">全部</option><option value="zip">郵遞區號</option><option value="road">路名</option><option value="area">地區鄉鎮</option></select>
+          <select id="search-mode" aria-label="搜尋類型"><option value="all">全部</option><option value="area">地區鄉鎮</option><option value="road">路名</option><option value="zip">郵遞區號</option></select>
           <button class="primary" type="submit">查詢</button>
         </form>
         <div class="controls">
           <button id="voice" class="voice" type="button" aria-pressed="false">🎙️ 開始語音</button>
           <button id="speak-toggle" type="button" class="secondary" aria-pressed="true">關閉播報</button>
         </div>
-        <p id="voice-note" class="note">點「開始語音」後直接說話；辨識完成會自動查詢，也可再點一次停止。只在有郵遞區號結果時播報三碼；語音辨識由瀏覽器提供，語音可能傳送給瀏覽器或作業系統的語音服務。</p>
+        <p id="voice-note" class="note">點一下「開始語音」後，直接說出地址、地名或三碼郵遞區號；或選擇搜尋類型。說完會自動查詢，也可再點收音鍵停止並查詢已辨識內容。查到郵遞區號時播報三碼。語音辨識由瀏覽器或作業系統提供，語音可能會傳送至其語音服務。</p>
       </section>
 
       <section id="result" class="result-card state-pending" aria-live="polite">
@@ -56,7 +56,7 @@
         </ul>
       </details>
     </main>
-    <script src="app.js?v=27" defer></script>
+    <script src="app.js?v=28" defer></script>
   </body>
 </html>
 
