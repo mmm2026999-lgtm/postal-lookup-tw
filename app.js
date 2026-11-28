@@ -230,6 +230,10 @@
   form.addEventListener('submit',e=>{e.preventDefault();search();});
   $('search-mode').addEventListener('change',()=>{if(input.value.trim())search();});
   $('reset').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');input.focus();});
+  const backTop=$('back-top');
+  const updateBackTop=()=>{backTop.hidden=window.scrollY<240;};
+  window.addEventListener('scroll',updateBackTop,{passive:true});
+  backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   $('speak-toggle').addEventListener('click',()=>{speechOn=!speechOn;$('speak-toggle').textContent=speechOn?'關閉播報':'開啟播報';$('speak-toggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
   function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice').textContent=active?'🎙️ 收音中，點一下停止':'🎙️ 開始語音';}
   function finishVoice(){
