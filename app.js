@@ -56,7 +56,14 @@
         out.set(item.key,item);
       }
     };
-    const matchedVillages = (db.villages || []).filter(([name]) => {
+    const localAreaKey = value => normal(value).replace(/(市|區|鎮|鄉)$/, '');
+    const areaMatches = (db.postalCodes || []).filter(([, county, areaName]) => {
+      if (explicitCounty && county !== explicitCounty) return false;
+      const area = normal(areaName);
+      return term.includes(area) || localAreaKey(term) === localAreaKey(area);
+    });
+    for (const [code] of areaMatches) addPostalCode(code, '', !explicitCounty);
+    const matchedVillages = (areaMatches.length ? [] : (db.villages || [])).filter(([name]) => {
       const alias=normal(name);
       return alias.length >= 2 && term.includes(alias);
     });
@@ -93,10 +100,6 @@
     }
     // A township/area name is a useful query by itself. Do not let a county
     // selected for a previous address hide a new standalone region search.
-    if (!useRoadMatch) for (const [code,county,areaName] of db.postalCodes) {
-      if ((!explicitCounty || county===explicitCounty) && term.includes(normal(areaName)))
-        addPostalCode(code, '', !explicitCounty);
-    }
     if (!matchedVillages.length && !useRoadMatch && !out.size) {
       const legacyCounties=['臺北縣','桃園縣','新竹縣','臺中縣','臺南縣','高雄縣'];
       for (const [name,code] of db.regions || []) {

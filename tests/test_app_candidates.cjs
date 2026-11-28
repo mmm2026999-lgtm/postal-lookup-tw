@@ -140,10 +140,25 @@ function submit(app, value) {
   }
 
   const townshipSearch = await boot();
-  submit(townshipSearch, '冬山');
-  const dongshan = townshipSearch.element('results').children.find(button => button._text === '宜蘭縣冬山');
-  assert.ok(dongshan, 'a standalone township name should resolve to the source table area');
-  assert.match(dongshan.children[0].textContent, /269/);
+  const regionCases = [
+    ['冬山', '宜蘭縣冬山', '269'],
+    ['南港', '臺北市南港區', '115'],
+    ['南港區', '臺北市南港區', '115'],
+    ['沙鹿', '臺中市沙鹿區', '433'],
+    ['沙鹿區', '臺中市沙鹿區', '433'],
+    ['臺南中西', '臺南市中西區', '700'],
+    ['臺南市中西', '臺南市中西區', '700'],
+    ['臺南中西區', '臺南市中西區', '700'],
+    ['臺南市中西區', '臺南市中西區', '700'],
+    ['台南中西', '臺南市中西區', '700'],
+    ['台南市中西區', '臺南市中西區', '700'],
+  ];
+  for (const [phrase, title, code] of regionCases) {
+    submit(townshipSearch, phrase);
+    const candidate = townshipSearch.element('results').children.find(button => button._text === title);
+    assert.ok(candidate, `${phrase} should suggest ${title}`);
+    assert.match(candidate.children[0].textContent, new RegExp(code));
+  }
 
   submit(townshipSearch, '花蓮縣秀林鄉');
   townshipSearch.element('results').children.find(button => button._text === '花蓮縣秀林').handlers.click();
