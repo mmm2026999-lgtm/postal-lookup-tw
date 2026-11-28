@@ -139,5 +139,17 @@ function submit(app, value) {
     assert.match(result972.children[0].textContent, /972/);
   }
 
+  const townshipSearch = await boot();
+  submit(townshipSearch, '冬山');
+  const dongshan = townshipSearch.element('results').children.find(button => button._text === '宜蘭縣冬山');
+  assert.ok(dongshan, 'a standalone township name should resolve to the source table area');
+  assert.match(dongshan.children[0].textContent, /269/);
+
+  submit(townshipSearch, '花蓮縣秀林鄉');
+  townshipSearch.element('results').children.find(button => button._text === '花蓮縣秀林').handlers.click();
+  submit(townshipSearch, '冬山');
+  const dongshanAfterCountyContext = townshipSearch.element('results').children.find(button => button._text === '宜蘭縣冬山');
+  assert.ok(dongshanAfterCountyContext, 'a new standalone township search should not be hidden by a prior county selection');
+
   process.stdout.write('tap-to-start voice, approximate regional search, three-digit TTS, candidate, and voice fallback checks passed\n');
 })().catch(error => { console.error(error); process.exitCode = 1; });

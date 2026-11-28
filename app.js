@@ -43,14 +43,15 @@
       const short = normal(c).replace(/[縣市]$/, '');
       return short.length >= 2 && n.startsWith(short) && n.length > short.length;
     });
+    const explicitCounty = fullCounty || shortCounty;
     const countyHint = fullCounty || shortCounty || contextCounty;
     let term = fullCounty ? n.replace(normal(fullCounty), '')
       : shortCounty ? n.slice(normal(shortCounty).replace(/[縣市]$/, '').length) : n;
     term = term.replace(/^台灣省/, '');
     const out = new Map();
-    const addPostalCode = (postalCode, matchNote = '') => {
+    const addPostalCode = (postalCode, matchNote = '', ignorePriorCounty = false) => {
       for (const [code,county,areaName,rawAreaName] of db.postalCodes) {
-        if (code !== postalCode || (countyHint && county !== countyHint)) continue;
+        if (code !== postalCode || (countyHint && !ignorePriorCounty && county !== countyHint)) continue;
         const item={title:`${county}${areaName}`,county,postalCode:code,subtitle:`${matchNote ? `${matchNote} · ` : ''}三碼郵遞區號來源表 · ${code} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};
         out.set(item.key,item);
       }
@@ -67,7 +68,7 @@
     const longestVillage = Math.max(0, ...matchedVillages.map(([name]) => normal(name).length));
     const useRoadMatch = matchedRoads.length && longestRoad >= longestVillage;
     if (matchedVillages.length && !useRoadMatch) {
-      for (const [,districtCode] of matchedVillages) addPostalCode(db.villagePostalCodes?.[districtCode]);
+      for (const [,districtCode] of matchedVillages) addPostalCode(db.villagePostalCodes?.[districtCode], '', !explicitCounty);
     } else {
       if (useRoadMatch) {
         const bestRoads = matchedRoads.filter(([name]) => normal(name).length === longestRoad);
@@ -89,9 +90,12 @@
           }
         }
       }
-      for (const [code,county,areaName] of db.postalCodes) {
-        if (!useRoadMatch && (!countyHint || county===countyHint) && term.includes(normal(areaName))) addPostalCode(code);
-      }
+    }
+    // A township/area name is a useful query by itself. Do not let a county
+    // selected for a previous address hide a new standalone region search.
+    if (!useRoadMatch) for (const [code,county,areaName] of db.postalCodes) {
+      if ((!explicitCounty || county===explicitCounty) && term.includes(normal(areaName)))
+        addPostalCode(code, '', !explicitCounty);
     }
     if (!matchedVillages.length && !useRoadMatch && !out.size) {
       const legacyCounties=['臺北縣','桃園縣','新竹縣','臺中縣','臺南縣','高雄縣'];
@@ -99,13 +103,13 @@
         let alias=normal(name).replace(/^台灣省/, '');
         for (const county of [...counties,...legacyCounties]) alias=alias.replace(normal(county), '');
         if (alias.length < 2 || !term.includes(alias)) continue;
-        addPostalCode(db.villagePostalCodes?.[code]);
+        addPostalCode(db.villagePostalCodes?.[code], '', !explicitCounty);
       }
     }
     if (!out.size && (term.length >= 2 || (term.length === 1 && countyHint))) {
       for (const [code, county, areaName] of db.postalCodes) {
         const name = normal(areaName);
-        if ((!countyHint || county === countyHint) && nearNameInText(term, name)) addPostalCode(code, `近似地區比對：${areaName}`);
+        if ((!explicitCounty || county === explicitCounty) && nearNameInText(term, name)) addPostalCode(code, `近似地區比對：${areaName}`, !explicitCounty);
       }
     }
     return [...out.values()].slice(0,24);
