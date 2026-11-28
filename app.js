@@ -2,8 +2,30 @@
   const $ = (id) => document.getElementById(id);
   const form = $('search-form'), input = $('query'), list = $('results');
   let db = null, recognition = null, listening = false, speechOn = true, contextCounty = '';
-  let voiceTextParts = [], finalizeVoice = false, lastVoiceResultCount = 0, stopRequested = false, recognitionStarted = false, activePointerId = null;
+  let voiceTextParts = [], finalizeVoice = false, lastVoiceResultCount = 0, stopRequested = false, recognitionStarted = false;
   const normal = (s) => String(s || '').normalize('NFKC').replace(/[臺台]/g, '台').replace(/[\s　,，.。/、\-]/g, '').toLowerCase();
+  function nearNameInText(text, name) {
+    if (text.includes(name)) return true;
+    if (text.length === 1) return name.includes(text);
+    if (name.length < 2) return false;
+    for (let size = Math.max(2, name.length - 1); size <= name.length + 1; size++) {
+      for (let start = 0; start + size <= text.length; start++) {
+        const part = text.slice(start, start + size);
+        if (Math.abs(part.length - name.length) > 1) continue;
+        let i = 0, j = 0, edits = 0;
+        while (i < part.length && j < name.length) {
+          if (part[i] === name[j]) { i++; j++; continue; }
+          if (++edits > 1) break;
+          if (part.length > name.length) i++;
+          else if (part.length < name.length) j++;
+          else { i++; j++; }
+        }
+        edits += (part.length - i) + (name.length - j);
+        if (edits <= 1) return true;
+      }
+    }
+    return false;
+  }
   const announce = (postalCode) => { if (!speechOn || !/^\d{3}$/.test(String(postalCode || '')) || !('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance([...postalCode].join('、')); u.lang = 'zh-TW'; window.speechSynthesis.speak(u); };
   function status(kind, text) { const card = $('result'); card.className = `result-card state-${kind}`; $('state').textContent = text; }
   function tidyZip(q) {
@@ -16,14 +38,20 @@
   function getCandidates(q) {
     if (!db || !q) return [];
     const n = normal(q), counties = db.counties || [];
-    const countyHint = counties.find(c => n.includes(normal(c))) || contextCounty;
-    let term = countyHint ? n.replace(normal(countyHint), '') : n;
+    const fullCounty = counties.find(c => n.includes(normal(c)));
+    const shortCounty = !fullCounty && counties.find(c => {
+      const short = normal(c).replace(/[縣市]$/, '');
+      return short.length >= 2 && n.startsWith(short) && n.length > short.length;
+    });
+    const countyHint = fullCounty || shortCounty || contextCounty;
+    let term = fullCounty ? n.replace(normal(fullCounty), '')
+      : shortCounty ? n.slice(normal(shortCounty).replace(/[縣市]$/, '').length) : n;
     term = term.replace(/^台灣省/, '');
     const out = new Map();
-    const addPostalCode = postalCode => {
+    const addPostalCode = (postalCode, matchNote = '') => {
       for (const [code,county,areaName,rawAreaName] of db.postalCodes) {
         if (code !== postalCode || (countyHint && county !== countyHint)) continue;
-        const item={title:`${county}${areaName}`,county,postalCode:code,subtitle:`三碼郵遞區號來源表 · ${code} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};
+        const item={title:`${county}${areaName}`,county,postalCode:code,subtitle:`${matchNote ? `${matchNote} · ` : ''}三碼郵遞區號來源表 · ${code} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};
         out.set(item.key,item);
       }
     };
@@ -62,7 +90,7 @@
         }
       }
       for (const [code,county,areaName] of db.postalCodes) {
-        if (!useRoadMatch && (!countyHint || county===countyHint) && term===normal(areaName)) addPostalCode(code);
+        if (!useRoadMatch && (!countyHint || county===countyHint) && term.includes(normal(areaName))) addPostalCode(code);
       }
     }
     if (!matchedVillages.length && !useRoadMatch && !out.size) {
@@ -72,6 +100,12 @@
         for (const county of [...counties,...legacyCounties]) alias=alias.replace(normal(county), '');
         if (alias.length < 2 || !term.includes(alias)) continue;
         addPostalCode(db.villagePostalCodes?.[code]);
+      }
+    }
+    if (!out.size && (term.length >= 2 || (term.length === 1 && countyHint))) {
+      for (const [code, county, areaName] of db.postalCodes) {
+        const name = normal(areaName);
+        if ((!countyHint || county === countyHint) && nearNameInText(term, name)) addPostalCode(code, `近似地區比對：${areaName}`);
       }
     }
     return [...out.values()].slice(0,24);
@@ -132,19 +166,19 @@
     const matches = getCandidates(q); list.replaceChildren();
     if (matches.length) {
       status('review','人工確認'); $('summary').textContent=`找到 ${matches.length} 筆郵遞區號表地區。選取地區後會顯示三碼與快捷區資料。`;
-      for (const item of matches) { const b=document.createElement('button'); b.className='candidate'; b.type='button'; b.textContent=item.title; const small=document.createElement('small'); small.textContent=item.subtitle; b.append(small); b.addEventListener('click',()=>pick(item)); list.append(b); }
+      for (const item of matches) { const b=document.createElement('button'); b.className='candidate'; b.type='button'; b.textContent=item.title; const small=document.createElement('small'); small.textContent=`${item.subtitle} · 三碼候選 ${item.postalCode}`; b.append(small); b.addEventListener('click',()=>pick(item)); list.append(b); }
     } else { status('pending','待補充'); $('summary').textContent='沒有找到郵遞區號表中的相符地區。道路、村里與行政區名稱只作辨識比對，不列為候選；請補充表中的地區名稱或輸入三碼。'; }
   }
   form.addEventListener('submit',e=>{e.preventDefault();search();});
   $('reset').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');input.focus();});
   $('next').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='請輸入下一筆地址、地名或三碼郵遞區號。';status('pending','待補充');input.focus();});
   $('speak-toggle').addEventListener('click',()=>{speechOn=!speechOn;$('speak-toggle').textContent=speechOn?'關閉播報':'開啟播報';$('speak-toggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
-  function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice').textContent=active?'🎙️ 收音中，放開停止':'🎙️ 按住說話，放開停止';}
+  function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice').textContent=active?'🎙️ 收音中，點一下停止':'🎙️ 開始語音';}
   function finishVoice(){
     const said=voiceTextParts.join('').trim(), shouldSearch=finalizeVoice;
-    voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=false;stopRequested=false;listening=false;recognitionStarted=false;activePointerId=null;recognition=null;updateVoiceButton(false);
+    voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=false;stopRequested=false;listening=false;recognitionStarted=false;recognition=null;updateVoiceButton(false);
     if(shouldSearch&&said){input.value=said;search(said);}
-    else if(shouldSearch){$('summary').textContent='沒有辨識到語音內容，請再按住說一次，或使用鍵盤聽寫。';status('pending','待補充');}
+    else if(shouldSearch){$('summary').textContent='沒有辨識到語音內容，請再點開始語音，或使用鍵盤聽寫。';status('pending','待補充');}
   }
   function stop(finalize=true){
     if(!recognition||!listening){if(!listening)updateVoiceButton(false);return;}
@@ -163,25 +197,16 @@
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){input.focus();$('summary').textContent='此瀏覽器不支援語音辨識，請使用文字輸入或手機鍵盤語音。';status('pending','待補充');return;}
     voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=true;stopRequested=false;recognitionStarted=false;listening=true;updateVoiceButton(true);
-    recognition=new SR();recognition.lang='zh-TW';recognition.continuous=true;recognition.interimResults=false;
-    recognition.onstart=()=>{recognitionStarted=true;$('summary').textContent='收音中；說完後放開按鈕查詢。';if(stopRequested){try{recognition.stop();}catch{finishVoice();}}};
+    recognition=new SR();recognition.lang='zh-TW';recognition.continuous=false;recognition.interimResults=false;
+    recognition.onstart=()=>{recognitionStarted=true;$('summary').textContent='已開始收音，請說出地址、地名或三碼郵遞區號。';if(stopRequested){try{recognition.stop();}catch{finishVoice();}}};
     recognition.onresult=e=>{const start=Number.isInteger(e.resultIndex)?e.resultIndex:lastVoiceResultCount;for(let i=start;i<(e.results?.length||0);i++){const result=e.results[i];if(result?.isFinal){const part=(result[0]?.transcript||'').trim();if(part)voiceTextParts.push(part);}}lastVoiceResultCount=e.results?.length||lastVoiceResultCount;};
     recognition.onerror=e=>{const messages={'not-allowed':'麥克風或語音辨識權限未開啟。請檢查瀏覽器網站權限，或改用手機鍵盤聽寫。','service-not-allowed':'此瀏覽器或裝置未提供語音辨識服務。請改用 Safari（需啟用 Siri）、手機鍵盤聽寫或文字輸入。','audio-capture':'找不到可用的麥克風，請檢查裝置麥克風設定。','no-speech':'沒有收到語音，請確認麥克風未靜音後再試。','network':'語音辨識服務連線失敗；請檢查網路，或使用手機鍵盤聽寫。','language-not-supported':'語音服務不支援繁體中文辨識，請使用手機鍵盤聽寫。','language-unavailable':'此裝置目前無法使用繁體中文語音辨識，請使用手機鍵盤聽寫。'};$('summary').textContent=e.error==='aborted'?'語音辨識已停止。':(messages[e.error]||`語音辨識未能啟動（${e.error||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`);status('pending','待補充');finalizeVoice=false;voiceTextParts=[];};
     recognition.onend=finishVoice;
-    try{recognition.start();$('summary').textContent='正在收音；說完後放開按鈕查詢。';status('pending','待補充');}
+    try{recognition.start();$('summary').textContent='正在啟動語音收音…';status('pending','待補充');}
     catch(e){const message=e?.name==='NotAllowedError'?'麥克風權限未開啟，請檢查瀏覽器網站權限。':`語音收音未能啟動（${e?.name||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`;$('summary').textContent=message;status('pending','待補充');finalizeVoice=false;finishVoice();}
   }
-  voiceButton.addEventListener('pointerdown',e=>{e.preventDefault();activePointerId=e.pointerId;startVoice();});
-  window.addEventListener('pointerup',e=>{if(activePointerId!==null&&e.pointerId===activePointerId){activePointerId=null;stop(true);}});
-  window.addEventListener('pointercancel',e=>{if(activePointerId!==null&&e.pointerId===activePointerId){activePointerId=null;stop(true);}});
-  if(!('PointerEvent' in window)){
-    voiceButton.addEventListener('touchstart',e=>{e.preventDefault();activePointerId='touch';startVoice();},{passive:false});
-    window.addEventListener('touchend',()=>{if(activePointerId==='touch'){activePointerId=null;stop(true);}},{passive:false});
-    window.addEventListener('touchcancel',()=>{if(activePointerId==='touch'){activePointerId=null;stop(true);}});
-  }
+  voiceButton.addEventListener('click',()=>{if(listening)stop(true);else startVoice();});
   voiceButton.addEventListener('contextmenu',e=>e.preventDefault());
-  voiceButton.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startVoice();}});
-  voiceButton.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();stop(true);}});
   fetch('data/parsed/search-index.json').then(r=>{if(!r.ok)throw Error('索引尚未建立');return r.json();}).then(d=>{db=d;$('offline').textContent='離線資料已載入';$('data-updated').textContent=d.lastDataUpdate||'未提供';}).catch(()=>{$('offline').textContent='資料待建立';$('summary').textContent='尚未產生搜尋索引。請先依 README 執行資料更新腳本。';});
   window.addEventListener('online',()=>{$('offline').textContent='已連線';});window.addEventListener('offline',()=>{$('offline').textContent='離線可用';});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

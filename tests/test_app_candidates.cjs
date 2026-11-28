@@ -105,31 +105,39 @@ function submit(app, value) {
   assert.equal(app.element('state').textContent, '待補充', 'a missing shortcut row must not be inferred as closed');
 
   const iosChrome = await boot('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) CriOS/130.0 Mobile/15E148 Safari/604.1');
-  iosChrome.element('voice').handlers.pointerdown({ preventDefault() {}, pointerId: 1 });
+  iosChrome.element('voice').handlers.click();
   assert.equal(iosChrome.recognizerStarts(), 0, 'iPhone Chrome should not claim to start an unsupported microphone session');
   assert.match(iosChrome.element('summary').textContent, /鍵盤上的聽寫麥克風/);
 
   const directVoice = await boot();
   const voiceButton = directVoice.element('voice');
-  voiceButton.handlers.pointerdown({ preventDefault() {}, pointerId: 1 });
-  assert.equal(directVoice.recognizerStarts(), 1, 'pressing the voice button should start recognition immediately');
-  assert.equal(directVoice.recognition().continuous, true, 'recognition should remain active while the button is held');
+  voiceButton.handlers.click();
+  assert.equal(directVoice.recognizerStarts(), 1, 'tapping the voice button should start recognition');
+  assert.equal(directVoice.recognition().continuous, false, 'recognition should finish the utterance and search automatically');
   directVoice.recognition().onstart();
   const heard = { isFinal: true, 0: { transcript: '基隆市月眉路' } };
   directVoice.recognition().onresult({ resultIndex: 0, results: [heard] });
-  directVoice.windowEvent('pointerup', { pointerId: 1 });
-  assert.equal(directVoice.recognizerStops(), 1, 'releasing the voice button should stop recognition');
-  assert.equal(directVoice.element('query').value, '基隆市月眉路', 'the held session should submit one fresh transcript');
+  voiceButton.handlers.click();
+  assert.equal(directVoice.recognizerStops(), 1, 'tapping the active voice button again should stop recognition');
+  assert.equal(directVoice.element('query').value, '基隆市月眉路', 'the voice session should submit one fresh transcript');
   assert.equal(directVoice.synthesisTexts.length, 0, 'recognition should not speak prompts or candidate names');
   directVoice.element('results').children[0].handlers.click();
   assert.deepEqual(directVoice.synthesisTexts, ['2、0、1'], 'selecting a result should speak only its three-digit postal code');
 
-  const quickRelease = await boot();
-  quickRelease.element('voice').handlers.pointerdown({ preventDefault() {}, pointerId: 8 });
-  quickRelease.windowEvent('pointerup', { pointerId: 8 });
-  assert.equal(quickRelease.recognizerStops(), 0, 'release before recognition starts should wait for onstart');
-  quickRelease.recognition().onstart();
-  assert.equal(quickRelease.recognizerStops(), 1, 'a pending release should stop as soon as recognition starts');
+  const quickStop = await boot();
+  quickStop.element('voice').handlers.click();
+  quickStop.element('voice').handlers.click();
+  assert.equal(quickStop.recognizerStops(), 0, 'stop before recognition starts should wait for onstart');
+  quickStop.recognition().onstart();
+  assert.equal(quickStop.recognizerStops(), 1, 'a pending stop should run as soon as recognition starts');
 
-  process.stdout.write('hold-to-talk, three-digit TTS, candidate, and voice fallback checks passed\n');
+  const fuzzyRegions = await boot();
+  for (const phrase of ['花蓮縣秀安', '花蓮秀安', '秀安', '花蓮縣秀安鄉附近', '花蓮縣秀林鄉', '花蓮縣秀']) {
+    submit(fuzzyRegions, phrase);
+    const result972 = fuzzyRegions.element('results').children.find(button => button._text === '花蓮縣秀林');
+    assert.ok(result972, `regional phrase ${phrase} should suggest postal code 972`);
+    assert.match(result972.children[0].textContent, /972/);
+  }
+
+  process.stdout.write('tap-to-start voice, approximate regional search, three-digit TTS, candidate, and voice fallback checks passed\n');
 })().catch(error => { console.error(error); process.exitCode = 1; });
