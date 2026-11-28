@@ -36,6 +36,119 @@
     for(const entry of entries){const row=document.createElement('span');row.className='matched-road-entry';row.textContent=`・${entry}`;section.append(row);}
     parent.append(section);
   }
+  function splitRuleClauses(text) {
+    const parts=[];let start=0,depth=0;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i];
+      if('（('.includes(ch))depth++;
+      else if('）)'.includes(ch))depth=Math.max(0,depth-1);
+      else if(!depth&&'、，,'.includes(ch)){const part=text.slice(start,i).trim();if(part)parts.push(part);start=i+1;}
+    }
+    const tail=text.slice(start).trim();if(tail)parts.push(tail);
+    return parts;
+  }
+  function evaluateRuleSearch(query, matches, kind) {
+    if(!matches.length)return '清單中沒有找到這個關鍵字；未命中清單不代表快捷或非快捷。';
+    const qualified=matches.some(row=>row.dataset.ruleType==='qualified');
+    const review=matches.some(row=>row.dataset.ruleType==='review');
+    if(kind==='exclude')return `找到 ${matches.length} 個包含關鍵字的項目。如完全命中為『非快捷區』。${qualified?'命中項目附有門牌或巷弄條件時，須一併符合。':''}${review?'部分原文片段仍需人工核對。':''}`;
+    return `找到 ${matches.length} 個相符項目。如完全命中為『快捷區』。${qualified?'命中項目附有門牌或巷弄條件時，須一併符合。':''}${review?'部分原文片段仍需人工核對。':''}`;
+  }
+  function renderStructuredRuleList(parent, text, kind) {
+    const clauses=splitRuleClauses(String(text||'').trim().replace(/[。；;]+$/,''));
+    const plain=[],qualified=[],review=[];
+    let active=null;
+    let activeLocalityBase='';
+    const continuation=/^(?:[一二三四五六七八九十]+(?:路|街|段|巷|弄)|[1-9](?:路|街|段|巷|弄))$/;
+    const conditionStart=(value)=>{
+      const patterns=[/(?:單|雙)\s*(?:全|\d+(?:[-~～至]\d+)?\s*(?:號)?\s*(?:以上|以下)?)/, /\d+\s*[-~～至]\s*\d+\s*(?:號|巷|弄)\s*(?:全)?/];
+      const positions=patterns.map(re=>{const m=re.exec(value);return m?{index:m.index,text:m[0]}:null;}).filter(Boolean).sort((a,b)=>a.index-b.index);
+      return positions[0]||null;
+    };
+    for(const clause of clauses){
+      const piece=clause.trim();
+      if(continuation.test(piece)&&active?.kind==='plain'){active.item.name+=`、${piece}`;continue;}
+      if(/^(?:單|雙)\s*(?:全|\d)/.test(piece)&&active?.kind==='qualified'){active.item.condition+=`、${piece}`;continue;}
+      if(/^\d+巷(?:\d+弄)?(?:全)?$/.test(piece)){
+        if(active?.kind==='qualified'&&/巷/.test(active.item.condition)){
+          active.item.condition+=`、${piece}`;continue;
+        }
+        if(active?.kind==='qualified'){
+          const base=active.item.name.replace(/\d+巷.*$/,'');
+          if(base!==active.item.name&&/(?:路|街|道)$/.test(base)){
+            const suffix=piece.match(/^(\d+巷(?:\d+弄)?)(全)?$/);
+            const item={name:`${base}${suffix[1]}`,condition:suffix[2]||'全'};qualified.push(item);active={kind:'qualified',item};continue;
+          }
+        }
+        if(active?.kind==='plain'&&/\d+巷$/.test(active.item.name)){
+          active.item.name+=`、${piece}`;continue;
+        }
+      }
+      if(/^\d+號(?:及|、|,|，).+/.test(piece)&&active?.kind==='qualified'){
+        active.item.condition+=`、${piece}`;continue;
+      }
+      if(/^\d+(?:巷|號|弄|段)/.test(piece)&&active?.kind==='qualified'){
+        active.item.condition+=`、${piece}`;continue;
+      }
+      const locality=piece.match(/^(.*?)\s*[（(](\d+鄰)/);
+      if(locality&&(locality[1].trim()||activeLocalityBase)){
+        const base=locality[1].trim()||activeLocalityBase;
+        const splitAt=conditionStart(piece);
+        let condition=splitAt?piece.slice(splitAt.index):piece.slice(locality[0].length);
+        condition=condition.replace(/^[（(]/,'').replace(/[）)]$/,'').trim();
+        const item={name:`${base}（${locality[2]}）`,condition};qualified.push(item);active={kind:'qualified',item};activeLocalityBase=base;continue;
+      }
+      const split=conditionStart(piece);
+      if(split&&split.index>0){
+        const rawName=piece.slice(0,split.index);
+        const wrapped= /[（(]\s*$/.test(rawName);
+        const name=rawName.replace(/[（(]\s*$/,'').trim();
+        let condition=piece.slice(split.index).replace(/^[（(]/,'').trim();
+        if(wrapped)condition=condition.replace(/[）)]$/,'');
+        if(name){const item={name,condition};qualified.push(item);active={kind:'qualified',item};activeLocalityBase='';continue;}
+      }
+      if(split&&split.index===0&&active?.kind==='qualified'){active.item.condition+=`、${piece}`;activeLocalityBase='';continue;}
+      if(/^(?:\d+|[一二三四五六七八九十]+)(?:段|巷|弄)|^(?:單|雙)\s*(?:全|\d)|^全(?:號|巷|弄|段|\s|\d)/.test(piece)){review.push(piece);active=null;}
+      else {const item={name:piece};plain.push(item);active={kind:'plain',item};activeLocalityBase='';}
+    }
+    const search=document.createElement('div');search.className='rule-keyword-search';
+    const label=document.createElement('label');label.textContent='在本筆規則中找關鍵字';
+    const field=document.createElement('input');field.type='search';field.placeholder='輸入路名、巷弄或門牌';field.setAttribute('aria-label','在本筆快捷規則中搜尋關鍵字');
+    const feedback=document.createElement('p');feedback.className='rule-keyword-feedback';feedback.setAttribute('aria-live','polite');feedback.textContent='輸入關鍵字即可篩選下方規則。';
+    search.append(label,field,feedback);parent.append(search);
+    const rows=[];
+    const section=(title,className)=>{const el=document.createElement('section');el.className=`rule-list-section ${className}`;const h=document.createElement('h3');h.textContent=title;el.append(h);parent.append(el);return el;};
+    const setMeta=(row,type,name,condition='')=>{row.dataset=row.dataset||{};row.dataset.ruleType=type;row.dataset.ruleName=name;row.dataset.ruleCondition=condition;rows.push(row);};
+    if(plain.length){const list=section(kind==='exclude'?'未附門牌條件的除外項目':'未附門牌條件的開辦項目','rule-list-plain');const grid=document.createElement('div');grid.className='rule-plain-grid';for(const item of plain){const row=document.createElement('div');row.className='rule-plain-item';row.textContent=item.name;setMeta(row,'plain',item.name);grid.append(row);}list.append(grid);}
+    if(qualified.length){const list=section(kind==='exclude'?'附門牌條件的除外項目':'附門牌條件的開辦項目','rule-list-qualified');for(const item of qualified){const row=document.createElement('div');row.className='rule-qualified-item';const name=document.createElement('span');name.className='rule-qualified-name';name.textContent=item.name;const condition=document.createElement('span');condition.className='rule-qualified-condition';condition.textContent=item.condition.replace(/((?:單|雙)\s*\d+\s*號)上(?=$|[、，,])/g,'$1以上');row.append(name,condition);setMeta(row,'qualified',item.name,item.condition);list.append(row);}}
+    if(review.length){const list=section('需人工核對的原文片段','rule-list-review');for(const item of review){const row=document.createElement('div');row.className='rule-review-item';row.textContent=item;setMeta(row,'review',item);list.append(row);}}
+    field.addEventListener('input',()=>{
+      const q=normal(field.value);
+      const matched=[];
+      for(const row of rows){const haystack=normal(`${row.dataset.ruleName||''}${row.dataset.ruleCondition||''}`);const hit=!q||haystack.includes(q)||q.includes(normal(row.dataset.ruleName||''));row.hidden=!hit;if(hit&&q)matched.push(row);}
+      for(const group of parent.querySelectorAll('.rule-list-section'))group.hidden=q&&!group.querySelector('[data-rule-type]:not([hidden])');
+      if(!q){feedback.textContent='輸入關鍵字即可篩選下方規則。';return;}
+      const count=matched.length;
+      feedback.textContent=evaluateRuleSearch(field.value,matched,kind);
+    });
+    const original=document.createElement('details');original.className='rule-original';const summary=document.createElement('summary');summary.textContent='查看原始文字';const raw=document.createElement('div');raw.className='rule-original-text';raw.textContent=text;original.append(summary,raw);parent.append(original);
+  }
+  function appendRuleSource(parent, text, categoryOverride = '') {
+    if(/^全區開辦[。]?$/.test(String(text||'').trim()))return;
+    const source=document.createElement('details');source.className='rule-source';
+    if(String(text||'').length<=140)source.open=true;
+    const original=String(text||'').trim();
+    const heading=document.createElement('summary');
+    const category=original.match(/^((?:部分未開辦（除外地區）|主要開辦區域|開辦地區)\s*[:：])/);
+    const lienchiangFullOpen=categoryOverride==='全區開辦'&&original.startsWith('全區開辦');
+    const categoryText=category?category[0].trim():lienchiangFullOpen?'全區開辦':'';
+    const bodyText=category?original.slice(category[0].length).trim():lienchiangFullOpen?original.slice('全區開辦'.length).trim():original;
+    heading.textContent=categoryText||'快捷區說明';
+    const body=document.createElement('div');body.className='rule-source-text';
+    if(category){const kind=category[0].startsWith('部分未開辦')?'exclude':'open';renderStructuredRuleList(body,bodyText,kind);}
+    else body.textContent=bodyText;
+    source.append(heading,body);parent.append(source);
+  }
   function tidyZip(q) {
     const map = {'零':'0','〇':'0','洞':'0','一':'1','壹':'1','二':'2','兩':'2','兩':'2','三':'3','四':'4','五':'5','六':'6','七':'7','八':'8','九':'9'};
     let source = String(q || '').trim().replace(/^(?:中華郵政)?(?:三碼)?郵遞區號[：:]?/,'').replace(/\s/g,'');
@@ -167,14 +280,22 @@
     announce(item.postalCode);
   }
   function showExpressRule(postalCode, county = '', note = '') {
-    const records=(db?.expressRules||[]).filter(r=>r.postalCode===postalCode&&(!county||r.county===county));
+    const records=(db?.expressRules||[]).filter(r=>r.postalCode===postalCode&&(!county||r.county===county||(county==='連江縣'&&r.county==='連江縣馬祖'&&['209','210','211'].includes(postalCode))));
     $('details').replaceChildren();
+    $('rule-info').replaceChildren();
+    $('source-count').textContent='';
+    $('summary').hidden=false;
+    const postalRows=(db?.postalCodes||[]).filter(row=>row[0]===postalCode&&(!county||row[1]===county));
+    const areaTitle=$('area-title');
+    const lienchiangLabels=records.filter(r=>r.county==='連江縣馬祖').map(r=>`${postalCode} ${r.areaLabel}`);
+    areaTitle.textContent=(lienchiangLabels.length?lienchiangLabels:postalRows.map(row=>`${postalCode} ${row[1]}${row[2]}`)).join('、');
+    areaTitle.hidden=!postalRows.length;
     if(note){const p=document.createElement('div');p.textContent=note;$('details').append(p);}
     if(!records.length){
-      const postalRows=(db?.postalCodes||[]).filter(row=>row[0]===postalCode&&(!county||row[1]===county));
       if(postalRows.length){
         status('no-fast','非快捷區');
-        $('summary').textContent=`${postalCode} ${postalRows.map(row=>`${row[1]}${row[2]}`).join('、')}：非快捷區`;
+        $('source-count').textContent='快捷表未列';
+        $('summary').textContent='快捷區資料表內無此區資料。';
       } else {
         status('pending','待補充');
         $('summary').textContent='查無資料';
@@ -187,30 +308,46 @@
     } else {
       const rule=records[0];
       const officialText=String(rule.officialRuleText||'').trim();
-      const fullOpen=(officialText==='全區開辦'||officialText==='全區開辦。')&&rule.status==='fast';
+      const lienchiangFullOpen=rule.county==='連江縣馬祖'&&['209','210','211'].includes(rule.postalCode)&&officialText.startsWith('全區開辦');
+      const fullOpen=((officialText==='全區開辦'||officialText==='全區開辦。')&&rule.status==='fast')||lienchiangFullOpen;
       const hasExceptions=/除外|主要開辦|部分未開辦/.test(officialText);
       if(rule.status==='no_fast'){
         status('no-fast','非快捷區');
-        $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
+        $('summary').textContent='此郵遞區號在快捷資料中標示為未開辦。';
       } else if(fullOpen){
         status('fast','全區開辦快捷');
-        $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
+        $('summary').hidden=lienchiangFullOpen;
+        $('summary').textContent=lienchiangFullOpen?'':'此地區為全區開辦。';
       } else if(hasExceptions||rule.status==='fast'){
         status('fast','部分開辦快捷');
-        $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
+        $('summary').hidden=true;$('summary').textContent='';
       } else {
         status('pending','待補充');
-        $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
+        $('summary').textContent='請查看下方提供的快捷區資料原文。';
       }
     }
     if(records.length>1)for(const rule of records){
-      const block=document.createElement('div');
-      block.textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
-      $('details').append(block);
+      const block=document.createElement('section');block.className='rule-record';
+      const heading=document.createElement('div');heading.className='rule-area';heading.textContent=`${rule.postalCode} ${rule.areaLabel}`;
+      const specialLienchiang=['209','210','211'].includes(rule.postalCode)&&rule.county==='連江縣馬祖';
+      block.append(heading);appendRuleSource(block,rule.officialRuleText,specialLienchiang?'全區開辦':'');$('rule-info').append(block);
+    } else {
+      const rule=records[0];
+      const specialLienchiang=['209','210','211'].includes(rule.postalCode)&&rule.county==='連江縣馬祖';
+      if(specialLienchiang){
+        const note=String(rule.officialRuleText||'').trim().replace(/^全區開辦\s*/, '');
+        const line=document.createElement('p');line.className='lienchiang-note';line.textContent=note;$('rule-info').append(line);
+      } else {
+        appendRuleSource($('rule-info'),rule.officialRuleText);
+      }
     }
   }
   function search(q = input.value.trim()) {
     input.value = q;
+    $('source-count').textContent='';
+    $('summary').hidden=false;
+    $('area-title').hidden=true;$('area-title').textContent='';
+    $('rule-info').replaceChildren();
     if(q){lastSearchQuery=q;lastSearchContextCounty=contextCounty;}
     $('details').textContent = '';
     if (!q) { status('pending','待補充'); $('zip').textContent='— — —'; $('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。'; list.replaceChildren(); return; }

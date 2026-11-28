@@ -285,7 +285,7 @@
     "historicalPostalTableDistinctCodes": 368,
     "codesWithoutShortcutRow": 215,
     "ruleTextPreservedVerbatim": true,
-    "classificationPolicy": "Only exact 全區開辦 / 全區未開辦 cells are classified directly; all other row text remains pending address-level confirmation. Missing rows do not imply either service status.",
+    "classificationPolicy": "Exact 全區開辦 / 全區未開辦 cells are classified directly. Lienchiang rows 209–211 whose E-column text starts with 全區開辦 retain that base classification while preserving attached operating notes and exclusions verbatim. Other elaborated rules remain pending address-level confirmation; missing rows imply neither status.",
     "importedAt": "2026-11-28"
   }
 }

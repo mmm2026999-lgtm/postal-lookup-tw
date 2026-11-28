@@ -90,9 +90,13 @@ def main() -> None:
         matches_postal_table = code in valid_codes
         if matches_postal_table:
             code_only_matches += 1
-        # Only the literal whole-cell statement is safe to classify as full coverage.
+        # Lienchiang rows 209–211 begin with an explicit 全區開辦 statement,
+        # followed by operational notes and cross-code exclusions. Keep that
+        # source wording intact while preserving its stated base coverage.
+        lienchiang_full_open = (county == "連江縣馬祖" and code in {"209", "210", "211"}
+                                and raw.startswith("全區開辦"))
         status = ("review" if not matches_postal_table else
-                  "fast" if raw == "全區開辦" else
+                  "fast" if raw == "全區開辦" or lienchiang_full_open else
                   "no_fast" if raw == "全區未開辦" else "pending")
         rules.append({
             "postalCode": code, "county": county, "areaName": area,
@@ -138,7 +142,7 @@ def main() -> None:
             "historicalPostalTableDistinctCodes": len(valid_codes),
             "codesWithoutShortcutRow": len(missing_codes),
             "ruleTextPreservedVerbatim": True,
-            "classificationPolicy": "Only exact 全區開辦 / 全區未開辦 cells are classified directly; all other row text remains pending address-level confirmation. Missing rows do not imply either service status.",
+            "classificationPolicy": "Exact 全區開辦 / 全區未開辦 cells are classified directly. Lienchiang rows 209–211 whose E-column text starts with 全區開辦 retain that base classification while preserving attached operating notes and exclusions verbatim. Other elaborated rules remain pending address-level confirmation; missing rows imply neither status.",
             "importedAt": date.today().isoformat(),
         }
         report.setdefault("coverage", {})["expressDeliveryRules"] = (
