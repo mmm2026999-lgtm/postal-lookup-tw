@@ -2,3 +2,4 @@
 .official-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.official-links a{padding:9px 10px;background:#edf4f5;border:1px solid var(--line);border-radius:9px;color:var(--navy);font-weight:700}
 .candidate-group{border:1px solid var(--line);border-radius:12px;background:#f8fbfc;padding:0 10px}.candidate-group>summary{padding:13px 4px;color:var(--navy);font-weight:850;cursor:pointer}.candidate-group[open]{padding-bottom:10px}.candidate-group .candidate{margin-bottom:7px}
 .match-badge{display:inline-flex;align-items:center;margin:0 0 3px;padding:3px 9px;border-radius:999px;background:#dcebea;color:#075650;font-size:.8rem;font-weight:850;line-height:1.35}
+.candidate-title{display:block;font-weight:850}
