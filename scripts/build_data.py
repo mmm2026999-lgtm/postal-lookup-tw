@@ -11,7 +11,6 @@ import csv
 import hashlib
 import json
 import re
-from urllib.parse import quote
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
@@ -250,6 +249,7 @@ def main() -> None:
     village_file = inp / "村里代碼檔-115年9月（UTF8）.pdf"
     region_file = inp / "省市縣市鄉鎮市區代碼（RSCD0103）.txt"
     postal_file = inp / "103.12.25-臺灣地區郵遞區號前3碼一覽表.xls"
+    shortcut_file = inp / "國內快捷投遞區域.xlsx"
     for p in (road_file, village_file, region_file, postal_file):
         if not p.exists():
             raise FileNotFoundError(f"Missing supplied source: {p}")
@@ -264,11 +264,6 @@ def main() -> None:
     postal = parse_postal_prefixes(postal_file, COUNTIES)
     prefixes = postal["records"]
     village_links = link_villages_to_prefixes(villages, regions, prefixes)
-    express_sources = [{"city": c, "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108&pageType=result&city=" + quote("連江縣馬祖" if c == "連江縣" else c, safe="")} for c in COUNTIES]
-    unparsed_rule_sources = [{**s, "pageAccessed": True, "rawTextArchived": False,
-                              "parseStatus": "not_parsed",
-                              "reason": "Complete official page text is not stored in the supplied files; no rule was approved."}
-                             for s in express_sources]
     json_write(out / "roads.json", roads)
     if road_directory is not None:
         json_write(out / "road-directory.json", road_directory)
@@ -276,17 +271,6 @@ def main() -> None:
     json_write(out / "administrative-codes.json", regions)
     json_write(out / "postal-prefixes.json", prefixes)
     json_write(out / "village-postal-links.json", village_links)
-    json_write(out / "unparsed-official-rules.json", unparsed_rule_sources)
-    json_write(out / "official-source-excerpts.json", [{
-        "source": "中華郵政全球資訊網－國內快捷投遞區域查詢",
-        "city": "基隆市",
-        "url": express_sources[0]["url"],
-        "pageDisplayedUpdateDate": "114/06/20",
-        "capturedOn": date.today().isoformat(),
-        "excerpt": "200仁愛區 201信義區 202中正區 203中山區 204安樂區 205暖暖區 全區開辦",
-        "status": "unparsed excerpt; not used to classify any address",
-        "scope": "This is a short sample only. It is not the complete source page or a verified rule set.",
-    }])
     distinct_roads = {}
     for r in roads:
         distinct_roads.setdefault((r["county"], r["name"]), r)
@@ -298,7 +282,8 @@ def main() -> None:
         "regions": [[r["name"], r["code"]] for r in regions],
         "postalCodes": [[p["postalCode"], p["county"], p["areaName"], p["rawAreaName"]] for p in prefixes],
         "villagePostalCodes": village_links["postalCodeByDistrictCode"],
-        "officialExpressSources": express_sources,
+        "expressRules": [],
+        "lastDataUpdate": date.today().isoformat(),
         "sources": [
             "道路路名表-總表.xlsx · 26.10.1 · 2026-10-30",
             *(["全國路名資料 · 115年 CSV · UTF-8"] if road_directory is not None else []),
@@ -310,6 +295,31 @@ def main() -> None:
     region_codes = {r["code"] for r in regions}
     road_counties = set(road_meta["countyCounts"])
     village_names = Counter(v["name"] for v in villages)
+    if road_directory is not None:
+        def road_norm(value: str) -> str:
+            return re.sub(r"\s+", "", value).replace("台", "臺")
+        def road_area_key(value: str) -> str:
+            return re.sub(r"(市|區|鎮|鄉)$", "", road_norm(value))
+        postal_keys = {(road_norm(p["county"]), road_area_key(p["areaName"])) for p in prefixes}
+        county_code_rows: dict[str, set[str]] = {}
+        for p in prefixes:
+            if road_norm(p["areaName"]) == road_norm(p["county"]):
+                county_code_rows.setdefault(road_norm(p["county"]), set()).add(p["postalCode"])
+        direct = fallback = unmapped = 0
+        for road in road_directory:
+            local = road["district"][len(road["county"]):] if road["district"].startswith(road["county"]) else road["district"]
+            if (road_norm(road["county"]), road_area_key(local)) in postal_keys:
+                direct += 1
+            elif len(county_code_rows.get(road_norm(road["county"]), set())) == 1:
+                fallback += 1
+            else:
+                unmapped += 1
+        road_directory_meta["postalTableJoin"] = {
+            "directNameMatchRoadRows": direct,
+            "singleCountyCodeFallbackRoadRows": fallback,
+            "unmappedRoadRows": unmapped,
+            "method": "Match county + normalized township/district name to the supplied 103.12.25 postal table; when that table contains exactly one row named as the county itself, use that source row as-is. No code is derived.",
+        }
     report = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "sources": [
@@ -340,14 +350,9 @@ def main() -> None:
             "duplicatePostalCodes": postal["duplicatePostalCodes"],
         },
         "villagePostalCrossReference": {k: v for k, v in village_links.items() if k != "postalCodeByDistrictCode"},
-        "missingSources": ["Complete text for the 22 official express-area pages and reviewed rule records"],
-        "officialExpressSourceLinks": express_sources,
-        "officialExpressPages": {"officialLinks": len(express_sources), "sampleExcerptCount": 1,
-                                  "fullyArchivedPages": 0, "verifiedRuleCount": 0,
-                                  "pageDisplayedUpdateDateOnSample": "114/06/20"},
-        "unparsedOfficialRuleSources": unparsed_rule_sources,
+        "missingSources": ([] if shortcut_file.exists() else [shortcut_file.name]),
         "coverage": {"postalCodeMapping": f"{len(prefixes)} source area/code rows; activated 103.12.25",
-                     "expressDeliveryRules": "0 verified rules; postal code membership alone does not establish shortcut coverage",
+                     "expressDeliveryRules": "Shortcut rules are imported from the user-provided workbook when present; missing rows do not establish non-coverage.",
                      "roads": ("national road directory links road names to county and township/district for recognition; it has no house-number range or postal code" if road_directory is not None else "county-level road candidates only; no town/district in this source"),
                      "villages": "extracted current village/borough code and district code"},
         "crossReferences": {
@@ -357,9 +362,14 @@ def main() -> None:
             "roadCountiesMissingFrom22CountyList": sorted(set(COUNTIES) - road_counties),
             "note": "Village district codes match RSCD code strings, but the RSCD names include historical forms and are not asserted as current canonical names. Road source lacks county records for any listed areas shown as missing.",
         },
-        "publicationGate": "Do not publish inferred postal codes or express-zone classifications. Any future rule must retain verbatim official text and a reviewer-approved parsed rule.",
+        "publicationGate": "Three-digit postal codes come only from the supplied 103.12.25 table. Shortcut rules come only from the user-provided workbook; retain original text, match by three-digit code, classify only exact whole-cell statements, and leave missing or nonmatching data undetermined.",
     }
     json_write(out / "coverage-report.json", report)
+    if shortcut_file.exists():
+        import subprocess
+        import sys
+        subprocess.run([sys.executable, str(Path(__file__).with_name("import_shortcut_workbook.py")),
+                        str(shortcut_file), "--data-dir", str(out)], check=True)
     print(json.dumps({"roads": len(roads), "villages": len(villages), "administrativeCodes": len(regions),
                       "roadVersion": road_meta["versions"], "roadUpdateDate": road_meta["updateDates"],
                       "report": str(out / "coverage-report.json")}, ensure_ascii=False))

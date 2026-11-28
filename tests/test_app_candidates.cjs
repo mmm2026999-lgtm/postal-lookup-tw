@@ -80,6 +80,16 @@ function submit(app, value) {
   const expected = db.postalCodes.filter(([code]) => code === '262').map(([, county, area]) => `${county}${area}`);
   assert.deepEqual(reverse.map(button => button._text), expected, 'three-digit reverse lookup must use the same source table');
 
+  submit(app, '260');
+  assert.equal(app.element('zip').textContent, '260');
+  assert.equal(app.element('state').textContent, '快捷區');
+  assert.match(app.element('summary').textContent, /260 宜蘭縣宜蘭市：全區開辦/);
+
+  const rulesCodes = new Set(db.expressRules.map(rule => rule.postalCode));
+  const unlistedPostal = db.postalCodes.find(([code]) => !rulesCodes.has(code))[0];
+  submit(app, unlistedPostal);
+  assert.equal(app.element('state').textContent, '待補充', 'a missing shortcut row must not be inferred as closed');
+
   const iosChrome = await boot('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) CriOS/130.0 Mobile/15E148 Safari/604.1');
   iosChrome.element('voice').handlers.pointerdown({ preventDefault() {}, pointerId: 1 });
   assert.equal(iosChrome.recognizerStarts(), 0, 'iPhone Chrome should not claim to start an unsupported microphone session');

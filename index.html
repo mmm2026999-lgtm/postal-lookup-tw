@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#12344a" />
-    <meta name="description" content="離線地名候選搜尋；郵遞區號與快捷區規則待官方資料驗證。" />
+    <meta name="description" content="手機優先的離線郵遞區號與快捷區查詢。" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
@@ -46,21 +46,8 @@
         <button id="reset" class="secondary" type="button">重來／清除</button>
       </div>
 
-      <details class="source-panel">
-        <summary>資料來源與目前限制</summary>
-        <ul>
-          <li>三碼郵遞區號來自 103.12.25 舊表；可查表與反查，但來源版本較舊，快捷區判定仍須核對現行官網規則。</li>
-          <li>已列出 22 個官方快捷區網址，僅保存一段基隆市短摘錄；尚無完整頁面原文或覆核規則，快捷區一律待人工確認。</li>
-          <li>115 年全國路名資料可把路名連到縣市與鄉鎮市區，僅作辨識；不含門牌範圍、郵遞區號或快捷區規則，且目前檔案缺連江縣。</li>
-          <li>可用內政部國土測繪中心 API 更新鄉鎮市區與村里名稱清單；API 只補充辨識，不會改變郵遞區號來源。</li>
-          <li>行政區代碼檔為 Big5，含舊地名；候選只作搜尋提示，不當作現行行政區判定。</li>
-        </ul>
-        <h3>中華郵政官方快捷區頁面</h3>
-        <div id="official-links" class="official-links">來源連結索引載入中。</div>
-        <p>本機搜尋不會將地址傳送至本網站伺服器，也不會儲存查詢紀錄。語音辨識是否傳送資料取決於瀏覽器／作業系統服務設定。</p>
-      </details>
-      <footer>離線地名搜尋 MVP · 來源與規則狀態：待核對</footer>
+      <footer class="version-meta">網站建置日期：2026-11-27｜資料更新日期：<span id="data-updated">載入中</span></footer>
     </main>
-    <script src="app.js?v=6" defer></script>
+    <script src="app.js?v=7" defer></script>
   </body>
 </html>

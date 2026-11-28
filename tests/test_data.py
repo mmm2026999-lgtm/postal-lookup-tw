@@ -37,17 +37,25 @@ class BuiltDataTests(unittest.TestCase):
         self.assertEqual(table["unresolvedRows"], [])
         self.assertEqual(table["duplicatePostalCodes"], {})
 
-    def test_no_unverified_zip_or_express_result_is_published(self):
+    def test_shortcut_workbook_rows_are_explicitly_linked_by_three_digit_code(self):
         self.assertIn("368 source area/code rows", self.report["coverage"]["postalCodeMapping"])
-        self.assertIn("0 verified rules", self.report["coverage"]["expressDeliveryRules"])
-        self.assertEqual(len(self.index["officialExpressSources"]), 22)
-        unparsed = json.loads((DATA / "unparsed-official-rules.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(unparsed), 22)
-        self.assertTrue(all(x["parseStatus"] == "not_parsed" and not x["rawTextArchived"] for x in unparsed))
-        self.assertTrue(all(s["url"].startswith("https://www.post.gov.tw/") for s in self.index["officialExpressSources"]))
+        shortcut = self.report["shortcutWorkbook"]
+        self.assertEqual(shortcut["worksheetRows"], 154)
+        self.assertEqual(shortcut["nonemptyRuleRows"], 153)
+        self.assertEqual(shortcut["blankRows"], [41])
+        self.assertEqual(shortcut["rulesMatchingHistoricalPostalTableByCode"], 153)
+        self.assertEqual(shortcut["codesWithoutShortcutRow"], 215)
         self.assertEqual(len(self.index["postalCodes"]), 368)
         self.assertEqual(self.index["postalCodes"][0][0], "100")
         self.assertEqual(self.index["postalCodes"][0][1], "臺北市")
+        self.assertFalse(self.index.get("officialExpressSources"))
+        rule = next(r for r in self.index["expressRules"] if r["postalCode"] == "260")
+        self.assertEqual(rule["areaLabel"], "宜蘭縣宜蘭市")
+        self.assertEqual(rule["officialRuleText"], "全區開辦")
+        self.assertEqual(rule["status"], "fast")
+        self.assertTrue(rule["postalTableCodeMatch"])
+        self.assertEqual(len(self.index["expressRules"]), 153)
+        self.assertTrue(all(r["sourceRow"] > 1 for r in self.index["expressRules"]))
 
     def test_cross_reference_counts_are_explicit(self):
         x = self.report["crossReferences"]

@@ -79,9 +79,40 @@
   function pick(item) {
     input.value = item.title;
     if (item.county) contextCounty = item.county;
-    $('summary').textContent = item.postalCode?`${item.title}：郵遞區號 ${item.postalCode} 來自 103.12.25 前三碼表；快捷區仍需依官方規則人工確認。`:`${item.title}：找到名稱候選；郵遞區號尚未能由現有資料連結，請人工確認。`;
-    $('zip').textContent = item.postalCode || '— — —'; list.replaceChildren(); $('details').textContent = item.subtitle;
-    status('review','人工確認'); announce(item.postalCode);
+    $('zip').textContent = item.postalCode || '— — —'; list.replaceChildren();
+    showExpressRule(item.postalCode, item.county, item.subtitle);
+    announce(item.postalCode);
+  }
+  function showExpressRule(postalCode, county = '', note = '') {
+    const records=(db?.expressRules||[]).filter(r=>r.postalCode===postalCode&&(!county||r.county===county));
+    $('details').replaceChildren();
+    if(note){const p=document.createElement('div');p.textContent=note;$('details').append(p);}
+    if(!records.length){
+      status('pending','待補充');
+      $('summary').textContent=`郵遞區號 ${postalCode} 來自 103.12.25 三碼表；提供的快捷區資料未列此碼，不能據此判定開辦或未開辦。`;
+      return;
+    }
+    if(records.length>1){
+      status('review','人工確認');
+      $('summary').textContent=`郵遞區號 ${postalCode} 對應多筆快捷區資料列，請逐項確認。`;
+    } else {
+      const rule=records[0];
+      if(rule.status==='fast'){
+        status('fast','快捷區');
+        $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
+      } else if(rule.status==='no_fast'){
+        status('no-fast','非快捷區');
+        $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
+      } else {
+        status('pending','待補充');
+        $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
+      }
+    }
+    for(const rule of records){
+      const block=document.createElement('div');
+      block.textContent=`快捷區資料原文（${rule.sourceName}，${rule.sourceSheet} 第 ${rule.sourceRow} 列）：${rule.officialRuleText}`;
+      $('details').append(block);
+    }
   }
   function search(q = input.value.trim()) {
     input.value = q;
@@ -91,13 +122,13 @@
     if (zip) {
       const matches=db?.postalCodes.filter(x=>x[0]===zip)||[];
       $('zip').textContent=zip; status('review','人工確認'); list.replaceChildren();
-      if(matches.length){$('summary').textContent=`${zip} 對應來源表中的 ${matches.length} 筆地區。表格版本為 103.12.25；快捷區仍須按官方規則人工確認。`;for(const [postalCode,county,areaName,rawAreaName] of matches){const item={title:`${county}${areaName}`,county,postalCode,subtitle:`郵遞區號來源表 · ${postalCode} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};const b=document.createElement('button');b.className='candidate';b.type='button';b.textContent=item.title;const small=document.createElement('small');small.textContent=item.subtitle;b.append(small);b.addEventListener('click',()=>pick(item));list.append(b);}announce(zip);}
-      else{$('summary').textContent=`來源表中沒有 ${zip} 這筆記錄；這不代表郵遞區號無效，請人工確認。`; $('details').textContent='來源表版本：103.12.25';}return;
+      if(matches.length){$('summary').textContent=`${zip} 對應來源表中的 ${matches.length} 筆地區。表格版本為 103.12.25。`;for(const [postalCode,county,areaName,rawAreaName] of matches){const item={title:`${county}${areaName}`,county,postalCode,subtitle:`郵遞區號來源表 · ${postalCode} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};const b=document.createElement('button');b.className='candidate';b.type='button';b.textContent=item.title;const small=document.createElement('small');small.textContent=item.subtitle;b.append(small);b.addEventListener('click',()=>pick(item));list.append(b);}showExpressRule(zip, matches.length===1?matches[0][1]:'');announce(zip);}
+      else{$('summary').textContent=`來源表中沒有 ${zip} 這筆記錄；請人工確認。`; $('details').textContent='郵遞區號來源表版本：103.12.25';}return;
     }
     $('zip').textContent='— — —';
     const matches = getCandidates(q); list.replaceChildren();
     if (matches.length) {
-      status('review','人工確認'); $('summary').textContent=`找到 ${matches.length} 筆郵遞區號表地區。選取後顯示表中三碼；快捷區仍待官方規則核對。`;
+      status('review','人工確認'); $('summary').textContent=`找到 ${matches.length} 筆郵遞區號表地區。選取地區後會顯示三碼與快捷區資料。`;
       for (const item of matches) { const b=document.createElement('button'); b.className='candidate'; b.type='button'; b.textContent=item.title; const small=document.createElement('small'); small.textContent=item.subtitle; b.append(small); b.addEventListener('click',()=>pick(item)); list.append(b); }
     } else { status('pending','待補充'); $('summary').textContent='沒有找到郵遞區號表中的相符地區。道路、村里與行政區名稱只作辨識比對，不列為候選；請補充表中的地區名稱或輸入三碼。'; }
   }
@@ -143,7 +174,7 @@
   voiceButton.addEventListener('contextmenu',e=>e.preventDefault());
   voiceButton.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startVoice();}});
   voiceButton.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();stop(true);}});
-  fetch('data/parsed/search-index.json').then(r=>{if(!r.ok)throw Error('索引尚未建立');return r.json();}).then(d=>{db=d;$('offline').textContent='離線資料已載入';const box=$('official-links');box.replaceChildren();for(const s of d.officialExpressSources||[]){const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s.city;box.append(a);} }).catch(()=>{$('offline').textContent='資料待建立';$('summary').textContent='尚未產生搜尋索引。請先依 README 執行資料更新腳本。';});
+  fetch('data/parsed/search-index.json').then(r=>{if(!r.ok)throw Error('索引尚未建立');return r.json();}).then(d=>{db=d;$('offline').textContent='離線資料已載入';$('data-updated').textContent=d.lastDataUpdate||'未提供';}).catch(()=>{$('offline').textContent='資料待建立';$('summary').textContent='尚未產生搜尋索引。請先依 README 執行資料更新腳本。';});
   window.addEventListener('online',()=>{$('offline').textContent='已連線';});window.addEventListener('offline',()=>{$('offline').textContent='離線可用';});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
