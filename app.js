@@ -49,7 +49,7 @@
     const fullCounty = counties.find(c => n.includes(normal(c)));
     const shortCounty = !fullCounty && counties.find(c => {
       const short = normal(c).replace(/[縣市]$/, '');
-      return short.length >= 2 && n.startsWith(short) && n.length > short.length;
+      return short.length >= 2 && n.startsWith(short) && n.length >= short.length;
     });
     const explicitCounty = fullCounty || shortCounty;
     const countyHint = fullCounty || shortCounty || contextCounty;
@@ -67,6 +67,11 @@
         out.set(item.key,item);
       }
     };
+    const countyOnlyNames=fullCounty&&n===normal(fullCounty)?[fullCounty]:!fullCounty?counties.filter(c=>normal(c).replace(/[縣市]$/,'')===n):[];
+    if(countyOnlyNames.length){
+      for(const [code,county] of db.postalCodes)if(countyOnlyNames.includes(county))addPostalCode(code,'',true,'縣市地區清單');
+      return [...out.values()].sort((a,b)=>a.county.localeCompare(b.county,'zh-Hant')||a.title.localeCompare(b.title,'zh-Hant'));
+    }
     const localAreaKey = value => normal(value).replace(/(市|區|鎮|鄉)$/, '');
     const areaMatches = (db.postalCodes || []).filter(([, county, areaName]) => {
       if (explicitCounty && county !== explicitCounty) return false;
