@@ -253,6 +253,9 @@
     if(iosChrome){input.focus();$('summary').textContent='iPhone 版 Chrome 無法從此頁啟動語音收音。請用 iPhone 鍵盤上的聽寫麥克風輸入；或改用 Safari 並確認 Siri 已啟用。也可直接打字。';status('pending','待補充');return;}
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){input.focus();$('summary').textContent='此瀏覽器不支援語音辨識，請使用文字輸入或手機鍵盤語音。';status('pending','待補充');return;}
+    // On mobile Safari, a previous postal-code announcement can keep the audio
+    // session busy and prevent the next recognition session from hearing input.
+    if('speechSynthesis'in window)window.speechSynthesis.cancel();
     voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=true;stopRequested=false;recognitionStarted=false;listening=true;updateVoiceButton(true);
     recognition=new SR();recognition.lang='zh-TW';recognition.continuous=false;recognition.interimResults=false;
     recognition.onstart=()=>{recognitionStarted=true;$('summary').textContent='已開始收音，請說出地址、地名或三碼郵遞區號。';if(stopRequested){try{recognition.stop();}catch{finishVoice();}}};
