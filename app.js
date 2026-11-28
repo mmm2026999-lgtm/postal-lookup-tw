@@ -167,10 +167,13 @@
     if(note){const p=document.createElement('div');p.textContent=note;$('details').append(p);}
     if(!records.length){
       const postalRows=(db?.postalCodes||[]).filter(row=>row[0]===postalCode&&(!county||row[1]===county));
-      status('pending','待補充');
-      $('summary').textContent=postalRows.length
-        ? `${postalCode} ${postalRows.map(row=>`${row[1]}${row[2]}`).join('、')}：快捷表內無此區資料`
-        : '查無資料';
+      if(postalRows.length){
+        status('no-fast','非快捷區');
+        $('summary').textContent=`${postalCode} ${postalRows.map(row=>`${row[1]}${row[2]}`).join('、')}：非快捷區`;
+      } else {
+        status('pending','待補充');
+        $('summary').textContent='查無資料';
+      }
       return;
     }
     if(records.length>1){
@@ -179,7 +182,9 @@
     } else {
       const rule=records[0];
       if(rule.status==='fast'){
-        status('fast','快捷區');
+        const officialText=String(rule.officialRuleText||'').trim();
+        const fullOpen=officialText==='全區開辦'||officialText==='全區開辦。';
+        status('fast',fullOpen?'全區開辦快捷':'部分開辦快捷');
         $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
       } else if(rule.status==='no_fast'){
         status('no-fast','非快捷區');
