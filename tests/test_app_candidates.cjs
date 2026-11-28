@@ -14,18 +14,25 @@ class Element {
   addEventListener(name, handler) { this.handlers[name] = handler; }
   setAttribute(name, value) { this.attributes[name] = String(value); }
   focus() { this.focused = true; }
+  setPointerCapture() {}
 }
 
 async function boot(userAgent = 'Node test') {
   const elements = new Map();
   const element = id => elements.get(id) || (elements.set(id, new Element(id)), elements.get(id));
   let recognizerStarts = 0;
-  let synthesisSpeaks = 0;
-  class Recognition { start() { recognizerStarts++; } stop() {} }
+  let recognizerStops = 0;
+  const synthesisTexts = [];
+  let lastRecognition = null;
+  class Recognition {
+    constructor() { lastRecognition = this; }
+    start() { recognizerStarts++; }
+    stop() { recognizerStops++; this.onend?.(); }
+  }
   const window = {
     SpeechRecognition: Recognition,
     webkitSpeechRecognition: Recognition,
-    speechSynthesis: { cancel() {}, speak() { synthesisSpeaks++; } },
+    speechSynthesis: { cancel() {}, speak(utterance) { synthesisTexts.push(utterance.text); } },
     addEventListener() {},
   };
   const context = {
@@ -33,12 +40,13 @@ async function boot(userAgent = 'Node test') {
     window,
     navigator: { userAgent, serviceWorker: { register: async () => {} } },
     fetch: async () => ({ ok: true, json: async () => db }),
-    SpeechSynthesisUtterance: class {},
+    SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
     console,
   };
   vm.runInNewContext(app, context);
   await new Promise(resolve => setImmediate(resolve));
-  return { elements, element, recognizerStarts: () => recognizerStarts, synthesisSpeaks: () => synthesisSpeaks };
+  return { elements, element, recognizerStarts: () => recognizerStarts, recognizerStops: () => recognizerStops,
+    synthesisTexts, recognition: () => lastRecognition };
 }
 
 function submit(app, value) {
@@ -73,14 +81,23 @@ function submit(app, value) {
   assert.deepEqual(reverse.map(button => button._text), expected, 'three-digit reverse lookup must use the same source table');
 
   const iosChrome = await boot('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) CriOS/130.0 Mobile/15E148 Safari/604.1');
-  iosChrome.element('voice').handlers.click();
+  iosChrome.element('voice').handlers.pointerdown({ preventDefault() {}, pointerId: 1 });
   assert.equal(iosChrome.recognizerStarts(), 0, 'iPhone Chrome should not claim to start an unsupported microphone session');
   assert.match(iosChrome.element('summary').textContent, /鍵盤上的聽寫麥克風/);
 
   const directVoice = await boot();
-  directVoice.element('voice').handlers.click();
-  assert.equal(directVoice.recognizerStarts(), 1, 'voice button should start recognition immediately');
-  assert.equal(directVoice.synthesisSpeaks(), 0, 'voice button should not speak a prompt before listening');
+  const voiceButton = directVoice.element('voice');
+  voiceButton.handlers.pointerdown({ preventDefault() {}, pointerId: 1 });
+  assert.equal(directVoice.recognizerStarts(), 1, 'pressing the voice button should start recognition immediately');
+  assert.equal(directVoice.recognition().continuous, true, 'recognition should remain active while the button is held');
+  const heard = { isFinal: true, 0: { transcript: '基隆市月眉路' } };
+  directVoice.recognition().onresult({ resultIndex: 0, results: [heard] });
+  voiceButton.handlers.pointerup({ preventDefault() {} });
+  assert.equal(directVoice.recognizerStops(), 1, 'releasing the voice button should stop recognition');
+  assert.equal(directVoice.element('query').value, '基隆市月眉路', 'the held session should submit one fresh transcript');
+  assert.equal(directVoice.synthesisTexts.length, 0, 'recognition should not speak prompts or candidate names');
+  directVoice.element('results').children[0].handlers.click();
+  assert.deepEqual(directVoice.synthesisTexts, ['2、0、1'], 'selecting a result should speak only its three-digit postal code');
 
-  process.stdout.write('4 candidate and voice fallback checks passed\n');
+  process.stdout.write('hold-to-talk, three-digit TTS, candidate, and voice fallback checks passed\n');
 })().catch(error => { console.error(error); process.exitCode = 1; });

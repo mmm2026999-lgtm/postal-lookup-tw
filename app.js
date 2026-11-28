@@ -2,8 +2,9 @@
   const $ = (id) => document.getElementById(id);
   const form = $('search-form'), input = $('query'), list = $('results');
   let db = null, recognition = null, listening = false, speechOn = true, contextCounty = '';
+  let voiceTextParts = [], finalizeVoice = false, lastVoiceResultCount = 0, stopRequested = false;
   const normal = (s) => String(s || '').normalize('NFKC').replace(/[臺台]/g, '台').replace(/[\s　,，.。/、\-]/g, '').toLowerCase();
-  const announce = (s) => { if (!speechOn || !('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); u.lang = 'zh-TW'; window.speechSynthesis.speak(u); };
+  const announce = (postalCode) => { if (!speechOn || !/^\d{3}$/.test(String(postalCode || '')) || !('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance([...postalCode].join('、')); u.lang = 'zh-TW'; window.speechSynthesis.speak(u); };
   function status(kind, text) { const card = $('result'); card.className = `result-card state-${kind}`; $('state').textContent = text; }
   function tidyZip(q) {
     const map = {'零':'0','〇':'0','洞':'0','一':'1','壹':'1','二':'2','兩':'2','兩':'2','三':'3','四':'4','五':'5','六':'6','七':'7','八':'8','九':'9'};
@@ -80,7 +81,7 @@
     if (item.county) contextCounty = item.county;
     $('summary').textContent = item.postalCode?`${item.title}：郵遞區號 ${item.postalCode} 來自 103.12.25 前三碼表；快捷區仍需依官方規則人工確認。`:`${item.title}：找到名稱候選；郵遞區號尚未能由現有資料連結，請人工確認。`;
     $('zip').textContent = item.postalCode || '— — —'; list.replaceChildren(); $('details').textContent = item.subtitle;
-    status('review','人工確認'); announce(item.postalCode?`${item.title}，郵遞區號 ${[...item.postalCode].join('、')}，快捷區待人工確認`:`${item.title}，仍需人工確認`);
+    status('review','人工確認'); announce(item.postalCode);
   }
   function search(q = input.value.trim()) {
     input.value = q;
@@ -90,38 +91,58 @@
     if (zip) {
       const matches=db?.postalCodes.filter(x=>x[0]===zip)||[];
       $('zip').textContent=zip; status('review','人工確認'); list.replaceChildren();
-      if(matches.length){$('summary').textContent=`${zip} 對應來源表中的 ${matches.length} 筆地區。表格版本為 103.12.25；快捷區仍須按官方規則人工確認。`;for(const [postalCode,county,areaName,rawAreaName] of matches){const item={title:`${county}${areaName}`,county,postalCode,subtitle:`郵遞區號來源表 · ${postalCode} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};const b=document.createElement('button');b.className='candidate';b.type='button';b.textContent=item.title;const small=document.createElement('small');small.textContent=item.subtitle;b.append(small);b.addEventListener('click',()=>pick(item));list.append(b);}announce(`郵遞區號 ${[...zip].join('、')}，來源表對應${matches.map(x=>x[1]+x[2]).join('、')}，快捷區待確認`);}
-      else{$('summary').textContent=`來源表中沒有 ${zip} 這筆記錄；這不代表郵遞區號無效，請人工確認。`; $('details').textContent='來源表版本：103.12.25';announce(`來源表沒有郵遞區號 ${[...zip].join('、')} 的記錄，請人工確認`);}return;
+      if(matches.length){$('summary').textContent=`${zip} 對應來源表中的 ${matches.length} 筆地區。表格版本為 103.12.25；快捷區仍須按官方規則人工確認。`;for(const [postalCode,county,areaName,rawAreaName] of matches){const item={title:`${county}${areaName}`,county,postalCode,subtitle:`郵遞區號來源表 · ${postalCode} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};const b=document.createElement('button');b.className='candidate';b.type='button';b.textContent=item.title;const small=document.createElement('small');small.textContent=item.subtitle;b.append(small);b.addEventListener('click',()=>pick(item));list.append(b);}announce(zip);}
+      else{$('summary').textContent=`來源表中沒有 ${zip} 這筆記錄；這不代表郵遞區號無效，請人工確認。`; $('details').textContent='來源表版本：103.12.25';}return;
     }
     $('zip').textContent='— — —';
     const matches = getCandidates(q); list.replaceChildren();
     if (matches.length) {
       status('review','人工確認'); $('summary').textContent=`找到 ${matches.length} 筆郵遞區號表地區。選取後顯示表中三碼；快捷區仍待官方規則核對。`;
       for (const item of matches) { const b=document.createElement('button'); b.className='candidate'; b.type='button'; b.textContent=item.title; const small=document.createElement('small'); small.textContent=item.subtitle; b.append(small); b.addEventListener('click',()=>pick(item)); list.append(b); }
-      announce(`找到 ${matches.length} 個候選，請點選正確名稱`);
-    } else { status('pending','待補充'); $('summary').textContent='沒有找到郵遞區號表中的相符地區。道路、村里與行政區名稱只作辨識比對，不列為候選；請補充表中的地區名稱或輸入三碼。'; announce('表格中沒有相符地區，請補充縣市或鄉鎮市區名稱'); }
+    } else { status('pending','待補充'); $('summary').textContent='沒有找到郵遞區號表中的相符地區。道路、村里與行政區名稱只作辨識比對，不列為候選；請補充表中的地區名稱或輸入三碼。'; }
   }
   form.addEventListener('submit',e=>{e.preventDefault();search();});
-  $('reset').addEventListener('click',()=>{stop();contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');input.focus();});
-  $('next').addEventListener('click',()=>{contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='請輸入下一筆地址、地名或三碼郵遞區號。';status('pending','待補充');input.focus();});
+  $('reset').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');input.focus();});
+  $('next').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='請輸入下一筆地址、地名或三碼郵遞區號。';status('pending','待補充');input.focus();});
   $('speak-toggle').addEventListener('click',()=>{speechOn=!speechOn;$('speak-toggle').textContent=speechOn?'關閉播報':'開啟播報';$('speak-toggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
-  function stop(){try{if(recognition)recognition.stop();}catch{}if('speechSynthesis'in window)window.speechSynthesis.cancel();listening=false;$('voice').setAttribute('aria-pressed','false');$('voice').textContent='🎙️ 開始語音';}
-  $('stop').addEventListener('click',stop);
-  $('voice').addEventListener('click',()=>{
+  function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice').textContent=active?'🎙️ 收音中，放開停止':'🎙️ 按住說話，放開停止';}
+  function finishVoice(){
+    const said=voiceTextParts.join('').trim(), shouldSearch=finalizeVoice;
+    voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=false;stopRequested=false;listening=false;recognition=null;updateVoiceButton(false);
+    if(shouldSearch&&said){input.value=said;search(said);}
+    else if(shouldSearch){$('summary').textContent='沒有辨識到語音內容，請再按住說一次，或使用鍵盤聽寫。';status('pending','待補充');}
+  }
+  function stop(finalize=true){
+    if(!recognition||!listening){if(!listening)updateVoiceButton(false);return;}
+    finalizeVoice=finalize;
+    if(stopRequested)return;
+    stopRequested=true;
+    try{recognition.stop();}catch{finishVoice();}
+  }
+  $('stop').addEventListener('click',()=>stop(true));
+  const voiceButton=$('voice');
+  function startVoice(){
+    if(listening)return;
     const iosChrome=/CriOS\//i.test(navigator.userAgent)&&/iPhone|iPad|iPod/i.test(navigator.userAgent);
     if(iosChrome){input.focus();$('summary').textContent='iPhone 版 Chrome 無法從此頁啟動語音收音。請用 iPhone 鍵盤上的聽寫麥克風輸入；或改用 Safari 並確認 Siri 已啟用。也可直接打字。';status('pending','待補充');return;}
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){input.focus();$('summary').textContent='此瀏覽器不支援語音辨識，請使用文字輸入或手機鍵盤語音。';status('pending','待補充');return;}
-    if(listening){stop();return;}
-    recognition=new SR();recognition.lang='zh-TW';recognition.continuous=false;recognition.interimResults=false;
-    recognition.onstart=()=>{$('voice').textContent='🎙️ 收音中…';$('summary').textContent='已開始收音，請說出地址、地名或三碼郵遞區號。';};
-    recognition.onresult=e=>{const said=e.results?.[0]?.[0]?.transcript||'';if(!said){$('summary').textContent='沒有辨識到語音內容，請再試或使用鍵盤聽寫。';status('pending','待補充');return;}input.value=said;search(said);};
-    recognition.onerror=e=>{const messages={'not-allowed':'麥克風或語音辨識權限未開啟。請檢查瀏覽器網站權限，或改用手機鍵盤聽寫。','service-not-allowed':'此瀏覽器或裝置未提供語音辨識服務。請改用 Safari（需啟用 Siri）、手機鍵盤聽寫或文字輸入。','audio-capture':'找不到可用的麥克風，請檢查裝置麥克風設定。','no-speech':'沒有收到語音，請確認麥克風未靜音後再試。','network':'語音辨識服務連線失敗；請檢查網路，或使用手機鍵盤聽寫。','language-not-supported':'語音服務不支援繁體中文辨識，請使用手機鍵盤聽寫。','language-unavailable':'此裝置目前無法使用繁體中文語音辨識，請使用手機鍵盤聽寫。'};$('summary').textContent=e.error==='aborted'?'語音辨識已停止。':(messages[e.error]||`語音辨識未能啟動（${e.error||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`);status('pending','待補充');stop();};
-    recognition.onend=()=>stop();
-    const capture=()=>{if(!listening)return;$('voice').textContent='🎙️ 啟動收音…';$('summary').textContent='正在啟動語音收音…';status('pending','待補充');try{recognition.start();}catch(e){const message=e?.name==='NotAllowedError'?'麥克風權限未開啟，請檢查瀏覽器網站權限。':`語音收音未能啟動（${e?.name||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`;$('summary').textContent=message;status('pending','待補充');stop();}};
-    listening=true;$('voice').setAttribute('aria-pressed','true');$('voice').textContent='🎙️ 啟動收音…';
-    capture();
-  });
+    voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=true;stopRequested=false;listening=true;updateVoiceButton(true);
+    recognition=new SR();recognition.lang='zh-TW';recognition.continuous=true;recognition.interimResults=false;
+    recognition.onstart=()=>{$('summary').textContent='收音中；說完後放開按鈕查詢。';};
+    recognition.onresult=e=>{const start=Number.isInteger(e.resultIndex)?e.resultIndex:lastVoiceResultCount;for(let i=start;i<(e.results?.length||0);i++){const result=e.results[i];if(result?.isFinal){const part=(result[0]?.transcript||'').trim();if(part)voiceTextParts.push(part);}}lastVoiceResultCount=e.results?.length||lastVoiceResultCount;};
+    recognition.onerror=e=>{const messages={'not-allowed':'麥克風或語音辨識權限未開啟。請檢查瀏覽器網站權限，或改用手機鍵盤聽寫。','service-not-allowed':'此瀏覽器或裝置未提供語音辨識服務。請改用 Safari（需啟用 Siri）、手機鍵盤聽寫或文字輸入。','audio-capture':'找不到可用的麥克風，請檢查裝置麥克風設定。','no-speech':'沒有收到語音，請確認麥克風未靜音後再試。','network':'語音辨識服務連線失敗；請檢查網路，或使用手機鍵盤聽寫。','language-not-supported':'語音服務不支援繁體中文辨識，請使用手機鍵盤聽寫。','language-unavailable':'此裝置目前無法使用繁體中文語音辨識，請使用手機鍵盤聽寫。'};$('summary').textContent=e.error==='aborted'?'語音辨識已停止。':(messages[e.error]||`語音辨識未能啟動（${e.error||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`);status('pending','待補充');finalizeVoice=false;voiceTextParts=[];};
+    recognition.onend=finishVoice;
+    try{recognition.start();$('summary').textContent='正在收音；說完後放開按鈕查詢。';status('pending','待補充');}
+    catch(e){const message=e?.name==='NotAllowedError'?'麥克風權限未開啟，請檢查瀏覽器網站權限。':`語音收音未能啟動（${e?.name||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`;$('summary').textContent=message;status('pending','待補充');finalizeVoice=false;finishVoice();}
+  }
+  voiceButton.addEventListener('pointerdown',e=>{e.preventDefault();voiceButton.setPointerCapture?.(e.pointerId);startVoice();});
+  voiceButton.addEventListener('pointerup',e=>{e.preventDefault();stop(true);});
+  voiceButton.addEventListener('pointercancel',()=>stop(true));
+  voiceButton.addEventListener('lostpointercapture',()=>{if(listening)stop(true);});
+  voiceButton.addEventListener('contextmenu',e=>e.preventDefault());
+  voiceButton.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startVoice();}});
+  voiceButton.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();stop(true);}});
   fetch('data/parsed/search-index.json').then(r=>{if(!r.ok)throw Error('索引尚未建立');return r.json();}).then(d=>{db=d;$('offline').textContent='離線資料已載入';const box=$('official-links');box.replaceChildren();for(const s of d.officialExpressSources||[]){const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s.city;box.append(a);} }).catch(()=>{$('offline').textContent='資料待建立';$('summary').textContent='尚未產生搜尋索引。請先依 README 執行資料更新腳本。';});
   window.addEventListener('online',()=>{$('offline').textContent='已連線';});window.addEventListener('offline',()=>{$('offline').textContent='離線可用';});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

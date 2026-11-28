@@ -25,11 +25,11 @@
           <button class="primary" type="submit">查詢</button>
         </form>
         <div class="controls">
-          <button id="voice" class="voice" type="button" aria-pressed="false">🎙️ 開始語音</button>
+          <button id="voice" class="voice" type="button" aria-pressed="false">🎙️ 按住說話，放開停止</button>
           <button id="stop" type="button" class="secondary">停止</button>
           <button id="speak-toggle" type="button" class="secondary" aria-pressed="true">關閉播報</button>
         </div>
-        <p id="voice-note" class="note">語音辨識由瀏覽器提供；使用時，語音可能傳送給瀏覽器或作業系統的語音服務。</p>
+        <p id="voice-note" class="note">按住按鈕說話，放開後查詢。只在有郵遞區號結果時播報三碼；語音辨識由瀏覽器提供，語音可能傳送給瀏覽器或作業系統的語音服務。</p>
       </section>
 
       <section id="result" class="result-card state-pending" aria-live="polite">
@@ -61,6 +61,6 @@
       </details>
       <footer>離線地名搜尋 MVP · 來源與規則狀態：待核對</footer>
     </main>
-    <script src="app.js?v=5" defer></script>
+    <script src="app.js?v=6" defer></script>
   </body>
 </html>
