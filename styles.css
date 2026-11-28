@@ -4,3 +4,4 @@
 .match-badge{display:inline-flex;align-items:center;margin:0 0 3px;padding:3px 9px;border-radius:999px;background:#dcebea;color:#075650;font-size:.8rem;font-weight:850;line-height:1.35}
 .candidate-title{display:block;font-weight:850}
 .zip-prefix{display:inline-block;margin-right:9px;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:.035em}
+.return-results{display:block;margin:10px 0;width:100%}
