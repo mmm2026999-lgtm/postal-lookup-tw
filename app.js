@@ -86,7 +86,7 @@
       // selected for a previous result must not hide other road candidates.
       return road.length >= 2 && (!explicitCounty || county === explicitCounty) && term.includes(road);
     });
-    if (!matchedRoads.length && term.length >= 2 && !areaMatches.length) {
+    if (!matchedRoads.length && term.length >= 2) {
       roadMatchMode = 'partial';
       matchedRoads = (db.roadDirectory || []).filter(([name, county]) => {
         const road=normal(name);
