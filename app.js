@@ -49,10 +49,10 @@
       : shortCounty ? n.slice(normal(shortCounty).replace(/[縣市]$/, '').length) : n;
     term = term.replace(/^台灣省/, '');
     const out = new Map();
-    const addPostalCode = (postalCode, matchNote = '', ignorePriorCounty = false) => {
+    const addPostalCode = (postalCode, matchNote = '', ignorePriorCounty = false, matchLabel = '郵遞區號表候選') => {
       for (const [code,county,areaName,rawAreaName] of db.postalCodes) {
         if (code !== postalCode || (countyHint && !ignorePriorCounty && county !== countyHint)) continue;
-        const item={title:`${county}${areaName}`,county,postalCode:code,subtitle:`${matchNote ? `${matchNote} · ` : ''}三碼郵遞區號來源表 · ${code} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};
+        const item={title:`${county}${areaName}`,county,postalCode:code,matchLabel,subtitle:`${matchNote ? `${matchNote} · ` : ''}三碼郵遞區號來源表 · ${code} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};
         out.set(item.key,item);
       }
     };
@@ -62,7 +62,11 @@
       const area = normal(areaName);
       return term.includes(area) || localAreaKey(term) === localAreaKey(area);
     });
-    for (const [code] of areaMatches) addPostalCode(code, '', !explicitCounty);
+    for (const [code, , areaName] of areaMatches) {
+      const area=normal(areaName);
+      const label=term===area?'地名相符':localAreaKey(term)===localAreaKey(area)?'行政區尾字已正規化':'地址含地名';
+      addPostalCode(code, '', !explicitCounty, label);
+    }
     const matchedVillages = (areaMatches.length ? [] : (db.villages || [])).filter(([name]) => {
       const alias=normal(name);
       return alias.length >= 2 && term.includes(alias);
@@ -85,7 +89,7 @@
     const longestVillage = Math.max(0, ...matchedVillages.map(([name]) => normal(name).length));
     const useRoadMatch = matchedRoads.length && longestRoad >= longestVillage;
     if (matchedVillages.length && !useRoadMatch) {
-      for (const [,districtCode] of matchedVillages) addPostalCode(db.villagePostalCodes?.[districtCode], '', !explicitCounty);
+      for (const [,districtCode] of matchedVillages) addPostalCode(db.villagePostalCodes?.[districtCode], '', !explicitCounty, '村里名稱對照');
     } else {
       if (useRoadMatch) {
         const bestRoads = matchedRoads.filter(([name]) => normal(name).length === longestRoad);
@@ -101,7 +105,7 @@
           }
           for (const [code, c, areaName, rawAreaName] of areaRows) {
             const countyLevelFallback = !areaRows.some(([, candidateCounty, candidateArea]) => candidateCounty === county && areaKey(candidateArea) === areaKey(localDistrict));
-            const item={title:`${c}${areaName}`,county:c,postalCode:code,
+            const item={title:`${c}${areaName}`,county:c,postalCode:code,matchLabel:countyLevelFallback?'縣市級代碼候選，請確認':roadMatchMode==='approximate'?'近似路名':'路名相符',
               subtitle:`${roadMatchMode==='approximate'?'近似路名候選：':'路名比對：'}${roadName} · 行政區：${district} · ${countyLevelFallback?'郵遞區號表僅有縣市級單一代碼，請確認':'三碼取自 103.12.25 郵遞區號表'}`,
               key:`p:${c}:${areaName}`};
             out.set(item.key,item);
@@ -117,13 +121,13 @@
         let alias=normal(name).replace(/^台灣省/, '');
         for (const county of [...counties,...legacyCounties]) alias=alias.replace(normal(county), '');
         if (alias.length < 2 || !term.includes(alias)) continue;
-        addPostalCode(db.villagePostalCodes?.[code], '', !explicitCounty);
+        addPostalCode(db.villagePostalCodes?.[code], '', !explicitCounty, '行政區名稱對照');
       }
     }
     if (!out.size && (term.length >= 2 || (term.length === 1 && countyHint))) {
       for (const [code, county, areaName] of db.postalCodes) {
         const name = normal(areaName);
-        if ((!explicitCounty || county === explicitCounty) && nearNameInText(term, name)) addPostalCode(code, `近似地區比對：${areaName}`, !explicitCounty);
+        if ((!explicitCounty || county === explicitCounty) && nearNameInText(term, name)) addPostalCode(code, `近似地區比對：${areaName}`, !explicitCounty, '近似地名');
       }
     }
     return [...out.values()].sort((a,b)=>a.county.localeCompare(b.county,'zh-Hant')||a.title.localeCompare(b.title,'zh-Hant'));
@@ -189,11 +193,16 @@
       status('review','人工確認'); $('summary').textContent=grouped
         ? `找到 ${matches.length} 筆候選，分布於 ${countyGroups.size} 個縣市。展開縣市查看各區域與三碼。`
         : `找到 ${matches.length} 筆郵遞區號表地區。選取地區後會顯示三碼與快捷區資料。`;
-      const appendCandidate=(parent,item)=>{const b=document.createElement('button');b.className='candidate';b.type='button';b.textContent=item.title;const small=document.createElement('small');small.textContent=`${item.subtitle} · 三碼候選 ${item.postalCode}`;b.append(small);b.addEventListener('click',()=>pick(item));parent.append(b);};
+      const appendCandidate=(parent,item)=>{const b=document.createElement('button');b.className='candidate';b.type='button';b.textContent=item.title;const badge=document.createElement('span');badge.className='match-badge';badge.textContent=item.matchLabel||'郵遞區號表候選';const small=document.createElement('small');small.textContent=`${item.subtitle} · 三碼候選 ${item.postalCode}`;b.append(badge,small);b.addEventListener('click',()=>pick(item));parent.append(b);};
       if(grouped){
         for(const [county,items] of countyGroups){const group=document.createElement('details');group.className='candidate-group';const heading=document.createElement('summary');heading.textContent=`${county}（${items.length} 筆）`;group.append(heading);for(const item of items)appendCandidate(group,item);list.append(group);}
       } else for (const item of matches) appendCandidate(list,item);
-    } else { status('pending','待補充'); $('summary').textContent='沒有找到郵遞區號表中的相符地區。道路、村里與行政區名稱只作辨識比對，不列為候選；請補充表中的地區名稱或輸入三碼。'; }
+    } else { status('pending','待補充'); const queryNormal=normal(q); const missingRoadCounty=(db.counties||[]).find(county=>{
+        const full=normal(county),short=full.replace(/[縣市]$/,'');
+        return (queryNormal.includes(full)||queryNormal.startsWith(short))&&!(db.roadDirectory||[]).some(([,roadCounty])=>roadCounty===county);
+      }); $('summary').textContent=missingRoadCounty&&/[路街巷道]/.test(q)
+      ? `全國路名資料目前未涵蓋${missingRoadCounty}，因此無法用道路名稱對照；請改輸入鄉鎮地名或三碼郵遞區號。`
+      : '沒有找到郵遞區號表中的相符地區。道路、村里與行政區名稱只作辨識比對，不列為候選；請補充表中的地區名稱或輸入三碼。'; }
   }
   form.addEventListener('submit',e=>{e.preventDefault();search();});
   $('reset').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');input.focus();});
