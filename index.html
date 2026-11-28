@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#12344a" />
     <meta name="description" content="手機優先的離線郵遞區號與快捷區查詢。" />
     <link rel="manifest" href="manifest.json" />
@@ -13,12 +13,12 @@
   <body>
     <main class="shell">
       <header class="topbar">
-        <div><p class="eyebrow">外勤快速查詢</p><h1>郵遞區號・快捷區</h1></div>
+        <div><p class="eyebrow">快速查詢</p><h1>郵遞區號・快捷區</h1></div>
         <span id="offline" class="net-status">載入中</span>
       </header>
 
       <section class="search-card" aria-labelledby="search-title">
-        <h2 id="search-title">說地址、地名或三碼郵遞區號</h2>
+        <h2 id="search-title">輸入地址、地名或三碼郵遞區號</h2>
         <form id="search-form" autocomplete="off">
           <label class="sr-only" for="query">地址或地名</label>
           <input id="query" name="query" inputmode="search" placeholder="例如：礁溪、隘丁村、文化一路" />
@@ -29,9 +29,9 @@
         <div class="controls">
           <button id="voice" class="voice" type="button" aria-pressed="false">🎙️ 開始語音</button>
           <button id="speak-toggle" type="button" class="secondary" aria-pressed="true">關閉播報</button>
-          <button id="reset" class="secondary clear-next" type="button">清除／下一筆</button>
         </div>
         <p id="voice-note" class="note">點一下「開始語音」後，直接說出地址、地名或三碼郵遞區號；也可精準選擇搜尋類型。說完會自動查詢，建議也可直接使用輸入法內建語音輸入，更為穩定。查到郵遞區號時播報三碼。</p>
+        <button id="reset" class="secondary clear-next" type="button">清除／下一筆</button>
       </section>
       <button id="back-top" class="back-top" type="button" aria-label="回到頁面最上方" hidden>↑ 回到頁首</button>
 
@@ -54,7 +54,7 @@
         </ul>
       </details>
     </main>
-    <script src="app.js?v=31" defer></script>
+    <script src="app.js?v=32" defer></script>
   </body>
 </html>
 
