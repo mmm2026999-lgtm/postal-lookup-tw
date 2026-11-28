@@ -119,8 +119,8 @@
     recognition.onerror=e=>{const messages={'not-allowed':'麥克風或語音辨識權限未開啟。請檢查瀏覽器網站權限，或改用手機鍵盤聽寫。','service-not-allowed':'此瀏覽器或裝置未提供語音辨識服務。請改用 Safari（需啟用 Siri）、手機鍵盤聽寫或文字輸入。','audio-capture':'找不到可用的麥克風，請檢查裝置麥克風設定。','no-speech':'沒有收到語音，請確認麥克風未靜音後再試。','network':'語音辨識服務連線失敗；請檢查網路，或使用手機鍵盤聽寫。','language-not-supported':'語音服務不支援繁體中文辨識，請使用手機鍵盤聽寫。','language-unavailable':'此裝置目前無法使用繁體中文語音辨識，請使用手機鍵盤聽寫。'};$('summary').textContent=e.error==='aborted'?'語音辨識已停止。':(messages[e.error]||`語音辨識未能啟動（${e.error||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`);status('pending','待補充');stop();};
     recognition.onend=()=>stop();
     const capture=()=>{if(!listening)return;$('voice').textContent='🎙️ 啟動收音…';$('summary').textContent='正在啟動語音收音…';status('pending','待補充');try{recognition.start();}catch(e){const message=e?.name==='NotAllowedError'?'麥克風權限未開啟，請檢查瀏覽器網站權限。':`語音收音未能啟動（${e?.name||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`;$('summary').textContent=message;status('pending','待補充');stop();}};
-    listening=true;$('voice').setAttribute('aria-pressed','true');$('voice').textContent='🔊 播報提問…';
-    if(speechOn&&'speechSynthesis'in window){const prompt=new SpeechSynthesisUtterance('請說出地址、地名或三碼郵遞區號');prompt.lang='zh-TW';prompt.onend=capture;window.speechSynthesis.cancel();window.speechSynthesis.speak(prompt);}else capture();
+    listening=true;$('voice').setAttribute('aria-pressed','true');$('voice').textContent='🎙️ 啟動收音…';
+    capture();
   });
   fetch('data/parsed/search-index.json').then(r=>{if(!r.ok)throw Error('索引尚未建立');return r.json();}).then(d=>{db=d;$('offline').textContent='離線資料已載入';const box=$('official-links');box.replaceChildren();for(const s of d.officialExpressSources||[]){const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s.city;box.append(a);} }).catch(()=>{$('offline').textContent='資料待建立';$('summary').textContent='尚未產生搜尋索引。請先依 README 執行資料更新腳本。';});
   window.addEventListener('online',()=>{$('offline').textContent='已連線';});window.addEventListener('offline',()=>{$('offline').textContent='離線可用';});

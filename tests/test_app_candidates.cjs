@@ -20,10 +20,12 @@ async function boot(userAgent = 'Node test') {
   const elements = new Map();
   const element = id => elements.get(id) || (elements.set(id, new Element(id)), elements.get(id));
   let recognizerStarts = 0;
+  let synthesisSpeaks = 0;
   class Recognition { start() { recognizerStarts++; } stop() {} }
   const window = {
     SpeechRecognition: Recognition,
     webkitSpeechRecognition: Recognition,
+    speechSynthesis: { cancel() {}, speak() { synthesisSpeaks++; } },
     addEventListener() {},
   };
   const context = {
@@ -36,7 +38,7 @@ async function boot(userAgent = 'Node test') {
   };
   vm.runInNewContext(app, context);
   await new Promise(resolve => setImmediate(resolve));
-  return { elements, element, recognizerStarts: () => recognizerStarts };
+  return { elements, element, recognizerStarts: () => recognizerStarts, synthesisSpeaks: () => synthesisSpeaks };
 }
 
 function submit(app, value) {
@@ -74,6 +76,11 @@ function submit(app, value) {
   iosChrome.element('voice').handlers.click();
   assert.equal(iosChrome.recognizerStarts(), 0, 'iPhone Chrome should not claim to start an unsupported microphone session');
   assert.match(iosChrome.element('summary').textContent, /鍵盤上的聽寫麥克風/);
+
+  const directVoice = await boot();
+  directVoice.element('voice').handlers.click();
+  assert.equal(directVoice.recognizerStarts(), 1, 'voice button should start recognition immediately');
+  assert.equal(directVoice.synthesisSpeaks(), 0, 'voice button should not speak a prompt before listening');
 
   process.stdout.write('4 candidate and voice fallback checks passed\n');
 })().catch(error => { console.error(error); process.exitCode = 1; });
