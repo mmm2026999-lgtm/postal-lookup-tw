@@ -88,6 +88,17 @@ function submit(app, value) {
   assert.match(app.element('summary').textContent, /260 宜蘭縣宜蘭市：全區開辦/);
   assert.equal(app.element('details').textContent, '', 'a single rule should not repeat a workbook source label below the result');
 
+  submit(app, '265');
+  assert.match(app.element('summary').textContent, /265 宜蘭縣羅東鎮：全區開辦/);
+
+  submit(app, '974');
+  assert.equal(app.element('state').textContent, '待補充');
+  assert.match(app.element('summary').textContent, /974 花蓮縣壽豐：快捷表內無此區資料/);
+
+  submit(app, '999');
+  assert.equal(app.element('summary').textContent, '查無資料');
+  assert.equal(app.element('details').textContent, '');
+
   const rulesCodes = new Set(db.expressRules.map(rule => rule.postalCode));
   const unlistedPostal = db.postalCodes.find(([code]) => !rulesCodes.has(code))[0];
   submit(app, unlistedPostal);

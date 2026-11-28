@@ -88,8 +88,11 @@
     $('details').replaceChildren();
     if(note){const p=document.createElement('div');p.textContent=note;$('details').append(p);}
     if(!records.length){
+      const postalRows=(db?.postalCodes||[]).filter(row=>row[0]===postalCode&&(!county||row[1]===county));
       status('pending','待補充');
-      $('summary').textContent=`郵遞區號 ${postalCode} 來自 103.12.25 三碼表；提供的快捷區資料未列此碼，不能據此判定開辦或未開辦。`;
+      $('summary').textContent=postalRows.length
+        ? `${postalCode} ${postalRows.map(row=>`${row[1]}${row[2]}`).join('、')}：快捷表內無此區資料`
+        : '查無資料';
       return;
     }
     if(records.length>1){
@@ -123,7 +126,7 @@
       const matches=db?.postalCodes.filter(x=>x[0]===zip)||[];
       $('zip').textContent=zip; status('review','人工確認'); list.replaceChildren();
       if(matches.length){$('summary').textContent=`${zip} 對應來源表中的 ${matches.length} 筆地區。表格版本為 103.12.25。`;for(const [postalCode,county,areaName,rawAreaName] of matches){const item={title:`${county}${areaName}`,county,postalCode,subtitle:`郵遞區號來源表 · ${postalCode} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};const b=document.createElement('button');b.className='candidate';b.type='button';b.textContent=item.title;const small=document.createElement('small');small.textContent=item.subtitle;b.append(small);b.addEventListener('click',()=>pick(item));list.append(b);}showExpressRule(zip, matches.length===1?matches[0][1]:'');announce(zip);}
-      else{$('summary').textContent=`來源表中沒有 ${zip} 這筆記錄；請人工確認。`; $('details').textContent='郵遞區號來源表版本：103.12.25';}return;
+      else{$('summary').textContent='查無資料'; $('details').replaceChildren();}return;
     }
     $('zip').textContent='— — —';
     const matches = getCandidates(q); list.replaceChildren();
