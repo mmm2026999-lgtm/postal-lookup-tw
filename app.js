@@ -2,7 +2,7 @@
   const $ = (id) => document.getElementById(id);
   const form = $('search-form'), input = $('query'), list = $('results');
   let db = null, recognition = null, listening = false, speechOn = true, contextCounty = '';
-  let voiceTextParts = [], finalizeVoice = false, lastVoiceResultCount = 0, stopRequested = false;
+  let voiceTextParts = [], finalizeVoice = false, lastVoiceResultCount = 0, stopRequested = false, recognitionStarted = false, activePointerId = null;
   const normal = (s) => String(s || '').normalize('NFKC').replace(/[臺台]/g, '台').replace(/[\s　,，.。/、\-]/g, '').toLowerCase();
   const announce = (postalCode) => { if (!speechOn || !/^\d{3}$/.test(String(postalCode || '')) || !('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance([...postalCode].join('、')); u.lang = 'zh-TW'; window.speechSynthesis.speak(u); };
   function status(kind, text) { const card = $('result'); card.className = `result-card state-${kind}`; $('state').textContent = text; }
@@ -108,9 +108,9 @@
         $('summary').textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
       }
     }
-    for(const rule of records){
+    if(records.length>1)for(const rule of records){
       const block=document.createElement('div');
-      block.textContent=`快捷區資料原文（${rule.sourceName}，${rule.sourceSheet} 第 ${rule.sourceRow} 列）：${rule.officialRuleText}`;
+      block.textContent=`${rule.postalCode} ${rule.areaLabel}：${rule.officialRuleText}`;
       $('details').append(block);
     }
   }
@@ -139,7 +139,7 @@
   function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice').textContent=active?'🎙️ 收音中，放開停止':'🎙️ 按住說話，放開停止';}
   function finishVoice(){
     const said=voiceTextParts.join('').trim(), shouldSearch=finalizeVoice;
-    voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=false;stopRequested=false;listening=false;recognition=null;updateVoiceButton(false);
+    voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=false;stopRequested=false;listening=false;recognitionStarted=false;activePointerId=null;recognition=null;updateVoiceButton(false);
     if(shouldSearch&&said){input.value=said;search(said);}
     else if(shouldSearch){$('summary').textContent='沒有辨識到語音內容，請再按住說一次，或使用鍵盤聽寫。';status('pending','待補充');}
   }
@@ -148,6 +148,7 @@
     finalizeVoice=finalize;
     if(stopRequested)return;
     stopRequested=true;
+    if(!recognitionStarted)return;
     try{recognition.stop();}catch{finishVoice();}
   }
   $('stop').addEventListener('click',()=>stop(true));
@@ -158,19 +159,23 @@
     if(iosChrome){input.focus();$('summary').textContent='iPhone 版 Chrome 無法從此頁啟動語音收音。請用 iPhone 鍵盤上的聽寫麥克風輸入；或改用 Safari 並確認 Siri 已啟用。也可直接打字。';status('pending','待補充');return;}
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){input.focus();$('summary').textContent='此瀏覽器不支援語音辨識，請使用文字輸入或手機鍵盤語音。';status('pending','待補充');return;}
-    voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=true;stopRequested=false;listening=true;updateVoiceButton(true);
+    voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=true;stopRequested=false;recognitionStarted=false;listening=true;updateVoiceButton(true);
     recognition=new SR();recognition.lang='zh-TW';recognition.continuous=true;recognition.interimResults=false;
-    recognition.onstart=()=>{$('summary').textContent='收音中；說完後放開按鈕查詢。';};
+    recognition.onstart=()=>{recognitionStarted=true;$('summary').textContent='收音中；說完後放開按鈕查詢。';if(stopRequested){try{recognition.stop();}catch{finishVoice();}}};
     recognition.onresult=e=>{const start=Number.isInteger(e.resultIndex)?e.resultIndex:lastVoiceResultCount;for(let i=start;i<(e.results?.length||0);i++){const result=e.results[i];if(result?.isFinal){const part=(result[0]?.transcript||'').trim();if(part)voiceTextParts.push(part);}}lastVoiceResultCount=e.results?.length||lastVoiceResultCount;};
     recognition.onerror=e=>{const messages={'not-allowed':'麥克風或語音辨識權限未開啟。請檢查瀏覽器網站權限，或改用手機鍵盤聽寫。','service-not-allowed':'此瀏覽器或裝置未提供語音辨識服務。請改用 Safari（需啟用 Siri）、手機鍵盤聽寫或文字輸入。','audio-capture':'找不到可用的麥克風，請檢查裝置麥克風設定。','no-speech':'沒有收到語音，請確認麥克風未靜音後再試。','network':'語音辨識服務連線失敗；請檢查網路，或使用手機鍵盤聽寫。','language-not-supported':'語音服務不支援繁體中文辨識，請使用手機鍵盤聽寫。','language-unavailable':'此裝置目前無法使用繁體中文語音辨識，請使用手機鍵盤聽寫。'};$('summary').textContent=e.error==='aborted'?'語音辨識已停止。':(messages[e.error]||`語音辨識未能啟動（${e.error||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`);status('pending','待補充');finalizeVoice=false;voiceTextParts=[];};
     recognition.onend=finishVoice;
     try{recognition.start();$('summary').textContent='正在收音；說完後放開按鈕查詢。';status('pending','待補充');}
     catch(e){const message=e?.name==='NotAllowedError'?'麥克風權限未開啟，請檢查瀏覽器網站權限。':`語音收音未能啟動（${e?.name||'未知原因'}）。請使用手機鍵盤聽寫或直接輸入。`;$('summary').textContent=message;status('pending','待補充');finalizeVoice=false;finishVoice();}
   }
-  voiceButton.addEventListener('pointerdown',e=>{e.preventDefault();voiceButton.setPointerCapture?.(e.pointerId);startVoice();});
-  voiceButton.addEventListener('pointerup',e=>{e.preventDefault();stop(true);});
-  voiceButton.addEventListener('pointercancel',()=>stop(true));
-  voiceButton.addEventListener('lostpointercapture',()=>{if(listening)stop(true);});
+  voiceButton.addEventListener('pointerdown',e=>{e.preventDefault();activePointerId=e.pointerId;startVoice();});
+  window.addEventListener('pointerup',e=>{if(activePointerId!==null&&e.pointerId===activePointerId){activePointerId=null;stop(true);}});
+  window.addEventListener('pointercancel',e=>{if(activePointerId!==null&&e.pointerId===activePointerId){activePointerId=null;stop(true);}});
+  if(!('PointerEvent' in window)){
+    voiceButton.addEventListener('touchstart',e=>{e.preventDefault();activePointerId='touch';startVoice();},{passive:false});
+    window.addEventListener('touchend',()=>{if(activePointerId==='touch'){activePointerId=null;stop(true);}},{passive:false});
+    window.addEventListener('touchcancel',()=>{if(activePointerId==='touch'){activePointerId=null;stop(true);}});
+  }
   voiceButton.addEventListener('contextmenu',e=>e.preventDefault());
   voiceButton.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startVoice();}});
   voiceButton.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();stop(true);}});

@@ -24,16 +24,18 @@ async function boot(userAgent = 'Node test') {
   let recognizerStops = 0;
   const synthesisTexts = [];
   let lastRecognition = null;
+  const windowHandlers = {};
   class Recognition {
     constructor() { lastRecognition = this; }
     start() { recognizerStarts++; }
     stop() { recognizerStops++; this.onend?.(); }
   }
   const window = {
+    PointerEvent: class PointerEvent {},
     SpeechRecognition: Recognition,
     webkitSpeechRecognition: Recognition,
     speechSynthesis: { cancel() {}, speak(utterance) { synthesisTexts.push(utterance.text); } },
-    addEventListener() {},
+    addEventListener(name, handler) { windowHandlers[name] = handler; },
   };
   const context = {
     document: { getElementById: element, createElement: () => new Element() },
@@ -46,7 +48,7 @@ async function boot(userAgent = 'Node test') {
   vm.runInNewContext(app, context);
   await new Promise(resolve => setImmediate(resolve));
   return { elements, element, recognizerStarts: () => recognizerStarts, recognizerStops: () => recognizerStops,
-    synthesisTexts, recognition: () => lastRecognition };
+    synthesisTexts, recognition: () => lastRecognition, windowEvent: (name, event) => windowHandlers[name]?.(event) };
 }
 
 function submit(app, value) {
@@ -84,6 +86,7 @@ function submit(app, value) {
   assert.equal(app.element('zip').textContent, '260');
   assert.equal(app.element('state').textContent, '快捷區');
   assert.match(app.element('summary').textContent, /260 宜蘭縣宜蘭市：全區開辦/);
+  assert.equal(app.element('details').textContent, '', 'a single rule should not repeat a workbook source label below the result');
 
   const rulesCodes = new Set(db.expressRules.map(rule => rule.postalCode));
   const unlistedPostal = db.postalCodes.find(([code]) => !rulesCodes.has(code))[0];
@@ -100,14 +103,22 @@ function submit(app, value) {
   voiceButton.handlers.pointerdown({ preventDefault() {}, pointerId: 1 });
   assert.equal(directVoice.recognizerStarts(), 1, 'pressing the voice button should start recognition immediately');
   assert.equal(directVoice.recognition().continuous, true, 'recognition should remain active while the button is held');
+  directVoice.recognition().onstart();
   const heard = { isFinal: true, 0: { transcript: '基隆市月眉路' } };
   directVoice.recognition().onresult({ resultIndex: 0, results: [heard] });
-  voiceButton.handlers.pointerup({ preventDefault() {} });
+  directVoice.windowEvent('pointerup', { pointerId: 1 });
   assert.equal(directVoice.recognizerStops(), 1, 'releasing the voice button should stop recognition');
   assert.equal(directVoice.element('query').value, '基隆市月眉路', 'the held session should submit one fresh transcript');
   assert.equal(directVoice.synthesisTexts.length, 0, 'recognition should not speak prompts or candidate names');
   directVoice.element('results').children[0].handlers.click();
   assert.deepEqual(directVoice.synthesisTexts, ['2、0、1'], 'selecting a result should speak only its three-digit postal code');
+
+  const quickRelease = await boot();
+  quickRelease.element('voice').handlers.pointerdown({ preventDefault() {}, pointerId: 8 });
+  quickRelease.windowEvent('pointerup', { pointerId: 8 });
+  assert.equal(quickRelease.recognizerStops(), 0, 'release before recognition starts should wait for onstart');
+  quickRelease.recognition().onstart();
+  assert.equal(quickRelease.recognizerStops(), 1, 'a pending release should stop as soon as recognition starts');
 
   process.stdout.write('hold-to-talk, three-digit TTS, candidate, and voice fallback checks passed\n');
 })().catch(error => { console.error(error); process.exitCode = 1; });
