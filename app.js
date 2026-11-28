@@ -60,7 +60,7 @@
     const addPostalCode = (postalCode, matchNote = '', ignorePriorCounty = false, matchLabel = '郵遞區號表候選') => {
       for (const [code,county,areaName,rawAreaName] of db.postalCodes) {
         if (code !== postalCode || (countyHint && !ignorePriorCounty && county !== countyHint)) continue;
-        const item={title:`${county}${areaName}`,county,postalCode:code,matchLabel,subtitle:`${matchNote ? `${matchNote} · ` : ''}三碼郵遞區號來源表 · ${code} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};
+        const item={title:`${county}${areaName}`,county,postalCode:code,matchLabel,isAreaMatch:['地名相符','行政區尾字已正規化','地址含地名','村里名稱對照','行政區名稱對照'].includes(matchLabel),subtitle:`${matchNote ? `${matchNote} · ` : ''}三碼郵遞區號來源表 · ${code} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};
         out.set(item.key,item);
       }
     };
@@ -124,7 +124,7 @@
             const matchedRoadEntries=existing?.matchedRoadEntries||[];
             const roadEntry=`${roadName}（${district}）`;
             if(!matchedRoadEntries.includes(roadEntry))matchedRoadEntries.push(roadEntry);
-            const item={title:`${c}${areaName}`,county:c,postalCode:code,matchedRoadEntries,matchLabel:countyLevelFallback?'縣市級代碼候選，請確認':roadMatchMode==='approximate'?'近似路名':roadMatchMode==='partial'?'路名片段相符':'路名相符',
+            const item={title:`${c}${areaName}`,county:c,postalCode:code,matchedRoadEntries,isAreaMatch:existing?.isAreaMatch||false,matchLabel:countyLevelFallback?'縣市級代碼候選，請確認':roadMatchMode==='approximate'?'近似路名':roadMatchMode==='partial'?'路名片段相符':'路名相符',
               subtitle:`${roadMatchMode==='approximate'?'近似路名候選':roadMatchMode==='partial'?'路名片段比對':'路名比對'} · 行政區：${district}${countyLevelFallback?' · 郵遞區號表僅有縣市級單一代碼，請確認':''}`,
               key};
             out.set(key,item);
@@ -213,7 +213,7 @@
     let matches = getCandidates(q); list.replaceChildren();
     const mode=$('search-mode').value;
     if(mode==='road')matches=matches.filter(item=>item.matchedRoadEntries?.length);
-    if(mode==='area')matches=matches.filter(item=>!item.matchedRoadEntries?.length);
+    if(mode==='area')matches=matches.filter(item=>item.isAreaMatch||!item.matchedRoadEntries?.length);
     if(mode==='zip'){ $('summary').textContent='請輸入三碼郵遞區號查詢。'; status('pending','待補充'); return; }
     if (matches.length) {
       const countyGroups=new Map();
