@@ -306,33 +306,46 @@
   function persistSaved(){try{sessionStorage.setItem(SAVED_KEY,JSON.stringify(savedItems));}catch{$('saved-feedback').textContent='暫存空間不足，請刪除部分項目。';}}
   function renderSaved(){
     const section=$('saved-results'),container=$('saved-list');container.replaceChildren();
-    section.hidden=!savedItems.length;$('saved-count').textContent=String(savedItems.length);
+    $('saved-trigger').hidden=!savedItems.length;$('saved-count').textContent=String(savedItems.length);$('saved-trigger-count').textContent=String(savedItems.length);
+    section.hidden=!savedItems.length||!section.classList.contains('is-open');$('saved-backdrop').hidden=section.hidden;
     savedItems.forEach((item,index)=>{
       const article=document.createElement('article');article.className='saved-item';
       const toggle=document.createElement('button');toggle.type='button';toggle.className='saved-item-toggle';toggle.setAttribute('aria-expanded',String(item.expanded));
       const title=document.createElement('span');title.className='saved-item-title';title.textContent=`${item.postalCode} ${item.title}`;
       const badge=document.createElement('span');badge.className=`saved-state ${item.stateClass||'state-review'}`;badge.textContent=item.state;
       toggle.append(title,badge);const remove=document.createElement('button');remove.type='button';remove.className='saved-remove';remove.setAttribute('aria-label',`移除 ${item.postalCode} ${item.title}`);remove.textContent='移除';
-      const row=document.createElement('div');row.className='saved-item-row';row.append(toggle,remove);
+      const handle=document.createElement('button');handle.type='button';handle.className='saved-drag';handle.setAttribute('aria-label',`拖曳排序 ${item.postalCode} ${item.title}`);handle.title='拖曳排序';handle.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="5" r="1.5"/><circle cx="16" cy="5" r="1.5"/><circle cx="8" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg>';
+      handle.addEventListener('pointerdown',event=>beginSavedDrag(event,article,index));
+      const row=document.createElement('div');row.className='saved-item-row';row.append(handle,toggle,remove);
       const detail=document.createElement('div');detail.className='saved-detail';detail.hidden=!item.expanded;detail.innerHTML=item.detailHtml;
       detail.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+      attachSavedKeywordSearch(detail);
       toggle.addEventListener('click',()=>{item.expanded=!item.expanded;persistSaved();renderSaved();});
       remove.addEventListener('click',()=>{savedItems.splice(index,1);persistSaved();renderSaved();});
       article.append(row,detail);container.append(article);
     });
   }
+  function attachSavedKeywordSearch(root){for(const search of root.querySelectorAll('.rule-keyword-search')){const field=search.querySelector('input'),feedback=search.querySelector('.rule-keyword-feedback'),parent=search.parentElement;if(!field||!feedback)continue;const rows=[...parent.querySelectorAll('[data-rule-type]')];field.addEventListener('input',()=>{const q=normal(field.value),matched=[];for(const row of rows){const name=row.getAttribute('data-rule-name')||'',condition=row.getAttribute('data-rule-condition')||'',haystack=normal(name+condition),hit=!q||haystack.includes(q)||q.includes(normal(name));row.hidden=!hit;if(hit&&q)matched.push(row);}for(const group of parent.querySelectorAll('.rule-list-section'))group.hidden=!!q&&!group.querySelector('[data-rule-type]:not([hidden])');if(!q){feedback.textContent='輸入關鍵字即可篩選下方規則。';return;}const summary=search.closest('.rule-source')?.querySelector(':scope > summary')?.textContent||'';const kind=summary.startsWith('部分未開辦')?'exclude':'open';const result=evaluateRuleSearch(field.value,matched,kind);if(result&&typeof result==='object'){if(result.inference){const strong=document.createElement('strong');strong.textContent=result.inference;feedback.replaceChildren(document.createTextNode('清單中沒有找到這個關鍵字；推定為『'),strong,document.createTextNode('』。(僅供參考)'));}else{const strong=document.createElement('strong');strong.textContent=result.term;feedback.replaceChildren(document.createTextNode(result.before),strong,document.createTextNode(result.after));}}else feedback.textContent=result;});}}
   function saveCurrentResult(){
     const postalCode=$('zip').textContent.trim();if(!/^\d{3}$/.test(postalCode))return;
     const title=$('area-title').textContent.trim().replaceAll(postalCode,'').replace(/\s+/g,' ').trim();if(!title)return;
     const duplicate=savedItems.some(item=>item.postalCode===postalCode&&item.title===title);
     if(duplicate){$('saved-feedback').textContent='這筆結果已在暫存清單中。';return;}
-    const state=$('state').textContent.trim();const detail=$('result').cloneNode(true);detail.querySelector('.return-results')?.remove();detail.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    const state=$('state').textContent.trim();const detail=$('result').cloneNode(true);detail.querySelector('.return-results')?.remove();detail.querySelector('.save-current-control')?.remove();detail.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
     savedItems.push({postalCode,title,state,stateClass:[...$('result').classList].filter(name=>name.startsWith('state-')).join(' '),detailHtml:detail.innerHTML,expanded:false});persistSaved();renderSaved();$('saved-feedback').textContent='已加入暫存結果。';
   }
   $('save-current').addEventListener('click',saveCurrentResult);
-  $('clear-saved').addEventListener('click',()=>{savedItems=[];persistSaved();renderSaved();$('saved-feedback').textContent='暫存已清空。';});
+  $('clear-saved').addEventListener('click',()=>{closeSaved(false);savedItems=[];persistSaved();renderSaved();input.focus();});
   $('copy-saved').addEventListener('click',async()=>{if(!savedItems.length)return;const text=savedItems.map(x=>`${x.postalCode} ${x.title}｜${x.state}`).join('\n');try{await navigator.clipboard.writeText(text);$('saved-feedback').textContent='已複製全部暫存結果。';}catch{$('saved-feedback').textContent='無法存取剪貼簿，請確認瀏覽器權限。';}});
   savedItems=readSaved();renderSaved();
+  let savedDrag=null;
+  function beginSavedDrag(event,article,index){if(event.button!==undefined&&event.button!==0)return;event.preventDefault();savedDrag={article,index};article.classList.add('is-dragging');window.addEventListener('pointermove',moveSavedDrag);window.addEventListener('pointerup',endSavedDrag,{once:true});window.addEventListener('pointercancel',endSavedDrag,{once:true});}
+  function moveSavedDrag(event){if(!savedDrag)return;const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('.saved-item');if(!target||target===savedDrag.article)return;const from=savedItems.indexOf(savedDrag.item||savedItems[savedDrag.index]);const to=[...$('saved-list').children].indexOf(target);if(from<0||to<0)return;const box=target.getBoundingClientRect();const insertAfter=event.clientY>box.top+box.height/2;const moved=savedItems.splice(from,1)[0];savedItems.splice(to+(insertAfter?1:0)-(from<to?1:0),0,moved);savedDrag.index=savedItems.indexOf(moved);savedDrag.item=moved;$('saved-list').insertBefore(savedDrag.article,insertAfter?target.nextSibling:target);}
+  function endSavedDrag(){if(!savedDrag)return;savedDrag.article.classList.remove('is-dragging');savedDrag=null;window.removeEventListener('pointermove',moveSavedDrag);persistSaved();renderSaved();}
+  function openSaved(){const panel=$('saved-results');panel.classList.add('is-open');panel.hidden=false;$('saved-backdrop').hidden=false;document.body.classList.add('saved-open');$('close-saved').focus();}
+  function closeSaved(restoreFocus=true){const panel=$('saved-results');panel.classList.remove('is-open');panel.hidden=true;$('saved-backdrop').hidden=true;document.body.classList.remove('saved-open');if(restoreFocus&&!$('saved-trigger').hidden)$('saved-trigger').focus();else if(restoreFocus)input.focus();}
+  $('saved-trigger').addEventListener('click',openSaved);$('close-saved').addEventListener('click',closeSaved);$('saved-backdrop').addEventListener('click',closeSaved);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('saved-results').classList.contains('is-open'))closeSaved();});
   function showExpressRule(postalCode, county = '') {
     const records=(db?.expressRules||[]).filter(r=>r.postalCode===postalCode&&(!county||r.county===county||(county==='連江縣'&&r.county==='連江縣馬祖'&&['209','210','211'].includes(postalCode))));
     $('details').replaceChildren();
@@ -411,7 +424,7 @@
     if (zip) {
       const matches=db?.postalCodes.filter(x=>x[0]===zip)||[];
       $('zip').textContent=zip; status('review','人工確認'); list.replaceChildren();
-      if(matches.length){$('summary').textContent=`${zip} 對應來源表中的 ${matches.length} 筆地區。表格版本為 103.12.25。`;for(const [postalCode,county,areaName] of matches){const item={title:`${county}${areaName}`,county,postalCode,key:`p:${county}:${areaName}`};const b=document.createElement('button');b.className='candidate';b.type='button';const title=document.createElement('span');title.className='candidate-title';const code=document.createElement('span');code.className='zip-prefix';code.textContent=postalCode;const name=document.createElement('span');name.textContent=item.title;title.append(code,name);b.append(title);b.addEventListener('click',()=>pick(item));list.append(b);}showExpressRule(zip, matches.length===1?matches[0][1]:'');announce(zip);}
+      if(matches.length){$('summary').textContent=`${zip} 對應來源表中的 ${matches.length} 筆地區。表格版本為 103.12.25。`;for(const [postalCode,county,areaName] of matches){const item={title:`${county}${areaName}`,county,postalCode,key:`p:${county}:${areaName}`};const b=document.createElement('button');b.className='candidate';b.type='button';const title=document.createElement('span');title.className='candidate-title';const code=document.createElement('span');code.className='zip-prefix';code.textContent=postalCode;const name=document.createElement('span');name.textContent=item.title;title.append(code,name);b.append(title);b.addEventListener('click',()=>pick(item));const row=document.createElement('div');row.className='candidate-row';const save=document.createElement('button');save.type='button';save.className='candidate-save';save.setAttribute('aria-label',`加入暫存：${postalCode} ${item.title}`);save.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';save.addEventListener('click',()=>saveCandidate(item));row.append(b,save);list.append(row);}showExpressRule(zip, matches.length===1?matches[0][1]:'');announce(zip);}
       else{$('summary').textContent='查無資料'; $('details').replaceChildren();}return;
     }
     $('zip').textContent='— — —';

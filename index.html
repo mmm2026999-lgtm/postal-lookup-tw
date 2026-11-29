@@ -7,7 +7,7 @@
     <meta name="description" content="手機優先的離線郵遞區號與快捷區查詢。" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=72" />
+    <link rel="stylesheet" href="styles.css?v=76" />
     <title>郵遞區號・快捷區查詢</title>
   </head>
   <body>
@@ -77,7 +77,7 @@
             <p id="area-title" class="area-title" hidden></p>
           </div>
           <div class="decision-overview">
-            <div class="result-head"><span id="state" class="state-pill">待補充</span><span id="source-count" class="source-count"></span></div>
+            <div class="result-head"><span id="state" class="state-pill">待補充</span><span id="source-count" class="source-count"></span><button id="save-current" class="save-current-control" type="button" aria-label="加入暫存結果" title="加入暫存" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
           </div>
         </div>
         <p id="summary" class="summary">輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。</p>
@@ -94,10 +94,10 @@
         <div id="details" class="details"></div>
       </section>
 
-      <button id="save-current" class="save-current-control" type="button" hidden>加入暫存結果</button>
-
-      <section id="saved-results" class="saved-card" aria-label="暫存結果" hidden>
-        <div class="saved-heading"><h2>暫存結果（<span id="saved-count">0</span>筆）</h2><div class="saved-tools"><button id="copy-saved" class="saved-icon" type="button" aria-label="複製全部暫存結果" title="複製全部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button><button id="clear-saved" class="saved-icon" type="button" aria-label="清空暫存" title="清空暫存"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></svg></button></div></div>
+      <button id="saved-trigger" class="saved-trigger" type="button" hidden>暫存結果（<span id="saved-trigger-count">0</span>）</button>
+      <div id="saved-backdrop" class="saved-backdrop" hidden></div>
+      <section id="saved-results" class="saved-card" aria-label="暫存結果" aria-modal="true" role="dialog" aria-labelledby="saved-title" hidden>
+        <div class="saved-heading"><h2 id="saved-title">暫存結果（<span id="saved-count">0</span>筆）</h2><div class="saved-tools"><button id="copy-saved" class="saved-icon" type="button" aria-label="複製全部暫存結果" title="複製全部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button><button id="clear-saved" class="saved-icon" type="button" aria-label="清空暫存" title="清空暫存"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></svg></button><button id="close-saved" class="saved-icon" type="button" aria-label="關閉暫存清單" title="關閉">×</button></div></div>
         <div id="saved-list" class="saved-list"></div>
         <p id="saved-feedback" class="saved-feedback" aria-live="polite"></p>
       </section>
@@ -115,6 +115,6 @@
       </footer>
       <p class="page-disclaimer">本網站資料僅供參考，實際郵遞區號及快捷區服務請以中華郵政最新公告為準。</p>
     </main>
-    <script src="app.js?v=66" defer></script>
+    <script src="app.js?v=72" defer></script>
   </body>
 </html>
