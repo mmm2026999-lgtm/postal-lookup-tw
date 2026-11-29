@@ -72,7 +72,7 @@ button,input,select{font:inherit}button{min-height:48px;border:0;border-radius:1
 .saved-heading h2{margin:0;color:var(--forest);font-size:1rem}
 .saved-count{color:var(--muted);font-size:.82rem}
 .saved-list{display:grid;gap:8px;margin-top:10px}
-.saved-item{border:1px solid var(--line);border-radius:12px;background:#FAFBF9;overflow:hidden}
+.saved-item{border:1px solid var(--line);border-radius:12px;background:#FAFBF9;overflow:hidden;transition:transform 220ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms ease,border-color 180ms ease}
 .saved-item-toggle{display:grid;gap:5px;flex:1;min-height:64px;padding:10px;text-align:left;background:transparent;color:var(--ink)}
 .saved-item-title{font-weight:650}
 .saved-state{justify-self:start;padding:3px 8px;border-radius:999px;background:var(--gray-bg);color:var(--gray-ink);font-size:.78rem;font-weight:600}
@@ -102,7 +102,7 @@ button,input,select{font:inherit}button{min-height:48px;border:0;border-radius:1
 .saved-item-row{gap:6px}
 .saved-drag{display:grid;place-items:center;width:36px;min-width:36px;min-height:44px;padding:0;background:transparent;color:var(--muted);touch-action:none;cursor:grab}
 .saved-drag svg{width:18px;height:22px}
-.saved-item.is-dragging{opacity:.55;outline:2px dashed var(--sage);outline-offset:2px}
+.saved-item.is-dragging{position:relative;z-index:2;transform:translateY(-2px) scale(1.01);border-color:var(--sage);box-shadow:0 8px 18px #173d351d;cursor:grabbing}
 .saved-item-toggle{min-width:0}
 body.saved-open{overflow:hidden}
 @media(min-width:760px){.saved-card{top:0;right:0;bottom:0;left:auto;width:min(440px,92vw);max-height:none;border:1px solid var(--line);border-radius:20px 0 0 20px;transform:translateX(105%)}.saved-card.is-open{transform:translateX(0)}}
