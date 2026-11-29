@@ -402,7 +402,7 @@
   backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   $('speak-toggle').addEventListener('click',()=>{speechOn=!speechOn;const label=speechOn?'關閉播報':'開啟播報';$('speak-toggle').setAttribute('aria-label',label);$('speak-toggle').setAttribute('title',label);$('speak-label').textContent=label;$('speak-toggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
   $('confirm-address').addEventListener('click',()=>{const source=$('rule-info').querySelector?.('.rule-source');if(source)source.open=true;const field=$('rule-info').querySelector?.('.rule-keyword-search input');if(source)source.scrollIntoView?.({behavior:'smooth',block:'start'});if(field)field.focus();});
-  function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice-label').textContent=active?'收音中…':'開始語音';$('voice').setAttribute('aria-label',active?'收音中，點一下停止':'開始語音');}
+  function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice-label').textContent=active?'停止':'收音';$('voice').setAttribute('aria-label',active?'停止語音辨識':'開始語音收音');}
   function finishVoice(){
     const said=voiceTextParts.join('').trim(), shouldSearch=finalizeVoice;
     voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=false;stopRequested=false;listening=false;recognitionStarted=false;recognition=null;updateVoiceButton(false);
