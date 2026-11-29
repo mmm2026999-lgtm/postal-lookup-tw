@@ -53,7 +53,7 @@
     return parts;
   }
   function evaluateRuleSearch(query, matches, kind) {
-    if(!matches.length)return '清單中沒有找到這個關鍵字；未命中清單不代表快捷或非快捷。';
+    if(!matches.length)return {inference:kind==='exclude'?'快捷區':'非快捷區'};
     const qualified=matches.some(row=>row.dataset.ruleType==='qualified');
     const review=matches.some(row=>row.dataset.ruleType==='review');
     if(kind==='exclude')return `找到 ${matches.length} 個包含關鍵字的項目。如完全命中為『非快捷區』。${qualified?'命中項目附有門牌或巷弄條件時，須一併符合。':''}${review?'部分原文片段仍需人工核對。':''}`;
@@ -134,7 +134,11 @@
       for(const group of parent.querySelectorAll('.rule-list-section'))group.hidden=q&&!group.querySelector('[data-rule-type]:not([hidden])');
       if(!q){feedback.textContent='輸入關鍵字即可篩選下方規則。';return;}
       const count=matched.length;
-      feedback.textContent=evaluateRuleSearch(field.value,matched,kind);
+      const result=evaluateRuleSearch(field.value,matched,kind);
+      if(result&&typeof result==='object'){
+        const inference=document.createElement('strong');inference.textContent=result.inference;
+        feedback.replaceChildren(document.createTextNode('清單中沒有找到這個關鍵字；推定為『'),inference,document.createTextNode('』。(僅供參考)'));
+      }else feedback.textContent=result;
     });
     const original=document.createElement('details');original.className='rule-original';const summary=document.createElement('summary');summary.textContent='查看原始文字';const raw=document.createElement('div');raw.className='rule-original-text';raw.textContent=text;original.append(summary,raw);parent.append(original);
   }
@@ -325,7 +329,7 @@
       const officialText=String(rule.officialRuleText||'').trim();
       const lienchiangFullOpen=rule.county==='連江縣馬祖'&&['209','210','211'].includes(rule.postalCode)&&officialText.startsWith('全區開辦');
       const fullOpen=((officialText==='全區開辦'||officialText==='全區開辦。')&&rule.status==='fast')||lienchiangFullOpen;
-      const hasExceptions=/除外|主要開辦|部分未開辦/.test(officialText);
+      const hasExceptions=/除外|主要開辦區域|部分未開辦|開辦地區/.test(officialText);
       if(rule.status==='no_fast'){
         status('no-fast','非快捷區');
         $('summary').textContent='此郵遞區號在快捷資料中標示為未開辦。';
