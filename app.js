@@ -315,7 +315,7 @@
       const badge=document.createElement('span');badge.className=`saved-state ${item.stateClass||'state-review'}`;badge.textContent=item.state;
       toggle.append(title,badge);const remove=document.createElement('button');remove.type='button';remove.className='saved-remove';remove.setAttribute('aria-label',`移除 ${item.postalCode} ${item.title}`);remove.textContent='移除';
       const handle=document.createElement('button');handle.type='button';handle.className='saved-drag';handle.setAttribute('aria-label',`拖曳排序 ${item.postalCode} ${item.title}`);handle.title='拖曳排序';handle.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="5" r="1.5"/><circle cx="16" cy="5" r="1.5"/><circle cx="8" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg>';
-      article.addEventListener('pointerdown',event=>beginSavedDrag(event,article,index));
+      handle.addEventListener('pointerdown',event=>beginSavedDrag(event,article,index));
       const row=document.createElement('div');row.className='saved-item-row';row.append(handle,toggle,remove);
       const detail=document.createElement('div');detail.className='saved-detail';detail.hidden=!item.expanded;detail.innerHTML=item.detailHtml;
       detail.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
