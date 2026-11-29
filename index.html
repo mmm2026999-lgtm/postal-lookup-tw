@@ -7,13 +7,16 @@
     <meta name="description" content="手機優先的離線郵遞區號與快捷區查詢。" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=64" />
+    <link rel="stylesheet" href="styles.css?v=72" />
     <title>郵遞區號・快捷區查詢</title>
   </head>
   <body>
     <main class="shell">
       <header class="topbar">
-        <h1>快速查詢</h1>
+        <a class="brand-lockup" href="./" aria-label="郵務快查首頁">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 5.7L19.5 7"/></svg></span>
+          <span class="brand-copy"><h1 class="brand-name">郵務快查</h1><span class="brand-en">POSTAL QUICK SEARCH</span></span>
+        </a>
         <div class="topbar-actions">
           <span id="offline" class="net-status is-loading"><span class="status-dot" aria-hidden="true"></span><span id="offline-label">載入中</span></span>
           <button id="speak-toggle" type="button" class="icon-button" aria-label="關閉播報" title="關閉播報" aria-pressed="true">
@@ -26,13 +29,13 @@
 
       <section class="search-card" aria-labelledby="search-title">
         <div class="search-heading">
-          <h2 id="search-title">輸入地址、地名或三碼郵遞區號</h2>
+          <h2 id="search-title">郵遞區號・快捷區</h2>
           <details class="help-disclosure">
             <summary aria-label="查看使用說明" title="使用說明">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.4-1.8 3"/><path d="M12 17h.01"/></svg>
               <span>使用說明</span>
             </summary>
-            <p id="voice-note">點「收音」後直接說出地址、地名或三碼郵遞區號，也可先選擇搜尋類型。辨識完成會自動查詢；收音中點「停止」可結束收音並查詢已辨識內容。也可使用輸入法內建語音輸入，通常更穩定。</p>
+          <p id="voice-note">點「語音」後直接說出地址、地名或三碼郵遞區號，也可先選擇搜尋類型。辨識完成會自動查詢；收音中點「停止」可結束收音並查詢已辨識內容。也可使用輸入法內建語音輸入，通常更穩定。</p>
           </details>
         </div>
         <form id="search-form" autocomplete="off">
@@ -53,20 +56,20 @@
               </button>
               <button id="voice" class="voice-button" type="button" aria-pressed="false">
                 <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg>
-                <span id="voice-label">收音</span>
+                <span id="voice-label">語音</span>
               </button>
             </div>
           </div>
         </form>
         <button id="reset" class="clear-next" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.4-3"/></svg>
           <span>清除／下一筆</span>
         </button>
       </section>
 
       <button id="back-top" class="back-top" type="button" aria-label="回到頁面最上方" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span>回到頁首</span></button>
 
-      <section id="result" class="result-card state-pending" aria-live="polite">
+      <section id="result" class="result-card state-pending is-idle" aria-live="polite">
         <div class="result-overview">
           <div class="zip-overview">
             <p class="zip-label">三碼郵遞區號</p>
@@ -91,16 +94,27 @@
         <div id="details" class="details"></div>
       </section>
 
-      <footer class="version-meta">資料更新日期：<span id="data-updated">載入中</span><span class="disclaimer">本網站資料僅供參考，實際郵遞區號及快捷區服務請以中華郵政最新公告為準。</span></footer>
-      <details class="source-panel">
-        <summary>資料來源</summary>
+      <button id="save-current" class="save-current-control" type="button" hidden>加入暫存結果</button>
+
+      <section id="saved-results" class="saved-card" aria-label="暫存結果" hidden>
+        <div class="saved-heading"><h2>暫存結果（<span id="saved-count">0</span>筆）</h2><div class="saved-tools"><button id="copy-saved" class="saved-icon" type="button" aria-label="複製全部暫存結果" title="複製全部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button><button id="clear-saved" class="saved-icon" type="button" aria-label="清空暫存" title="清空暫存"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></svg></button></div></div>
+        <div id="saved-list" class="saved-list"></div>
+        <p id="saved-feedback" class="saved-feedback" aria-live="polite"></p>
+      </section>
+
+      <footer class="site-footer">
+        <details class="source-panel">
+        <summary>資料來源與使用說明</summary>
         <ul>
           <li><a href="https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010108" target="_blank" rel="noopener noreferrer">中華郵政－國內快捷投遞區域查詢(最後檢視/更新日期：114/06/20)</a></li>
           <li><a href="https://www.post.gov.tw/post/download/103.12.25-%E8%87%BA%E7%81%A3%E5%9C%B0%E5%8D%80%E9%83%B5%E9%81%9E%E5%8D%80%E8%99%9F%E5%89%8D3%E7%A2%BC%E4%B8%80%E8%A6%BD%E8%A1%A8.xls" target="_blank" rel="noopener noreferrer">中華郵政－103.12.25 臺灣地區郵遞區號前3碼一覽表</a></li>
           <li><a href="https://data.gov.tw/dataset/35321" target="_blank" rel="noopener noreferrer">戶政司政府開放資料平臺－115全國路名資料</a></li>
         </ul>
-      </details>
+        </details>
+        <div class="footer-meta">資料更新 <span id="data-updated">載入中</span></div>
+      </footer>
+      <p class="page-disclaimer">本網站資料僅供參考，實際郵遞區號及快捷區服務請以中華郵政最新公告為準。</p>
     </main>
-    <script src="app.js?v=57" defer></script>
+    <script src="app.js?v=66" defer></script>
   </body>
 </html>

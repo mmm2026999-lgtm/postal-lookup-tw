@@ -56,8 +56,9 @@
     if(!matches.length)return {inference:kind==='exclude'?'快捷區':'非快捷區'};
     const qualified=matches.some(row=>row.dataset.ruleType==='qualified');
     const review=matches.some(row=>row.dataset.ruleType==='review');
-    if(kind==='exclude')return `找到 ${matches.length} 個包含關鍵字的項目。如完全命中為『非快捷區』。${qualified?'命中項目附有門牌或巷弄條件時，須一併符合。':''}${review?'部分原文片段仍需人工核對。':''}`;
-    return `找到 ${matches.length} 個相符項目。如完全命中為『快捷區』。${qualified?'命中項目附有門牌或巷弄條件時，須一併符合。':''}${review?'部分原文片段仍需人工核對。':''}`;
+    const term=kind==='exclude'?'非快捷區':'快捷區';
+    const suffix=`』。${qualified?'命中項目附有門牌或巷弄條件時，須一併符合。':''}${review?'部分原文片段仍需人工核對。':''}`;
+    return {before:`找到 ${matches.length} 個${kind==='exclude'?'包含關鍵字的':'相符'}項目。如完全命中為『`,term,after:suffix};
   }
   function renderStructuredRuleList(parent, text, kind) {
     const clauses=splitRuleClauses(String(text||'').trim().replace(/[。；;]+$/,''));
@@ -136,8 +137,10 @@
       const count=matched.length;
       const result=evaluateRuleSearch(field.value,matched,kind);
       if(result&&typeof result==='object'){
-        const inference=document.createElement('strong');inference.textContent=result.inference;
-        feedback.replaceChildren(document.createTextNode('清單中沒有找到這個關鍵字；推定為『'),inference,document.createTextNode('』。(僅供參考)'));
+        const emphasized=document.createElement('strong');emphasized.textContent=result.inference||result.term;
+        const before=result.inference?'清單中沒有找到這個關鍵字；推定為『':result.before;
+        const after=result.inference?'』。(僅供參考)':result.after;
+        feedback.replaceChildren(document.createTextNode(before),emphasized,document.createTextNode(after));
       }else feedback.textContent=result;
     });
     const original=document.createElement('details');original.className='rule-original';const summary=document.createElement('summary');summary.textContent='查看原始文字';const raw=document.createElement('div');raw.className='rule-original-text';raw.textContent=text;original.append(summary,raw);parent.append(original);
@@ -145,7 +148,6 @@
   function appendRuleSource(parent, text, categoryOverride = '') {
     if(/^全區開辦[。]?$/.test(String(text||'').trim()))return;
     const source=document.createElement('details');source.className='rule-source';
-    if(String(text||'').length<=140)source.open=true;
     const original=String(text||'').trim();
     const heading=document.createElement('summary');
     const category=original.match(/^((?:部分未開辦（除外地區）|主要開辦區域|開辦地區)\s*[:：])/);
@@ -189,10 +191,10 @@
       }
     }
     const out = new Map();
-    const addPostalCode = (postalCode, matchNote = '', ignorePriorCounty = false, matchLabel = '郵遞區號表候選') => {
-      for (const [code,county,areaName,rawAreaName] of db.postalCodes) {
+    const addPostalCode = (postalCode, ignorePriorCounty = false, matchLabel = '郵遞區號表候選') => {
+      for (const [code,county,areaName] of db.postalCodes) {
         if (code !== postalCode || (countyHint && !ignorePriorCounty && county !== countyHint)) continue;
-        const item={title:`${county}${areaName}`,county,postalCode:code,matchLabel,isAreaMatch:['地名相符','行政區尾字已正規化','地址含地名','村里名稱對照','行政區名稱對照'].includes(matchLabel),subtitle:`${matchNote ? `${matchNote} · ` : ''}三碼郵遞區號來源表 · ${code} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};
+        const item={title:`${county}${areaName}`,county,postalCode:code,matchLabel,isAreaMatch:['地名相符','行政區尾字已正規化','地址含地名','村里名稱對照','行政區名稱對照'].includes(matchLabel),key:`p:${county}:${areaName}`};
         const existing=out.get(item.key);
         if(existing?.matchedRoadEntries)item.matchedRoadEntries=existing.matchedRoadEntries;
         if(existing?.isAreaMatch)item.isAreaMatch=true;
@@ -201,7 +203,7 @@
     };
     const countyOnlyNames=fullCounty&&n===normal(fullCounty)?[fullCounty]:!fullCounty?counties.filter(c=>normal(c).replace(/[縣市]$/,'')===n):[];
     if(countyOnlyNames.length){
-      for(const [code,county] of db.postalCodes)if(countyOnlyNames.includes(county))addPostalCode(code,'',true,'縣市地區清單');
+      for(const [code,county] of db.postalCodes)if(countyOnlyNames.includes(county))addPostalCode(code,true,'縣市地區清單');
       return [...out.values()].sort((a,b)=>a.county.localeCompare(b.county,'zh-Hant')||a.title.localeCompare(b.title,'zh-Hant'));
     }
     const localAreaKey = value => normal(value).replace(/(市|區|鎮|鄉)$/, '');
@@ -213,7 +215,7 @@
     for (const [code, , areaName] of areaMatches) {
       const area=normal(areaName);
       const label=term===area?'地名相符':localAreaKey(term)===localAreaKey(area)?'行政區尾字已正規化':'地址含地名';
-      addPostalCode(code, '', !explicitCounty, label);
+      addPostalCode(code, !explicitCounty, label);
     }
     const matchedVillages = (areaMatches.length ? [] : (db.villages || [])).filter(([name]) => {
       const alias=normal(name);
@@ -240,7 +242,7 @@
     const longestRoad = Math.max(0, ...matchedRoads.map(([name]) => normal(name).length));
     const useRoadMatch = matchedRoads.length > 0;
     if (matchedVillages.length) {
-      for (const [,districtCode] of matchedVillages) addPostalCode(db.villagePostalCodes?.[districtCode], '', !explicitCounty, '村里名稱對照');
+      for (const [,districtCode] of matchedVillages) addPostalCode(db.villagePostalCodes?.[districtCode], !explicitCounty, '村里名稱對照');
     }
     if (useRoadMatch) {
         const bestRoads = matchedRoads.filter(row=>row[3]!=='approximate'||normal(row[0]).length===longestRoad);
@@ -254,14 +256,13 @@
             const cityRows = (db.postalCodes || []).filter(([, c, area]) => c === county && normal(area) === normal(county));
             if (cityRows.length === 1) areaRows = cityRows;
           }
-          for (const [code, c, areaName, rawAreaName] of areaRows) {
+          for (const [code, c, areaName] of areaRows) {
             const countyLevelFallback = !areaRows.some(([, candidateCounty, candidateArea]) => candidateCounty === county && areaKey(candidateArea) === areaKey(localDistrict));
             const key=`p:${c}:${areaName}`,existing=out.get(key);
             const matchedRoadEntries=existing?.matchedRoadEntries||[];
             const roadEntry=`${roadName}（${district}）`;
             if(!matchedRoadEntries.includes(roadEntry))matchedRoadEntries.push(roadEntry);
             const item={title:`${c}${areaName}`,county:c,postalCode:code,matchedRoadEntries,isAreaMatch:existing?.isAreaMatch||false,matchLabel:countyLevelFallback?'縣市級代碼候選，請確認':matchMode==='approximate'?'近似路名':matchMode==='partial'?'路名片段相符':'路名相符',
-              subtitle:`${matchMode==='approximate'?'近似路名候選':matchMode==='partial'?'路名片段比對':'路名比對'} · 行政區：${district}${countyLevelFallback?' · 郵遞區號表僅有縣市級單一代碼，請確認':''}`,
               key};
             out.set(key,item);
           }
@@ -275,30 +276,64 @@
         let alias=normal(name).replace(/^台灣省/, '');
         for (const county of [...counties,...legacyCounties]) alias=alias.replace(normal(county), '');
         if (alias.length < 2 || !term.includes(alias)) continue;
-        addPostalCode(db.villagePostalCodes?.[code], '', !explicitCounty, '行政區名稱對照');
+        addPostalCode(db.villagePostalCodes?.[code], !explicitCounty, '行政區名稱對照');
       }
     }
     if (!areaMatches.length && !matchedVillages.length && (term.length >= 2 || (term.length === 1 && countyHint))) {
       for (const [code, county, areaName] of db.postalCodes) {
         const name = normal(areaName);
-        if ((!explicitCounty || county === explicitCounty) && nearNameInText(term, name)) addPostalCode(code, `近似地區比對：${areaName}`, !explicitCounty, '近似地名');
+        if ((!explicitCounty || county === explicitCounty) && nearNameInText(term, name)) addPostalCode(code, !explicitCounty, '近似地名');
       }
     }
     return [...out.values()].sort((a,b)=>a.county.localeCompare(b.county,'zh-Hant')||a.title.localeCompare(b.title,'zh-Hant'));
   }
-  function pick(item) {
+  function pick(item, speak=true) {
     input.value = item.title;
     if (item.county) contextCounty = item.county;
     $('zip').textContent = item.postalCode || '— — —'; list.replaceChildren();
-    const note=item.matchLabel==='縣市級代碼候選，請確認'?item.subtitle:item.matchedRoadEntries?.length?`${item.matchLabel} · 共對照 ${item.matchedRoadEntries.length} 條道路`:item.subtitle;
-    showExpressRule(item.postalCode, item.county, note);
+    showExpressRule(item.postalCode, item.county);
     appendMatchedRoads($('details'),item.matchedRoadEntries);
+    $('save-current').hidden=false;
     const back=document.createElement('button');back.type='button';back.className='secondary return-results';back.textContent='返回搜尋結果';
     back.addEventListener('click',()=>{contextCounty=lastSearchContextCounty;input.value=lastSearchQuery;search(lastSearchQuery);});
     $('details').prepend(back);
-    announce(item.postalCode);
+    if(speak)announce(item.postalCode);
   }
-  function showExpressRule(postalCode, county = '', note = '') {
+  function saveCandidate(item){const query=lastSearchQuery,county=contextCounty;pick(item,false);saveCurrentResult();contextCounty=county;input.value=query;search(query);contextCounty=county;}
+  const SAVED_KEY='postal-lookup-saved-results-v1';
+  let savedItems=[];
+  function readSaved(){try{const value=JSON.parse(sessionStorage.getItem(SAVED_KEY)||'[]');return Array.isArray(value)?value.filter(x=>x&&/^\d{3}$/.test(x.postalCode)&&typeof x.title==='string'&&typeof x.detailHtml==='string'):[];}catch{return[];}}
+  function persistSaved(){try{sessionStorage.setItem(SAVED_KEY,JSON.stringify(savedItems));}catch{$('saved-feedback').textContent='暫存空間不足，請刪除部分項目。';}}
+  function renderSaved(){
+    const section=$('saved-results'),container=$('saved-list');container.replaceChildren();
+    section.hidden=!savedItems.length;$('saved-count').textContent=String(savedItems.length);
+    savedItems.forEach((item,index)=>{
+      const article=document.createElement('article');article.className='saved-item';
+      const toggle=document.createElement('button');toggle.type='button';toggle.className='saved-item-toggle';toggle.setAttribute('aria-expanded',String(item.expanded));
+      const title=document.createElement('span');title.className='saved-item-title';title.textContent=`${item.postalCode} ${item.title}`;
+      const badge=document.createElement('span');badge.className=`saved-state ${item.stateClass||'state-review'}`;badge.textContent=item.state;
+      toggle.append(title,badge);const remove=document.createElement('button');remove.type='button';remove.className='saved-remove';remove.setAttribute('aria-label',`移除 ${item.postalCode} ${item.title}`);remove.textContent='移除';
+      const row=document.createElement('div');row.className='saved-item-row';row.append(toggle,remove);
+      const detail=document.createElement('div');detail.className='saved-detail';detail.hidden=!item.expanded;detail.innerHTML=item.detailHtml;
+      detail.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+      toggle.addEventListener('click',()=>{item.expanded=!item.expanded;persistSaved();renderSaved();});
+      remove.addEventListener('click',()=>{savedItems.splice(index,1);persistSaved();renderSaved();});
+      article.append(row,detail);container.append(article);
+    });
+  }
+  function saveCurrentResult(){
+    const postalCode=$('zip').textContent.trim();if(!/^\d{3}$/.test(postalCode))return;
+    const title=$('area-title').textContent.trim().replaceAll(postalCode,'').replace(/\s+/g,' ').trim();if(!title)return;
+    const duplicate=savedItems.some(item=>item.postalCode===postalCode&&item.title===title);
+    if(duplicate){$('saved-feedback').textContent='這筆結果已在暫存清單中。';return;}
+    const state=$('state').textContent.trim();const detail=$('result').cloneNode(true);detail.querySelector('.return-results')?.remove();detail.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    savedItems.push({postalCode,title,state,stateClass:[...$('result').classList].filter(name=>name.startsWith('state-')).join(' '),detailHtml:detail.innerHTML,expanded:false});persistSaved();renderSaved();$('saved-feedback').textContent='已加入暫存結果。';
+  }
+  $('save-current').addEventListener('click',saveCurrentResult);
+  $('clear-saved').addEventListener('click',()=>{savedItems=[];persistSaved();renderSaved();$('saved-feedback').textContent='暫存已清空。';});
+  $('copy-saved').addEventListener('click',async()=>{if(!savedItems.length)return;const text=savedItems.map(x=>`${x.postalCode} ${x.title}｜${x.state}`).join('\n');try{await navigator.clipboard.writeText(text);$('saved-feedback').textContent='已複製全部暫存結果。';}catch{$('saved-feedback').textContent='無法存取剪貼簿，請確認瀏覽器權限。';}});
+  savedItems=readSaved();renderSaved();
+  function showExpressRule(postalCode, county = '') {
     const records=(db?.expressRules||[]).filter(r=>r.postalCode===postalCode&&(!county||r.county===county||(county==='連江縣'&&r.county==='連江縣馬祖'&&['209','210','211'].includes(postalCode))));
     $('details').replaceChildren();
     $('rule-info').replaceChildren();
@@ -309,7 +344,6 @@
     const lienchiangLabels=records.filter(r=>r.county==='連江縣馬祖').map(r=>`${postalCode} ${r.areaLabel}`);
     areaTitle.textContent=(lienchiangLabels.length?lienchiangLabels:postalRows.map(row=>`${postalCode} ${row[1]}${row[2]}`)).join('、');
     areaTitle.hidden=!postalRows.length;
-    if(note){const p=document.createElement('div');p.textContent=note;$('details').append(p);}
     if(!records.length){
       if(postalRows.length){
         status('no-fast','非快捷區');
@@ -362,6 +396,7 @@
     }
   }
   function search(q = input.value.trim()) {
+    $('save-current').hidden=true;
     input.value = q;
     $('source-count').textContent='';
     $('summary').hidden=false;
@@ -376,7 +411,7 @@
     if (zip) {
       const matches=db?.postalCodes.filter(x=>x[0]===zip)||[];
       $('zip').textContent=zip; status('review','人工確認'); list.replaceChildren();
-      if(matches.length){$('summary').textContent=`${zip} 對應來源表中的 ${matches.length} 筆地區。表格版本為 103.12.25。`;for(const [postalCode,county,areaName,rawAreaName] of matches){const item={title:`${county}${areaName}`,county,postalCode,subtitle:`郵遞區號來源表 · ${postalCode} · 原列名稱：${rawAreaName}`,key:`p:${county}:${areaName}`};const b=document.createElement('button');b.className='candidate';b.type='button';const title=document.createElement('span');title.className='candidate-title';const code=document.createElement('span');code.className='zip-prefix';code.textContent=postalCode;const name=document.createElement('span');name.textContent=item.title;title.append(code,name);const small=document.createElement('small');small.textContent=item.subtitle;b.append(title,small);b.addEventListener('click',()=>pick(item));list.append(b);}showExpressRule(zip, matches.length===1?matches[0][1]:'');announce(zip);}
+      if(matches.length){$('summary').textContent=`${zip} 對應來源表中的 ${matches.length} 筆地區。表格版本為 103.12.25。`;for(const [postalCode,county,areaName] of matches){const item={title:`${county}${areaName}`,county,postalCode,key:`p:${county}:${areaName}`};const b=document.createElement('button');b.className='candidate';b.type='button';const title=document.createElement('span');title.className='candidate-title';const code=document.createElement('span');code.className='zip-prefix';code.textContent=postalCode;const name=document.createElement('span');name.textContent=item.title;title.append(code,name);b.append(title);b.addEventListener('click',()=>pick(item));list.append(b);}showExpressRule(zip, matches.length===1?matches[0][1]:'');announce(zip);}
       else{$('summary').textContent='查無資料'; $('details').replaceChildren();}return;
     }
     $('zip').textContent='— — —';
@@ -391,7 +426,7 @@
       status('review','人工確認'); $('summary').textContent=grouped
         ? `找到 ${matches.length} 筆候選，分布於 ${countyGroups.size} 個縣市。展開縣市查看各區域與三碼。`
         : `找到 ${matches.length} 筆郵遞區號表地區。選取地區後會顯示三碼與快捷區資料。`;
-      const appendCandidate=(parent,item)=>{const b=document.createElement('button');b.className='candidate';b.type='button';const title=document.createElement('span');title.className='candidate-title';const code=document.createElement('span');code.className='zip-prefix';code.textContent=item.postalCode;const name=document.createElement('span');name.textContent=item.title;title.append(code,name);const badge=document.createElement('span');badge.className='match-badge';badge.textContent=item.matchLabel||'郵遞區號表候選';const small=document.createElement('small');small.textContent=`${item.subtitle} · 三碼候選 ${item.postalCode}`;b.append(title,badge,small);appendMatchedRoads(b,item.matchedRoadEntries);b.addEventListener('click',()=>pick(item));parent.append(b);};
+      const appendCandidate=(parent,item)=>{const row=document.createElement('div');row.className='candidate-row';const b=document.createElement('button');b.className='candidate';b.type='button';const title=document.createElement('span');title.className='candidate-title';const code=document.createElement('span');code.className='zip-prefix';code.textContent=item.postalCode;const name=document.createElement('span');name.textContent=item.title;title.append(code,name);const badge=document.createElement('span');badge.className='match-badge';badge.textContent=item.matchLabel||'郵遞區號表候選';b.append(title,badge);appendMatchedRoads(b,item.matchedRoadEntries);b.addEventListener('click',()=>pick(item));const save=document.createElement('button');save.type='button';save.className='candidate-save';save.setAttribute('aria-label',`加入暫存：${item.postalCode} ${item.title}`);save.title='加入暫存';save.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';save.addEventListener('click',()=>saveCandidate(item));row.append(b,save);parent.append(row);};
       if(grouped){
         for(const [county,items] of countyGroups){const group=document.createElement('details');group.className='candidate-group';const heading=document.createElement('summary');heading.textContent=`${county}（${items.length} 筆）`;group.append(heading);for(const item of items)appendCandidate(group,item);list.append(group);}
       } else for (const item of matches) appendCandidate(list,item);
@@ -399,14 +434,14 @@
   }
   form.addEventListener('submit',e=>{e.preventDefault();search();});
   $('search-mode').addEventListener('change',()=>{if(input.value.trim())search();});
-  $('reset').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');input.focus();});
+  $('reset').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');$('save-current').hidden=true;input.focus();});
   const backTop=$('back-top');
   const updateBackTop=()=>{backTop.hidden=window.scrollY<240;};
   window.addEventListener('scroll',updateBackTop,{passive:true});updateBackTop();
   backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   $('speak-toggle').addEventListener('click',()=>{speechOn=!speechOn;const label=speechOn?'關閉播報':'開啟播報';$('speak-toggle').setAttribute('aria-label',label);$('speak-toggle').setAttribute('title',label);$('speak-label').textContent=label;$('speak-toggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
   $('confirm-address').addEventListener('click',()=>{const source=$('rule-info').querySelector?.('.rule-source');if(source)source.open=true;const field=$('rule-info').querySelector?.('.rule-keyword-search input');if(source)source.scrollIntoView?.({behavior:'smooth',block:'start'});if(field)field.focus();});
-  function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice-label').textContent=active?'停止':'收音';$('voice').setAttribute('aria-label',active?'停止語音辨識':'開始語音收音');}
+  function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice-label').textContent=active?'停止':'語音';$('voice').setAttribute('aria-label',active?'停止語音辨識':'開始語音辨識');}
   function finishVoice(){
     const said=voiceTextParts.join('').trim(), shouldSearch=finalizeVoice;
     voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=false;stopRequested=false;listening=false;recognitionStarted=false;recognition=null;updateVoiceButton(false);
@@ -443,7 +478,7 @@
   voiceButton.addEventListener('click',()=>{if(listening)stop(true);else startVoice();});
   voiceButton.addEventListener('contextmenu',e=>e.preventDefault());
   const netStatus=(label,state)=>{$('offline').className=`net-status is-${state}`;$('offline-label').textContent=label;};
-  fetch('data/parsed/search-index.json').then(r=>{if(!r.ok)throw Error('索引尚未建立');return r.json();}).then(d=>{db=d;netStatus('離線資料已載入','ready');$('data-updated').textContent=d.lastDataUpdate||'未提供';}).catch(()=>{netStatus('資料待建立','error');$('summary').textContent='尚未產生搜尋索引。請先依 README 執行資料更新腳本。';});
+  fetch('data/parsed/search-index.json').then(r=>{if(!r.ok)throw Error('索引尚未建立');return r.json();}).then(d=>{db=d;netStatus('離線就緒','ready');$('data-updated').textContent=d.lastDataUpdate||'未提供';}).catch(()=>{netStatus('資料待建立','error');$('summary').textContent='尚未產生搜尋索引。請先依 README 執行資料更新腳本。';});
   window.addEventListener('online',()=>netStatus('已連線','ready'));window.addEventListener('offline',()=>netStatus('離線可用','offline'));
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
