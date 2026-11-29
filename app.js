@@ -174,6 +174,16 @@
     let term = fullCounty ? n.replace(normal(fullCounty), '')
       : shortCounty ? n.slice(normal(shortCounty).replace(/[縣市]$/, '').length) : n;
     term = term.replace(/^台灣省/, '');
+    // In the three-digit source table, several county seats are listed under
+    // the county name itself (e.g. 彰化縣 / 彰化). A spoken query such as
+    // 「彰化市」 is mistaken for a county prefix, leaving only 「市」. Restore
+    // the matching county-seat area when that exact row exists in the source.
+    if (shortCounty && term === normal('市')) {
+      const countySeat = normal(shortCounty).replace(/[縣市]$/, '');
+      if ((db.postalCodes || []).some(([, county, area]) => county === shortCounty && normal(area).replace(/(市|區|鎮|鄉)$/, '') === countySeat)) {
+        term = countySeat;
+      }
+    }
     const out = new Map();
     const addPostalCode = (postalCode, matchNote = '', ignorePriorCounty = false, matchLabel = '郵遞區號表候選') => {
       for (const [code,county,areaName,rawAreaName] of db.postalCodes) {
