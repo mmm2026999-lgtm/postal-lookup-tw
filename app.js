@@ -398,7 +398,7 @@
   $('reset').addEventListener('click',()=>{stop(false);contextCounty='';input.value='';list.replaceChildren();$('details').textContent='';$('zip').textContent='— — —';$('summary').textContent='輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。';status('pending','待補充');input.focus();});
   const backTop=$('back-top');
   const updateBackTop=()=>{backTop.hidden=window.scrollY<240;};
-  window.addEventListener('scroll',updateBackTop,{passive:true});
+  window.addEventListener('scroll',updateBackTop,{passive:true});updateBackTop();
   backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   $('speak-toggle').addEventListener('click',()=>{speechOn=!speechOn;const label=speechOn?'關閉播報':'開啟播報';$('speak-toggle').setAttribute('aria-label',label);$('speak-toggle').setAttribute('title',label);$('speak-label').textContent=label;$('speak-toggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
   $('confirm-address').addEventListener('click',()=>{const source=$('rule-info').querySelector?.('.rule-source');if(source)source.open=true;const field=$('rule-info').querySelector?.('.rule-keyword-search input');if(source)source.scrollIntoView?.({behavior:'smooth',block:'start'});if(field)field.focus();});
