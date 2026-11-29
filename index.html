@@ -3,44 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#12344a" />
+    <meta name="theme-color" content="#F7F8F5" />
     <meta name="description" content="手機優先的離線郵遞區號與快捷區查詢。" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=62" />
     <title>郵遞區號・快捷區查詢</title>
   </head>
   <body>
     <main class="shell">
       <header class="topbar">
-        <div><p class="eyebrow">快速查詢</p><h1>郵遞區號・快捷區</h1></div>
-        <span id="offline" class="net-status">載入中</span>
+        <h1>快速查詢</h1>
+        <div class="topbar-actions">
+          <span id="offline" class="net-status is-loading"><span class="status-dot" aria-hidden="true"></span><span id="offline-label">載入中</span></span>
+          <button id="speak-toggle" type="button" class="icon-button" aria-label="關閉播報" title="關閉播報" aria-pressed="true">
+            <svg class="speaker-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            <svg class="speaker-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+            <span id="speak-label" class="sr-only">關閉播報</span>
+          </button>
+        </div>
       </header>
 
       <section class="search-card" aria-labelledby="search-title">
-        <h2 id="search-title">輸入地址、地名或三碼郵遞區號</h2>
-        <form id="search-form" autocomplete="off">
-          <label class="sr-only" for="query">地址或地名</label>
-          <input id="query" name="query" inputmode="search" placeholder="例如：礁溪、隘丁村、文化一路" />
-          <label class="sr-only" for="search-mode">搜尋類型</label>
-          <select id="search-mode" aria-label="搜尋類型"><option value="all">全部</option><option value="area">地區鄉鎮</option><option value="road">路名</option><option value="zip">郵遞區號</option></select>
-          <button class="primary" type="submit">查詢</button>
-        </form>
-        <div class="controls">
-          <button id="voice" class="voice" type="button" aria-pressed="false">🎙️ 開始語音</button>
-          <button id="speak-toggle" type="button" class="secondary" aria-pressed="true">關閉播報</button>
+        <div class="search-heading">
+          <h2 id="search-title">輸入地址、地名或三碼郵遞區號</h2>
+          <details class="help-disclosure">
+            <summary aria-label="查看使用說明" title="使用說明">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.4-1.8 3"/><path d="M12 17h.01"/></svg>
+              <span>使用說明</span>
+            </summary>
+            <p id="voice-note">點一下「開始語音」後，直接說出地址、地名或三碼郵遞區號；也可精準選擇搜尋類型。說完會自動查詢，建議可直接使用輸入法內建語音輸入更為穩定。</p>
+          </details>
         </div>
-        <p id="voice-note" class="note">點「開始語音」後，直接說出地址、地名或三碼郵遞區號；也可精準選擇搜尋類型。說完會自動查詢，建議可直接使用輸入法內建語音輸入更為穩定。</p>
-        <button id="reset" class="secondary clear-next" type="button">清除／下一筆</button>
+        <form id="search-form" autocomplete="off">
+          <label class="sr-only" for="query">地址、地名或三碼郵遞區號</label>
+          <input id="query" name="query" inputmode="search" placeholder="例如：礁溪、文化一路、260" />
+          <div class="search-toolbar">
+            <div class="mode-field">
+              <label for="search-mode">搜尋類型</label>
+              <div class="select-wrap">
+                <select id="search-mode" aria-label="搜尋類型"><option value="all">全部</option><option value="area">地區鄉鎮</option><option value="road">路名</option><option value="zip">郵遞區號</option></select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+              </div>
+            </div>
+            <div class="search-actions">
+              <button class="primary" type="submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                <span>查詢</span>
+              </button>
+              <button id="voice" class="voice-button" type="button" aria-pressed="false">
+                <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg>
+                <span id="voice-label">開始語音</span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <button id="reset" class="clear-next" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></svg>
+          <span>清除／下一筆</span>
+        </button>
       </section>
-      <button id="back-top" class="back-top" type="button" aria-label="回到頁面最上方" hidden>↑ 回到頁首</button>
+
+      <button id="back-top" class="back-top" type="button" aria-label="回到頁面最上方" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span>回到頁首</span></button>
 
       <section id="result" class="result-card state-pending" aria-live="polite">
-        <div class="result-head"><span id="state" class="state-pill">待補充</span><span id="source-count" class="quiet"></span></div>
-        <p class="zip-label">三碼郵遞區號</p>
-        <div id="zip" class="zip">— — —</div>
-        <p id="area-title" class="area-title" hidden></p>
+        <div class="result-overview">
+          <div class="zip-overview">
+            <p class="zip-label">三碼郵遞區號</p>
+            <div id="zip" class="zip">—</div>
+            <p id="area-title" class="area-title" hidden></p>
+          </div>
+          <div class="decision-overview">
+            <div class="result-head"><span id="state" class="state-pill">待補充</span><span id="source-count" class="source-count"></span></div>
+          </div>
+        </div>
         <p id="summary" class="summary">輸入地名搜尋郵遞區號表中的地區；道路、村里與行政區資料僅供辨識比對。</p>
+        <div id="address-next-step" class="address-next-step" hidden>
+          <div>
+            <span class="step-label">下一步</span>
+            <h3>這個地址是否符合開辦條件？</h3>
+            <p>部分路段會依巷弄、門牌或單雙號區分，請再核對適用範圍。</p>
+          </div>
+          <button id="confirm-address" class="check-address" type="button">核對地址條件</button>
+        </div>
         <div id="rule-info" class="rule-info"></div>
         <div id="results" class="candidate-list"></div>
         <div id="details" class="details"></div>
@@ -56,8 +101,6 @@
         </ul>
       </details>
     </main>
-    <script src="app.js?v=49" defer></script>
+    <script src="app.js?v=50" defer></script>
   </body>
 </html>
-
-

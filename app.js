@@ -27,7 +27,12 @@
     return false;
   }
   const announce = (postalCode) => { if (!speechOn || !/^\d{3}$/.test(String(postalCode || '')) || !('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance([...postalCode].join('、')); u.lang = 'zh-TW'; window.speechSynthesis.speak(u); };
-  function status(kind, text) { const card = $('result'); card.className = `result-card state-${kind}`; $('state').textContent = text; }
+  function status(kind, text) {
+    const card = $('result'), partial = kind === 'fast' && String(text).includes('部分開辦');
+    card.className = `result-card state-${kind}${partial ? ' state-partial' : ''}`;
+    $('state').textContent = text;
+    const nextStep=$('address-next-step');if(nextStep)nextStep.hidden=!partial;
+  }
   function appendMatchedRoads(parent, entries) {
     if(!entries?.length)return;
     const section=document.createElement('span');section.className='matched-roads';
@@ -385,8 +390,9 @@
   const updateBackTop=()=>{backTop.hidden=window.scrollY<240;};
   window.addEventListener('scroll',updateBackTop,{passive:true});
   backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
-  $('speak-toggle').addEventListener('click',()=>{speechOn=!speechOn;$('speak-toggle').textContent=speechOn?'關閉播報':'開啟播報';$('speak-toggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
-  function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice').textContent=active?'🎙️ 收音中，點一下停止':'🎙️ 開始語音';}
+  $('speak-toggle').addEventListener('click',()=>{speechOn=!speechOn;const label=speechOn?'關閉播報':'開啟播報';$('speak-toggle').setAttribute('aria-label',label);$('speak-toggle').setAttribute('title',label);$('speak-label').textContent=label;$('speak-toggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
+  $('confirm-address').addEventListener('click',()=>{const source=$('rule-info').querySelector?.('.rule-source');if(source)source.open=true;const field=$('rule-info').querySelector?.('.rule-keyword-search input');if(source)source.scrollIntoView?.({behavior:'smooth',block:'start'});if(field)field.focus();});
+  function updateVoiceButton(active){$('voice').setAttribute('aria-pressed',String(active));$('voice-label').textContent=active?'收音中，點一下停止':'開始語音';}
   function finishVoice(){
     const said=voiceTextParts.join('').trim(), shouldSearch=finalizeVoice;
     voiceTextParts=[];lastVoiceResultCount=0;finalizeVoice=false;stopRequested=false;listening=false;recognitionStarted=false;recognition=null;updateVoiceButton(false);
@@ -422,7 +428,8 @@
   }
   voiceButton.addEventListener('click',()=>{if(listening)stop(true);else startVoice();});
   voiceButton.addEventListener('contextmenu',e=>e.preventDefault());
-  fetch('data/parsed/search-index.json').then(r=>{if(!r.ok)throw Error('索引尚未建立');return r.json();}).then(d=>{db=d;$('offline').textContent='離線資料已載入';$('data-updated').textContent=d.lastDataUpdate||'未提供';}).catch(()=>{$('offline').textContent='資料待建立';$('summary').textContent='尚未產生搜尋索引。請先依 README 執行資料更新腳本。';});
-  window.addEventListener('online',()=>{$('offline').textContent='已連線';});window.addEventListener('offline',()=>{$('offline').textContent='離線可用';});
+  const netStatus=(label,state)=>{$('offline').className=`net-status is-${state}`;$('offline-label').textContent=label;};
+  fetch('data/parsed/search-index.json').then(r=>{if(!r.ok)throw Error('索引尚未建立');return r.json();}).then(d=>{db=d;netStatus('離線資料已載入','ready');$('data-updated').textContent=d.lastDataUpdate||'未提供';}).catch(()=>{netStatus('資料待建立','error');$('summary').textContent='尚未產生搜尋索引。請先依 README 執行資料更新腳本。';});
+  window.addEventListener('online',()=>netStatus('已連線','ready'));window.addEventListener('offline',()=>netStatus('離線可用','offline'));
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
